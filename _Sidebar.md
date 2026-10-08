@@ -3,7 +3,17 @@
 - [Architecture](Architecture)
 
 ### Governance — RFCs
-- [RFC 000: Foundation](RFC-000-Foundation)
+- [All RFCs](RFCs)
+- [000 · Foundation](RFC-000-Foundation)
+- [001 · Security](RFC-001-Security)
+- [002 · Communication](RFC-002-Communication)
+- [003 · Memory](RFC-003-Memory)
+- [004 · Analysis](RFC-004-Analysis)
+- [005 · Quality](RFC-005-Quality)
+- [006 · Consensus](RFC-006-Consensus)
+- [007 · Harness](RFC-007-Harness)
+- [008 · Planning](RFC-008-Planning)
+- [009 · Roles & Skills](RFC-009-Roles-and-Skills)
 
 ---
-*Coming next: Getting Started, the concept pages, and RFCs 001–009.*
+*Coming next: Getting Started and the concept pages.*
