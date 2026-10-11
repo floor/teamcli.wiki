@@ -7,7 +7,8 @@ accepted.**
 
 | # | Subject |
 |---|---|
-| [RFC 000: Foundation](RFC-000-Foundation) | What we believe, what a team is and how it lives, and how we decide. |
+| [RFC 000: The Charter (Tier 0)](RFC-000-Charter) | What we believe, what a team is and how it lives, and how we decide. Re-laid from Foundation; accepted 2026-10-11. |
+| [RFC 000: Foundation](RFC-000-Foundation) | *Replaced by the Charter on 2026-10-11; kept as history.* |
 | [RFC 001: Security](RFC-001-Security) | What TeamCLI commits to, and what it does not protect you from, when agents operate the tool. |
 | [RFC 002: Communication](RFC-002-Communication) | How a thing said reaches the one it is for. |
 | [RFC 003: Memory](RFC-003-Memory) | What a team knows tomorrow that it learned today, and who decided so. |

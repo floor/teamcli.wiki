@@ -4,7 +4,8 @@
 
 ### Governance — RFCs
 - [All RFCs](RFCs)
-- [000 · Foundation](RFC-000-Foundation)
+- [000 · Charter (Tier 0)](RFC-000-Charter)
+- [000 · Foundation (replaced)](RFC-000-Foundation)
 - [001 · Security](RFC-001-Security)
 - [002 · Communication](RFC-002-Communication)
 - [003 · Memory](RFC-003-Memory)

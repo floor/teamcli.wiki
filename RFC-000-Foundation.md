@@ -1,6 +1,9 @@
 
 # RFC 000: Foundation
 
+> **Replaced by [the Charter (Tier 0)](RFC-000-Charter) on 2026-10-11.** This page stays readable as
+> history; the Charter is the current Tier 0 of the RFC series.
+
 > **Authors:** the project's founder, with Claude (Opus 5.5)
 >
 > **Revised and accepted 2026-10-08 by TeamCLI's board** (founder's vote), reviewers unanimous after
