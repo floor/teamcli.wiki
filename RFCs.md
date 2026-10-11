@@ -5,10 +5,16 @@ what it does not. Each is reviewed by **at least three reviewers from three diff
 author's lab) over rounds until they are unanimous, then accepted by the board. **000–009 are
 accepted.**
 
+The series is being re-laid into four tiers — the Charter (Tier 0), the Kernel (Tier 1), the Runtime
+(Tier 2) and the seven modules (Tier 3). The Charter and the Kernel are published; the Runtime is
+forthcoming, and the modules below (002–009) stay in their current form until each is re-laid.
+
 | # | Subject |
 |---|---|
 | [RFC 000: The Charter (Tier 0)](RFC-000-Charter) | What we believe, what a team is and how it lives, and how we decide. Re-laid from Foundation; accepted 2026-10-11. |
 | [RFC 000: Foundation](RFC-000-Foundation) | *Replaced by the Charter on 2026-10-11; kept as history.* |
+| [The Kernel (Tier 1)](Kernel) | The one enforced layer of authority, capabilities and trust; absorbs RFC 001 and the enforced half of RFC 009. Accepted 2026-10-09. |
+| The Runtime (Tier 2) | *Forthcoming — not yet published.* |
 | [RFC 001: Security](RFC-001-Security) | What TeamCLI commits to, and what it does not protect you from, when agents operate the tool. |
 | [RFC 002: Communication](RFC-002-Communication) | How a thing said reaches the one it is for. |
 | [RFC 003: Memory](RFC-003-Memory) | What a team knows tomorrow that it learned today, and who decided so. |
