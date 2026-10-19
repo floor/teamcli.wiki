@@ -112,7 +112,7 @@ stay in this module.
  the exception messaging.md's "What delivered means" describes; trigger-only delivery stays the
  target promise, and this leg is the gap disclosed. The watch still rings
  `Team: run team messages` when a mailbox record waits, and nudges `Team watch: reports are
- waiting in.agents/team.log`; nothing writes a mailbox record yet.
+ waiting in .agents/team.log`; nothing writes a mailbox record yet.
 
 2. **A message is a record.** A message MUST be a record: who it is from, who it is for, what kind
  of thing it is (a task, a result, a question, an answer, a thing ready to be accepted, a thing
