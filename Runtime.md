@@ -648,8 +648,7 @@ the entity configuration it reads is commitment 27 (chapter J); the GitHub ident
 with it is commitment 51 (chapter B).
 
 **The workspace adapters.** Eight commitments from the design note of 2026-10-18
-(an owner decision), not yet reviewed
-; none is built at v0.5.0.
+(an owner decision), not yet reviewed; none is built at v0.5.0.
 The note's terms are used here: an **adapter** is one of several interchangeable implementations
 the core picks (workspace: `headless`, built in and the default, `herdr`, `tmux`; registry
 storage: files, a database, Redis, an online service); a **plugin** is an optional add-on that
@@ -1101,8 +1100,7 @@ Each commitment answers something that happened, the older ones in 007 §3 and t
  (an owner decision).
 - **The ship.** A team is a ship: its seats are stations, the agents that stand them are on watch,
  and the registry is its log. A message is addressed to the station, so a change of watch never
- breaks the line (the image of
- ).
+ breaks the line.
 
 ## 4. What it costs, and what it does not cover
 
@@ -1337,7 +1335,7 @@ decisions named beside them.
  code also admits a `delegates` entry naming `up` and the file's `grant` naming `up`, as a launch
  would be admitted. Consistent with the delegate reading of commitment 24. Resolved in the fold:
  the registry's register row now names the admissions (registry.md operations table), citing
-  note 3 and  row 9.
+  note 3 and row 9.
 7. **The hold.** `team hold` is a note the state shows and the seat state reads as held; no
  command, launch or watch changes what it does while one stands. Whether a hold stops a round's
  merges or a launch is 010's to decide, and the Runtime then enforces it.
@@ -1408,13 +1406,11 @@ decisions named beside them.
  never a real entity; the TeamCLI team picks the name.
 25. Settled by an owner decision: `team gate push` acquires one of the four light slots
  during its dependency-aware test leg. Commitment 52 carries it.
-26. **The config carry as numbered promises.** A round-1 review's table, row 21,
- asks for the config direction (three owner decisions) as a numbered Runtime promise
+26. **The config carry as numbered promises.** An earlier proposal asks for the config direction (three owner decisions) as a numbered Runtime promise
  with the [config spec](https://github.com/floor/teamcli/blob/main/docs/specs/config.md) link, target 0.5.3 and its Today unbuilt,
- the revoked -15 and -16 not revived. That would add commitments, so it is not an exact fold
+ the two revoked decisions not revived. That would add commitments, so it is not an exact fold
  item; the carry below stands as written until the question is decided.
-27. **The MCP and voice carries as numbered promises.** A round-1 review's table, row 22
- (line 107), asks for explicit promises for the generated command tools and the device-tested
+27. **The MCP and voice carries as numbered promises.** An earlier proposal asks for explicit promises for the generated command tools and the device-tested
  voice matrix, each command's authority rule, logging and confirmations kept, read-only in
  0.5.2 and state-changing in 0.5.3, and the non-MCP fallback left a study. That would add
  commitments, so it is not an exact fold item; the carry below stands as written until the
@@ -1424,8 +1420,7 @@ decisions named beside them.
 0.5.3 shape with three commands — `team config` for the levels above a seat, `team settings` for a
 seat's settings, `team seat` for the seat as an object; one key registry; restart and resume for a
 live seat and the next turn for a headless one; signed and logged. The spec draft is
-[config.md](https://github.com/floor/teamcli/blob/main/docs/specs/config.md); none is built at v0.5.0. (The revoked -15 and -16 are not
-folded.)
+[config.md](https://github.com/floor/teamcli/blob/main/docs/specs/config.md); none is built at v0.5.0. (The two revoked decisions are not folded.)
 
 **To fold at the round: two owner decisions.** The TeamCLI MCP offers every command:
 its tools are generated from TeamCLI's own command list, so a new command reaches the MCP without

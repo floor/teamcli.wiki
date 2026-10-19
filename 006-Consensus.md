@@ -85,9 +85,7 @@ commitment 4.
  part of the `review-terms` name; `verdict` is the code's word for a gate's answer; `vote` does
  not appear). The practice knows: a verdict file names its seat and the model as run, and is
  written blind to the other verdicts (the review process, the `review` kind); the reviewer rule is three
- labs, none the author's and never the authoring model (the review process); the Charter's round 5 was
- re-run to remove a reviewer reading its own lab's text and widened to a fourth lab
- (an owner decision); the owner's data rule for a private text is per team, revised once for one lab
+ labs, none the author's and never the authoring model (the review process); the owner's data rule for a private text is per team, revised once for one lab
  (an owner decision).
 
 4. **What is decided on does not move while it is being decided.** Voices MUST answer on one named
@@ -104,8 +102,7 @@ commitment 4.
  **Today (v0.5.0).** The commands that check read what is there when they run and record nothing
  of it; there is no `review` record and no effect id (the accepted 2026-10-18 fold's decision record: 0.5.0 gates
  none of `review`, `gate`, `merge`). The series' rounds carry `frozen-at` in every brief and
- every verdict (the review process; the series' round 1 was frozen at `18de0ba1`,
- ), and a round whose
+ every verdict, and a round whose
  in-scope file changed is void by the brief's own words.
 
 5. **Silence is never agreement.** An answer exists only when given whole with its verdict. Every
@@ -409,7 +406,7 @@ is this round's.
 11. **The rule-change record's fields in the spec.** Commitment 1 restores the source's rule-change
  record — who set a rule, number or floor, and when, applying only to decisions opened
  afterwards — while the format's decision records (`rfc-process-files.md` §3) carry `created`
- and `decided-by` but no prospective-applicability field. A round-1 correction asks that the needed fields be carried into the spec; whether the format takes them is open.
+ and `decided-by` but no prospective-applicability field. An earlier correction asks that the needed fields be carried into the spec; whether the format takes them is open.
 
 ## 12. Links to the spec
 

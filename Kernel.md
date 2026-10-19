@@ -65,7 +65,7 @@ canonicalization (§6) a path is reserved if it is or lies under a reserved path
 is also reachable by a reserved name**. The tool's **own services** — the grant and agreement
 mechanism that updates the team's configuration, the ledger writer, the merge service maintaining
 `.git` — change reserved objects through **narrow Kernel-defined transitions**, never through a
-seat-requested file effect (round 3, Astra/Grok). **The line between the two: a `merge` whose
+seat-requested file effect. **The line between the two: a `merge` whose
 change-tree touches a reserved path MUST be refused; the git-internal update of `.git` for a tree
 that contains no reserved path is the merge service's allowed Kernel transition, not a
 seat-requested effect.**
@@ -382,7 +382,7 @@ A lease is anchored:
  pointers to the originating issuer and its root grant (§15) — not immediate parent-chain
  membership alone. So `A`'s `merge(trunk)` cannot reach `leads` through `B`'s re-lease, nor
  through any longer relay; a non-executing `leads` cannot reacquire, through any chain of leases,
- a capability it only holds in its envelope (round 3; the round-7 one-hop bypass is closed here).
+ a capability it only holds in its envelope.
 - **A lease MUST bind to an identity** (§9, §10). Rebinding a seat (§8), **or removing a seat
  (§9), revokes every lease it holds or issued**, each by a signed revocation record (§15).
 - **Revocation MUST be a signed record**; the **owner, `leads`, or any issuer above the revoked
@@ -422,7 +422,7 @@ Free composition is safe because it **MUST sit** under a boundary **the tool hol
  the whole constraint program is owner-only, §5**. **A rebind MUST durably revoke every lease
  that rested on the old binding (re-granted, not re-agreed — matching retarget, §7), and
  invalidates every read grant, agreement and budget attribution that rested on it, until agreed
- again** (round 3, Astra); **the spend counter and the unattended-runtime timestamp keep counting
+ again**; **the spend counter and the unattended-runtime timestamp keep counting
  across a rebind — invalidated attribution never reopens the remainder.** **Retargeting *or
  removing* any declared-set name — an `env`, `branch`, `account`, repository root or task
  resource — MUST durably revoke (a durable revocation in the same atomic batch, §7) every lease
@@ -761,7 +761,7 @@ lease's root-grant field and walks the whole chain to the originating standing g
 (§7), so a lease whose root grant no longer covers it — or whose issuer no longer holds that
 source — is *not live*, with or without a revocation record**; a revocation **sticks even if later
 tombstoned** — a tombstone hides the content for archive and leaves a stub the gate still counts.
-There **MUST be no in-place field**, so the chain cannot be broken by an update (round 3, Grok).
+There **MUST be no in-place field**, so the chain cannot be broken by an update.
 
 **Order and effect.** The act **MUST be recorded in two steps**: an **`intent` record** (the
 authorization the gate decided, appended durably **before** the effect) and an **`outcome` record**
@@ -1440,7 +1440,7 @@ Who may start, stop, restart, reload, add a declared copy to, or remove an ordin
  *Spec:* [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) §§3.6–3.8. *Proof:* none at the tag.
  **Today (the unreleased integration branch).** The file forms it replaces stand (the `delegates` and `grant` sections, read as standing grants; `src/file/sections/delegate.ts`, `src/file/sections/grant.ts`, `src/file/types.ts`); the migration step, the `team check` report and the write-from-entry are not built (§6 row 4.1).
 
-4.2. **Does not change.** This section MUST NOT change the §9 table's principals (the owner, `leads` for its own team); the owner-sovereign limits of §8; the closed vocabulary of §3, which gains no word; the send admission (002), where the lead of the entity's own team already reaches every team lead of the entity and any further pair is the owner's send grant, a setting; or anything the owner decided on 2026-10-17 (two owner decisions), and the owner decision's universal-channel requirement, its address grammar superseded by an owner decision). The owner's direction for a main orchestrator "that can handle many teams" is met by this record signed by him for every team of the entity, with him as principal on every act; where that direction said "grant", the Kernel's word is this record.
+4.2. **Does not change.** This section MUST NOT change the §9 table's principals (the owner, `leads` for its own team); the owner-sovereign limits of §8; the closed vocabulary of §3, which gains no word; the send admission (002), where the lead of the entity's own team already reaches every team lead of the entity and any further pair is the owner's send grant, a setting; or anything the owner decided on 2026-10-17 (three owner decisions, one of them kept as its universal-channel requirement alone, its address grammar superseded by another). The owner's direction for a main orchestrator "that can handle many teams" is met by this record signed by him for every team of the entity, with him as principal on every act; where that direction said "grant", the Kernel's word is this record.
  *Spec:* [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) §§3.6–3.8. *Proof:* none at the tag.
  **Today (the unreleased integration branch).** Holds (`src/permissions/map.ts`, `src/policy/types.ts`): the §9 principals, §8's limits, §3's vocabulary and the send admission are as they were; the create-grant's admission by name remains ended by an owner decision (§6 row 4.2).
 

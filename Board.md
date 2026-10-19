@@ -33,8 +33,7 @@ names its source. "Owner decision" means one of the later owner decisions listed
 5. The one who decides is not counted among the voices asked. Source: RFC 006 c3 (related; kept
  because it bounds membership).
 6. Being on the board grants no capability. See section 5. Source: Kernel §3, §9.
-7. A member's vote is not lent to whoever drafted the text. Source: the Charter, Part 3
-; the archived board setting.
+7. A member's vote is not lent to whoever drafted the text. Source: the Charter, Part 3, and the archived board setting.
 
 ## 3. Validation
 
@@ -77,8 +76,7 @@ names its source. "Owner decision" means one of the later owner decisions listed
  decision. It is heard and recorded. Source: RFC 006 c3, c6.
 3. A "no" from a reviewer is answered in writing in that round's decision record. A point the board
  decides against the reviewers is recorded as such, with both positions, in the text itself where
- it matters. Source: archived board setting
-, not c1/c3/c6.
+ it matters. Source: the archived board setting, not c1/c3/c6.
 4. No reviewer holds a veto by repeating a point. Source: archived board setting; RFC 006 c7.
 5. The owner can always revoke a power or stop a team. This is not a vote; it is a Kernel act that
  commits unconditionally. Source: Kernel §5, §9 (stop, machine-wide stop, revoke).
@@ -160,7 +158,7 @@ review process.
  Rules 4.3 and 4.4 come from the archived board setting and RFC 006 c7.
 12. **The `read-at` pin on a rule-and-source page.** The page pins v0.5.0 (52db9b75) but carries
  no Today line the pin is read by. Should the build-facing rules (for example §5's grant rules)
- gain a Today line, or should the pin be dropped? (a round-1 review, question 2.)
+ gain a Today line, or should the pin be dropped?
 
 ## 8. Sources
 

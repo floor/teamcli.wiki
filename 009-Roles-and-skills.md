@@ -24,9 +24,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  skills. Where a team's definition lives is settled by an owner decision: a team's roles and its
  briefs — the role-and-trade briefs, the general brief and the start briefs — are records in the
  registry, not new files in a project. The general brief is the first such record: `general`,
- shipping in 0.5.1 as the built-in default from
-, delivered by `team up` by drop, never
- typed; under an owner decision it is a `briefs` registry record, overridable by an entity or a
+ shipping in 0.5.1 as a built-in registry record, delivered by `team up` by drop, never typed; it is a `briefs` registry record, overridable by an entity or a
  project (roles.md §6).
  How a library is distributed stays outside this text.
  *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.2. *Proof:* none at the unreleased integration branch.
@@ -216,34 +214,26 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  which it draws its seat names, titles and team-role words (mythology, history, astronomy, a
  film saga, a director's films, a series or a book) — MUST be a configurable setting (`universe`,
  set through `team config`) at entity, project or team level,
- inherited downwards (an owner decision,
- an owner decision).
+ inherited downwards (an owner decision).
  `team add` MUST take the next free name from the team's universe (while a name MAY still be
  chosen by hand, and a universe MAY suggest names by role), and when the universe's entries run
  out, names MUST be numbered (`<name>-2`) with a warning (an owner decision).
  `team universes add` adds a universe from a list or package (or fetches it from the
  universe library API, where every package carries its version, its sourced canon file, its team
- roles and its review record; an owner decision,
- an owner decision,
- an owner decision).
+ roles and its review record; an owner decision).
  Built-in universes shipped in the public TeamCLI MUST be public-domain only (Greek, Roman,
  Norse or Egyptian mythology, history, stars, planets); universes from trademarked franchises or
- authors' works MUST stay user-made and private to their owner unless licensed (an owner decision,
- an owner decision,
- an owner decision).
+ authors' works MUST stay user-made and private to their owner unless licensed (an owner decision).
  Changing a team's `universe` setting MUST NEVER rename existing seats; existing seats keep their
- names and history unless explicitly renamed or re-cast (an owner decision,
- an owner decision).
+ names and history unless explicitly renamed or re-cast (an owner decision).
  The naming method and its vocabulary — **universe**, **entry** (a sourced name with its titles,
  relations and traits in `canon.md`, where any unsupported claim is marked `unverified` and never
  guessed), **name**, **title**, **role**, **team role** and **role name** (while reserving
  "character" for another scope) — follow
- (an owner decision,
- an owner decision,
- an owner decision).
+ (an owner decision).
  *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.7, §4, §5 rules 15 and 16, §6. *Proof:*
  none at the unreleased integration branch.
- **Today (the unreleased integration branch).** Not built at v0.5.0 (nor at the unreleased integration branch: no
+ **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch: no
  `universe` setting, no `team universes add` command, no automatic name selection on `team add`,
  and no numbered exhaustion warning exist; seat names and nicknames are written by hand in the
  team file.
@@ -252,19 +242,15 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  agent id.** A seat's **name** (in lowercase with hyphens) and its **title** (on its label
  `Name · Title` at the stated story point) MUST come from the universe **entry** it plays,
  chosen for its function by a reviewed casting (008 Planning;
- §3–§5; an owner decision,
- an owner decision,
- an owner decision,
- an owner decision),
+ §3–§5; an owner decision),
  never left as an arbitrary leftover from an earlier cast. On a reviewed re-cast to a different
  entry, the seat's name MUST change with the entry it plays, while the stable identity underneath
  MUST remain the registry's agent id (`agt_…`), never the name, so routing, grants, leases,
- history and the session registry stay intact across the rename (an owner decision,
- an owner decision).
+ history and the session registry stay intact across the rename (an owner decision).
  *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.1, §3.7, §5 rules 13 and 17. *Proof:*
  `test/rename.test.ts` (for `team rename` preserving the registry id, grants and task leases);
  none at the unreleased integration branch for casting-driven rename or Kernel capability leases.
- **Today (the unreleased integration branch).** Not built at v0.5.0 (nor at the unreleased integration branch for
+ **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch for
  entry casting, re-cast renames or Kernel capability leases; `team rename` is built and carries
  the seat's registry id (`agt_…`), grants, task leases (`src/tasks/lease.ts`), pending drops,
  mailbox messages, rules and queue files across a manual rename (`src/commands/rename.ts`).
@@ -274,8 +260,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  (amending the owner decision's
  entity-wide uniqueness rule); across the entity, a seat MUST be addressed as `name@team` (002
  Communication), while its canonical identity in the registry remains its agent id
- (an owner decision,
- §3).
+ (an owner decision, §3).
  *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.1, §3.7, §5 rules 11, 12 and 18, and
  [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md). *Proof:* `test/rename.test.ts`,
  `test/route.test.ts`.
@@ -288,13 +273,11 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
 15. **A team's own roles mapped to the base functions, with their own grants, capabilities and
  skills.** A team or universe MAY define its own **team roles** in its universe's words (for
  example `astromech`, `bot` or `jedi`; an owner decision,
- an owner decision,
  §1–§2); each team role MUST map
  onto one of TeamCLI's base functions (`orchestrator`, `operator`, `builder`, `reviewer`,
  `tester`, `documentarist`, `communication`, `architect`) so admission rules and permissions
  stay checkable underneath, and MAY declare its own grants, capabilities and skills within the
- Kernel's rules and the team envelope (an owner decision,
- an owner decision).
+ Kernel's rules and the team envelope (an owner decision).
  Compared with Annex A's catalogue (§A.4), the base functions are `orchestrator`, `operator`,
  `builder`, `reviewer`, `tester`, `documentarist`, `communication` and `architect`
  (`communication` was added to §A.4 under
@@ -304,7 +287,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  `first assistant` onto `operator`, as team roles in the universe's words (commitment 19).
  *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.2, §3.7, §5 rule 19. *Proof:* none at
  the unreleased integration branch.
- **Today (the unreleased integration branch).** Not built at v0.5.0 (nor at the unreleased integration branch: a
+ **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch: a
  seat's `role` is a free string (`src/file/sections/seats.ts`), and nothing maps a team role onto
  a base function or reads a universe's `roles.md`.
 
@@ -312,13 +295,11 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  `roles.md` file — a sourced, reviewed entry name assigned to a role and reused across every team
  that uses that universe (for example, the `communication` role named from the universe's
  messenger or protocol entry; an owner decision,
- an owner decision,
- an owner decision,
  §1–§2) — kept distinct from the
  team-role word (commitment 15) and conferring no capability or authority of its own (commitment
  11).
  *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.7, §5 rule 20, and [casting.md](https://github.com/floor/teamcli/blob/main/docs/specs/casting.md). *Proof:* none at the unreleased integration branch.
- **Today (the unreleased integration branch).** Not built at v0.5.0 (nor at the unreleased integration branch: no
+ **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch: no
  universe `roles.md` file or standing role-name definition is read by the tool.
 
 17. **Role-based, validated team models with explicit fit requirements.** Team models MUST name
@@ -329,8 +310,8 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  visibility dimensions, with later contributions held to those checks and no model granting
  authority.
  *Spec:* [setup-and-team-models.md](https://github.com/floor/teamcli/blob/main/docs/specs/setup-and-team-models.md) §§3.2, 5.5–5.8,
- §7. *Proof:* none at v0.5.0 (nor at the unreleased integration branch for the model library.
- **Today (the unreleased integration branch).** Not built at v0.5.0 (nor at the unreleased integration branch:
+ §7. *Proof:* none at v0.5.0, nor at the unreleased integration branch for the model library.
+ **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch:
  `examples/team.yaml` validation exists, but is not the model library.
 
 18. **A project lead may set `required-skill-delivery: report` for a listed harness; `duty-conflict:
@@ -339,7 +320,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  `duty-conflict: report` (an owner decision; qualifies commitments 2 and 7).
  *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.6, §5 rules 7 and 8. *Proof:* none at
  the unreleased integration branch.
- **Today (the unreleased integration branch).** Not built at v0.5.0 (nor at the unreleased integration branch:
+ **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch:
  neither policy is in `src/policy/types.ts`.
 
 19. **`architect` joins the base functions; `archivist`, `recorder` and `first assistant` map as
@@ -350,7 +331,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  in the universe's words (an owner decision; settles commitment 15's §10 question 10).
  *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.2, §3.7, §5 rule 19. *Proof:* none at
  the unreleased integration branch.
- **Today (the unreleased integration branch).** Not built at v0.5.0 (nor at the unreleased integration branch: a
+ **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch: a
  seat's `role` is a free string (`src/file/sections/seats.ts`), and no base-function list or
  team-role mapping is read by the tool.
 
@@ -360,7 +341,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  rules, whereas drafts and work files MAY be committed directly by seats whose write scope
  covers them (an owner decision; settles Annex A §A.6 question 1).
  *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.2, §5 rule 1. *Proof:* none at the unreleased integration branch.
- **Today (the unreleased integration branch).** Not built at v0.5.0 (nor at the unreleased integration branch:
+ **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch:
  write scopes and trunk protection for accepted texts, decision records and source copies are
  followed in practice and not enforced by the tool.
 
@@ -438,15 +419,15 @@ their intersection with the team envelope is built. The catalogue of Annex A re-
 | 9 | De-identified definitions | Not built. No definition exists; the lead address resolves by the file's mark. |
 | 10 | Bindings are recorded constraints | In part. The envelope intersection and grants by registry identity are built; role bindings are not, and the bundle is empty. |
 | 11 | `leads` in a role, nothing by name | In part. The mark, its at-most-one refusal and `lead@<team>` are built; no role carries the capability. |
-| 12 | Universe setting and names drawn from it | Not built at v0.5.0 (nor at the unreleased integration branch. No `universe` setting, `team universes add`, automatic next-free name on `team add`, or numbered exhaustion warning. |
-| 13 | Seat name is the cast entry, agent id underneath | Not built at v0.5.0 (nor at the unreleased integration branch for casting or Kernel capability leases; `team rename` preserves the registry id (`agt_…`), grants and task leases (`src/commands/rename.ts`, `src/tasks/lease.ts`). |
+| 12 | Universe setting and names drawn from it | Not built at v0.5.0, nor at the unreleased integration branch. No `universe` setting, `team universes add`, automatic next-free name on `team add`, or numbered exhaustion warning. |
+| 13 | Seat name is the cast entry, agent id underneath | Not built at v0.5.0, nor at the unreleased integration branch for casting or Kernel capability leases; `team rename` preserves the registry id (`agt_…`), grants and task leases (`src/commands/rename.ts`, `src/tasks/lease.ts`). |
 | 14 | Names unique within a team, `name@team` across the entity | Not built at v0.5.0 for universe entries; built in part for seat names and nicknames (`src/file/sections/seats.ts`, `src/send/resolve.ts`). |
-| 15 | Team roles mapped to base functions | Not built at v0.5.0 (nor at the unreleased integration branch. `role` is a free string; no base-function mapping or universe `roles.md` is read. |
-| 16 | A universe's standing role names | Not built at v0.5.0 (nor at the unreleased integration branch. No universe `roles.md` or standing role-name definition is read. |
-| 17 | Role-based, validated team models with fit requirements | Not built at v0.5.0 (nor at the unreleased integration branch. `examples/team.yaml` validation exists, but is not the model library (`0012-team-models.md`). |
-| 18 | Project lead sets `required-skill-delivery: report` for listed harnesses; `duty-conflict: report` owner-only | Not built at v0.5.0 (nor at the unreleased integration branch. Neither policy is in `src/policy/types.ts` (an owner decision). |
-| 19 | `architect` joins base functions; `archivist`, `recorder` and `first assistant` map as team roles | Not built at v0.5.0 (nor at the unreleased integration branch. `role` is a free string (an owner decision). |
-| 20 | Accepted texts, decision records and source copies protected like a trunk | Not built at v0.5.0 (nor at the unreleased integration branch. Followed in practice; write scopes and trunk protection are not enforced by the tool (an owner decision). |
+| 15 | Team roles mapped to base functions | Not built at v0.5.0, nor at the unreleased integration branch. `role` is a free string; no base-function mapping or universe `roles.md` is read. |
+| 16 | A universe's standing role names | Not built at v0.5.0, nor at the unreleased integration branch. No universe `roles.md` or standing role-name definition is read. |
+| 17 | Role-based, validated team models with fit requirements | Not built at v0.5.0, nor at the unreleased integration branch. `examples/team.yaml` validation exists, but is not the model library (`0012-team-models.md`). |
+| 18 | Project lead sets `required-skill-delivery: report` for listed harnesses; `duty-conflict: report` owner-only | Not built at v0.5.0, nor at the unreleased integration branch. Neither policy is in `src/policy/types.ts` (an owner decision). |
+| 19 | `architect` joins base functions; `archivist`, `recorder` and `first assistant` map as team roles | Not built at v0.5.0, nor at the unreleased integration branch. `role` is a free string (an owner decision). |
+| 20 | Accepted texts, decision records and source copies protected like a trunk | Not built at v0.5.0, nor at the unreleased integration branch. Followed in practice; write scopes and trunk protection are not enforced by the tool (an owner decision). |
 
 ## 7. The security boundary
 
@@ -469,9 +450,7 @@ harness adapters and keeps the seat state (source: RFC 007; runtime.md commitmen
 needs meet the task path of 010 Workflow (the chain of command, the round): capabilities say who
 may; the workflow says when and to whom; 008 Planning keeps the backlog and the intake rule, and
 owns casting — choosing which lab, model, version and effort fills a seat (`team cast`, reviewed
-across labs under 005 Quality; an owner decision,
-an owner decision,
-an owner decision) — while
+across labs under 005 Quality; an owner decision) — while
 this module owns the universe setting, entries, seat names and titles, team roles mapped onto base
 functions, and standing role names.
 A team model — roles, default skill bindings and configuration — is the layer above.
@@ -528,7 +507,7 @@ None argued in this text.
 10. **Base functions and the catalogue's roles (an owner decision):** settled by an owner decision: `architect` joins the base functions (its admission rules differ: it rules on texts
  and dispatches nothing); `archivist` and `recorder` map onto `documentarist`, and
  `first assistant` onto `operator`, as team roles in the universe's words (commitment 19).
-11. **a role's default skill set versus a binding:**
+11. **A role's default skill set versus a binding:**
  commitment 4 says skills attach by a binding and are never baked into a role, while commitment
  3 says the role carries the skills, commitments 15 and Annex A rule 8 name a role's skill set,
  and roles.md §3.2's `skills` field says the library must resolve them for the role. The round
@@ -538,7 +517,7 @@ None argued in this text.
  decision qualifies the accepted wording, so the commitment, the field description and the annex
  agree; the accepted mandatory-step discriminator is unchanged (the obligation is a rule, the
  skill supplies how).
-12. **protected records in the knowledge base:**
+12. **Protected records in the knowledge base:**
  commitment 20 and Annex A §A.6 question 1 protect accepted texts, decision records and source
  copies like a trunk, but commitment 20's cited spec sections (roles.md §3.2 and §5 rule 1)
  describe role bundles and supply no protection contract, and Annex A §A.4's architect and
@@ -546,26 +525,26 @@ None argued in this text.
  excluding only accepted texts. Open: where the protection contract belongs, and how those rows
  and the linked roles-spec rules distinguish authority to draft a proposed record from applying
  a protected record change under the gate-pass and author-inequality rules.
-13. **the role-binding constraints' Kernel mapping:**
+13. **The role-binding constraints' Kernel mapping:**
  the `allowed`, `required` and `forbidden` kinds in commitment 10 and roles.md §3.2 come from the
  delegated role-binding decision of 2026-10-12, whose scope is role bindings; Kernel §5 defines
  cardinality, exclusion and review constraints. Open: how those kinds map onto the Kernel's §5
  constraints, and where the mapping is recorded, before the text claims Kernel enforcement of an
  unsatisfiable binding.
-14. **a direct seat grant may add to a seat's list:**
- the verdict proposes the equation `(resolved role bundle plus valid seat grants) intersected
+14. **A direct seat grant may add to a seat's list:**
+ a round-1 review proposes the equation `(resolved role bundle plus valid seat grants) intersected
  with the team envelope`, with a direct seat grant allowed to add a capability to that seat's
  own list but never to widen the envelope or reach another seat. That contradicts roles.md §5
  rule 4's "a seat grant only narrows", this text's commitment 10 (line 196) and the code
  comment, and it changes the rule's meaning; it is carried here rather than applied. Open:
  whether rule 4 and commitment 10 should adopt the equation, or keep the narrow-only wording.
-15. **an audit line for Annex A rule 6's widening:** Annex A rule 6 widens the catalogue's rule 6 with its "when no universe is
- selected" scope, and the fold recorded only that the numbers were kept; the verdict suggests
- one line in Annex A's revision log naming the widening so an auditor sees it without diffing.
+15. **An audit line for Annex A rule 6's widening:** Annex A rule 6 widens the catalogue's rule 6 with its "when no universe is
+ selected" scope, and the series records only that the numbers were kept; a round-1 review suggests
+ one line in Annex A naming the widening so an auditor sees it without diffing.
  Open: whether that line should be added, and where the widening is recorded.
-16. **the v2 history draft's question number map:** the v2 history draft's §10 question 11, the 0012 team-models dependency waiting on
+16. **The earlier draft's question number map:** that draft's §10 question 11, the team-models dependency waiting on
  the setup spec, is folded into commitment 17 and §12's setup link rather than kept as a
- question, so the map (questions 1–10 kept, 11 folded) is implicit in the revision log. Open:
+ question, so the map (questions 1–10 kept, 11 folded) is not stated in this text. Open:
  whether the map should be stated explicitly for a reader moving from the draft to this text.
 
 ## 12. Links to the spec
@@ -669,8 +648,7 @@ The owner's decision, with the findings of the reviews folded in.
  lead is the seat whose bundle holds `leads` (009 commitment 11), reached by `lead@<team>`
  (an owner decision; 002); `lead` is reserved as a seat name and as a nickname.
 7. **A nickname is unique within the team, two teams may share one, and it confers nothing**
- (two owner decisions), the owner on question 5: two teams can have the same nickname;
- at the 0.5.0 line a seat field in the file's digest, unique in its team). It is never equal to a
+ (two owner decisions: the owner settled on question 5 that two teams can have the same nickname; at the 0.5.0 line a seat field in the file's digest is unique in its team). It is never equal to a
  seat name of its team; `@<nickname>` resolves in the caller's team first, then across the
  entity, and is refused with the candidates listed when two teams match; a human surface that
  spans teams prints `<nickname>@<team>`; the registry id is the canonical form (002, the

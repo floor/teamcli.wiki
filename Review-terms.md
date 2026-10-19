@@ -26,19 +26,19 @@
  a Claude seat may review where the floor allows. Source: the owner, 2026-10-07 (the 4 October rule
  removed).
 3. **A reviewer reads what the round's brief names and nothing of the author's working files**, so
- that a self-review by the author's lab is a work file and never a verdict. Source: the review process; the round-1 brief.
+ that a self-review by the author's lab is a work file and never a verdict. Source: the review process.
 
 ## 3. How a reviewer answers
 
 1. **Alone, blind to the other verdicts**, on the text frozen at the brief's commit, and the verdict
  names that commit (`frozen-at`). Any edit to an in-scope file voids the round. Source: the review process;
- the round-1 brief; RFC 006 commitment 4.
+ RFC 006 commitment 4.
 2. **One file per reviewer and round**, signed with the model as run, ending with the verdict line:
  `VERDICT: PASS`, `ACCEPT-WITH-CHANGES` with the exact changes, or `NO` with the blocker, each finding
  cited to a file and a line. A file without the verdict line is no answer. Source: the review process; the
  board setting, rule 1.
 3. **A reviewer's lab reads its own lab's text never**, and a reviewer swapped in reads the whole text,
- not the changes since the last round. Source: an owner decision (the Charter's round 5 re-run);
+ not the changes since the last round. Source: an owner decision;
  the board setting, rule 5.
 
 ## 4. Silence, the limit, and the replacement
@@ -105,5 +105,4 @@ rounds shared one deadline with no fold landing before all had closed.
 7. Whether to change §6.3's request from “by name in the brief” to “by the organiser”, as a round-1 review proposes.
  This changes the rule's condition and is deferred rather than silently adopted.
 8. What exact fold note should record the existing Board §4.3 detail on both positions and this
- round's shared-deadline exception to §4.2? These optional suggestions from
-, A round-1 review suggests optional wording and gives no exact replacement; its line 52 records a stale brief quotation.
+ round's shared-deadline exception to §4.2? A round-1 review suggests optional wording and gives no exact replacement.

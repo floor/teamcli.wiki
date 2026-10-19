@@ -8,7 +8,7 @@ What team and cast does the project need, what is a backlog to TeamCLI, how does
 
 ## 2. What we propose
 
-The module registers no capability (Kernel §13): the Runtime hosts the commands and acts, and the Kernel owns the resource envelope, disclosure and broker refusals. BCP 14 keywords mark promises; Today lines state facts. The original says six chapters but has A–G; every original letter is retained, with H added by an owner decision, I by an owner decision and J by an owner decision and -12. Commitments 1–22 retain their wording and numbers; 23–27 add the project analysis and casting. Chapter K adds commitments 28–33 for the settled answers of an owner decision and -33, qualifying earlier budget wording as stated there.
+The module registers no capability (Kernel §13): the Runtime hosts the commands and acts, and the Kernel owns the resource envelope, disclosure and broker refusals. BCP 14 keywords mark promises; Today lines state facts. The original says six chapters but has A–G; every original letter is retained, with H, I and J added by owner decisions. Commitments 1–22 retain their wording and numbers; 23–27 add the project analysis and casting. Chapter K adds commitments 28–33 for settled owner answers, qualifying earlier budget wording as stated there.
 
 ### A. The source and the record
 
@@ -330,7 +330,7 @@ Cost records follow the registry's existing grants (an owner decision). Collecti
 
 A wrong reading may report, refuse, batch or hold, never spend, open an account, raise a limit, type into a human pane or interrupt a turn. A hold stops the next pull. Swaps wait for idle and stay within already declared accounts. Neither a plan’s proposed budget increase nor a mark supplies the owner’s word. Unknown and stale are never room.
 
-Chapter J qualifies the older idle wording above and in commitment 20: the Runtime's bounded task-boundary queue and broken-seat exception apply under an owner decision and -03. A reading supplies no new authority for a swap. Project analysis and casting MUST stay within already authorized reads, project visibility, owner model rules and grants; proposing a team or a different lab never permits disclosure by itself.
+Chapter J qualifies the older idle wording above and in commitment 20: the Runtime's bounded task-boundary queue and broken-seat exception apply under owner decisions. A reading supplies no new authority for a swap. Project analysis and casting MUST stay within already authorized reads, project visibility, owner model rules and grants; proposing a team or a different lab never permits disclosure by itself.
 
 Marks are owner-set and only tighten; a seat cannot loosen its own limit, and lower levels may turn automatic acts off, never on — except a lead setting `act` for its own team under commitment 32's the Kernel's Lifecycle delegation section delegation record and within the entity's envelope. The floor is a privileged notice whose owner recipient cannot be removed or self-subscribed to. A wrong reading never widens the resource envelope.
 
@@ -428,26 +428,24 @@ The original’s concrete alternatives are a push versus autonomous pull, a sepa
 
 24. **The universe library’s business model** — settled by an owner decision: there is no paid tier now; a free API serves public-domain universes first, with a later paid tier for curated or verified universes and private hosting only after legal advice and ten public-domain universes in real use.
 
-25. **Round-1 proposals, pending decisions.** The proposals below from
- are questions under the
- exact-fold rule; no commitment or implementation is added by carrying them here.
+25. **Round-1 proposals, pending decisions.** The proposals below are questions; no commitment or implementation is added by carrying them here.
 
- | Existing question | Proposal to decide | Verdict lines |
- |---|---|---|
- | §10.1 | Should repository roots be checked per seat/team, missing skills escalate once, blockers wait until done, and escalation be recorded once per item/reason to lead or owner? | 71–75 |
- | §10.2 | Should intake use an inherited owner policy, with team-local tightening and no separate file-source filter by default, while preserving scope/skill checks? | 81–83 |
- | §10.3 | Should lease-duration default to 30 minutes, renew through hooks and watch while working, stop on unreachable/dead/over-threshold idle, and live in a shared Runtime store keyed by task/seat/agent/epoch, signed and atomically renewed with idempotent claims? | 89–91 |
- | §10.4 | Should the broker call the capability resolver per requesting seat for backlog/claim, local file listing use scoped read, and tracker listing require use-broker and field policy? | 97–99 |
- | §10.5 | Should the task record add state defaulting to asked, map tracker triage/backlog/unstarted to asked, started to taken or checked, completed to done, exclude canceled, and permit claims only for asked items with done blockers? | 105–107 |
- | §10.6 | Should the minimum include one deadline notice to the lead, ETA beside the lease, capped empty-queue back-off waking on bus events, and inherited quiet-hours? | 113–117 |
- | §10.7 | Should signed take/release/expiry records carry task, seat, agent, action, time, source and admitting rule in the shared Runtime store for Measurement and Workflow? | 123 |
- | §10.8 | Should an authorized claim move the tracker item to In Progress and write a holder comment with seat, agent and lease-until, while closure requires the owner's or delegated gate/merge/lead rule? | 129–131 |
- | §10.16 | Should recovery count and margin become budget policy settings using the spec's initial defaults until measured? | 137 |
- | §10.18 | Should price tables have effective-from versions, subscription money be amortized per billing window as fee/tokens, and sparse comparable history produce unknown/low confidence with N, while resource currencies stay distinct? | 143–147 |
- | §10.19 | Should plan approval create a soft earmark while each dispatch makes and reconciles the Kernel hard reservation? | 153–155 |
- | §10.21 | Should both entrances produce the same explained proposal and preview/approval gate, differing only in preference gathering? | 161 |
- | §10.22 | Should a fresh bounded invocation with goal, constraints, approved repositories and visibility be default, with in-place use only for an already authorized session? | 167 |
- | §10.23 | Should local detection precede a one-screen first-reader preview naming path, visibility, lab and model, then one scoped read authorization, unless already covered? | 173–176 |
+ | Existing question | Proposal to decide |
+ |---|---|
+ | §10.1 | Should repository roots be checked per seat/team, missing skills escalate once, blockers wait until done, and escalation be recorded once per item/reason to lead or owner? |
+ | §10.2 | Should intake use an inherited owner policy, with team-local tightening and no separate file-source filter by default, while preserving scope/skill checks? |
+ | §10.3 | Should lease-duration default to 30 minutes, renew through hooks and watch while working, stop on unreachable/dead/over-threshold idle, and live in a shared Runtime store keyed by task/seat/agent/epoch, signed and atomically renewed with idempotent claims? |
+ | §10.4 | Should the broker call the capability resolver per requesting seat for backlog/claim, local file listing use scoped read, and tracker listing require use-broker and field policy? |
+ | §10.5 | Should the task record add state defaulting to asked, map tracker triage/backlog/unstarted to asked, started to taken or checked, completed to done, exclude canceled, and permit claims only for asked items with done blockers? |
+ | §10.6 | Should the minimum include one deadline notice to the lead, ETA beside the lease, capped empty-queue back-off waking on bus events, and inherited quiet-hours? |
+ | §10.7 | Should signed take/release/expiry records carry task, seat, agent, action, time, source and admitting rule in the shared Runtime store for Measurement and Workflow? |
+ | §10.8 | Should an authorized claim move the tracker item to In Progress and write a holder comment with seat, agent and lease-until, while closure requires the owner's or delegated gate/merge/lead rule? |
+ | §10.16 | Should recovery count and margin become budget policy settings using the spec's initial defaults until measured? |
+ | §10.18 | Should price tables have effective-from versions, subscription money be amortized per billing window as fee/tokens, and sparse comparable history produce unknown/low confidence with N, while resource currencies stay distinct? |
+ | §10.19 | Should plan approval create a soft earmark while each dispatch makes and reconciles the Kernel hard reservation? |
+ | §10.21 | Should both entrances produce the same explained proposal and preview/approval gate, differing only in preference gathering? |
+ | §10.22 | Should a fresh bounded invocation with goal, constraints, approved repositories and visibility be default, with in-place use only for an already authorized session? |
+ | §10.23 | Should local detection precede a one-screen first-reader preview naming path, visibility, lab and model, then one scoped read authorization, unless already covered? |
 
 26. **Round-1 housekeeping requests.**,
  lines 83 and 85, asks to refresh four brief quotations and remove the done/review sidecars outside

@@ -481,7 +481,7 @@ proposed answers.
 
 - [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §3 — the rules text's build and its carriers by CLI.
 - [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §3 — the message history and the receipts.
-- — the owner's directions of
+- The owner's directions of
  2026-10-18, folded here as commitments 13–16: the vault's schema and operations, task-scoped
  context and handovers, and the vault grant's scope.
 - [projects-and-knowledge.md](https://github.com/floor/teamcli/blob/main/docs/specs/projects-and-knowledge.md) — the project root, the

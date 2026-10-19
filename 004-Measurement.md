@@ -351,26 +351,20 @@ moved to 008's chapter I. The three readings the outline weighed, kept as the re
  nobody leading), unanswered by any decision so far. Point 1 (how the owner is asked the first
  time) moved to 008's chapter I with the project analysis, on the audit's row.
 
-7. **Round-1 proposals on the right to look.** Is the existing Kernel `read` sufficient, as
-, lines 124–130, and
-, lines 71–73, propose?
+7. **Round-1 proposals on the right to look.** Is the existing Kernel `read` sufficient, as round-1 reviews propose?
 8. **Round-1 proposals for the remaining questions.** Should the report divide metric definitions,
  check columns, and container/cadence/assembly among 004, 005 and 010, with owner and lead as
  default readers (§10.3)? Should a shared finding record live under the project's `.agents/`,
  with id, kind, source, observation time/observer, subject, facts or estimate, status and correction
  trace, retained for 90 days by default (§10.4)? Should comparability require matching role,
  work kind and check bar, a minimum sample, and display N, model/version/effort, rework and cost
- without a scalar ranking (§10.5)? These are proposals from
-, lines 79–100;
-, lines 138–171, asks to keep those
- questions open and names the missing task field or derivation for comparability.
+ without a scalar ranking (§10.5)? These are round-1 proposals; one asks to keep those questions open and names the missing task field or derivation for comparability.
  For §10.6, should “well” use delivery/check outcomes, active/wait time, quota stops and cost per
  delivered task, with independent check and owner/lead acceptance? Are structured session, task,
  check, message-stage and quota records sufficient without full transcripts or raw project contents?
  Should findings go to the owner when no lead exists, with the sole seat reading within its scope?
- These proposals from the former verdict, lines 107–110, remain questions; its line 109 leaves the
- existing proposal-default rule unchanged. The latter verdict, lines 179–182, asks to retain the
- four source questions until a decision is recorded.
+ These round-1 proposals remain questions: one leaves the existing proposal-default rule
+unchanged, and another asks to retain the four source questions until a decision is recorded.
 
 ## 12. Links to the spec
 

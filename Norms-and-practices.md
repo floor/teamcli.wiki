@@ -114,7 +114,7 @@ Status: **followed** (we do it today), **adopt** (start now), **later** (planned
 
 ### Original §5. Rollout
 
-1. **This page's round:** at least three non-Claude reviews (the floor in review-terms.md §1), then
+1. **This page's round:** at least three non-Claude reviews (the minimum in [Review terms](https://github.com/floor/teamcli/wiki/Review-terms) §1), then
  the board; at acceptance original §3 (the series rule above, in §2) folds into the review process and this
  page keeps original §§2 and 4.
 2. **New texts follow the series rule (original §3, above in §2) from this page on**, whatever their
