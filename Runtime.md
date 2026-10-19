@@ -621,7 +621,7 @@ that precedes it is commitment 50 (chapter D).
     configuration first and fall back to the machine's billing-accounts configuration when absent
     there, building the provider's environment and CLI arguments from the entity's launch account
     without storing secrets in any file. The owner-signed entities file MUST remain the single
-    source for an entity's declared roots and entity policies (Kernel the Kernel's Policies section §2.12;
+    source for an entity's declared roots and entity policies (the Kernel's Policies section §2.12;
     commitment 27), while the per-entity subfolder holds only unsigned, owner-only mode `0600`
     operational files. When a seat's account resolves to a launch account, TeamCLI MUST require the
     team to declare its entity, attribute usage to the launch account's mapped billing target,
