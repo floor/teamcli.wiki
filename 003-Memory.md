@@ -259,7 +259,7 @@ what 0.5.0 does.
     Compaction **SHOULD** be a planned handover at a threshold — the seat asks for its handover, the
     conversation ends, and a fresh one starts from it — not the model's automatic summary mid-task.
     A lead's working state **MUST** live in a state record that survives its restart, not in its
-    context. (the owner's directions of 2026-10-18; an owner decision; Runtime commitments 13, 26)
+    context. (the owner's directions of 2026-10-18; two owner decisions; Runtime commitments 13, 26)
     *Spec:* the handover's record is the Runtime's; the vault's operations are §12's. *Proof:* none
     yet.
     **Today (v0.5.0).** No. A seat's conversation is its CLI's session and lasts as long as the
