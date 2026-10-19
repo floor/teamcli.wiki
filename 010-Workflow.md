@@ -51,7 +51,7 @@ When the owner wants something done, who takes it, who does it, who checks it, a
 
 > The owner, 2026-10-16: "Why do we even push, we are in a dev local env? … no review, no push. we will push when the work is done. we can merge locally." Then: "remember this as very important and the default mode as now. This will be defined by project, team."
 
-How building work moves from a builder to the trunk is a **setting**, declared per entity, project and team, inherited downwards like the chain of command (commitment 8); a lower level may choose another mode. It is the `development-mode` policy of the policy format (the Kernel's Policies section), advised until the tool runs the steps itself.
+How building work moves from a builder to the trunk is a **setting**, declared per entity, project and team, inherited downwards like the chain of command (commitment 8); a lower level may choose another mode. It is the `development-mode` policy of the catalogue (the Kernel's Policies section), advised until the tool runs the steps itself.
 
 **`local-fast` (the default).**
 1. Builders commit to their own **local** branch in their worktree. No push, no pull request, no per-commit CI, no per-commit review.
@@ -66,7 +66,7 @@ Why: on 2026-10-16 a sprint run with a push per seat through a shared check took
 
 > The owner, 2026-10-17, 00:55: "We did very well together today. We have accelerated the development rhythm significantly … But all this should be handled by the workflow that does not exist yet."
 
-A **round** is the unit of a team's building work under a development mode. It opens with `round start`, runs while builders commit and the integrator merges, watches its own liveness, and ends with `round close`, a fixed sequence that leaves a report. Every threshold and step below is a **setting** per entity, project and team, with its default and at-the-tag state in the round specification ([Specs-round](https://github.com/floor/teamcli/wiki/Specs-round) §3.2), which this text does not repeat; a step that gates is a policy in the policy form (the Kernel's Policies section), and the gate is the Kernel's. Section 3 records how the same round was run by hand on 2026-10-16 and 2026-10-17, which is where each commitment comes from.
+A **round** is the unit of a team's building work under a development mode. It opens with `round start`, runs while builders commit and the integrator merges, watches its own liveness, and ends with `round close`, a fixed sequence that leaves a report. Every threshold and step below is a **setting** per entity, project and team, with its default and at-the-tag state in the round specification ([Specs-round](https://github.com/floor/teamcli/wiki/Specs-round) §3.2), which this text does not repeat; a step that gates is a policy in the catalogue form (the Kernel's Policies section), and the gate is the Kernel's. Section 3 records how the same round was run by hand on 2026-10-16 and 2026-10-17, which is where each commitment comes from.
 
 11. **`round start` opens a round and writes it down.** It MUST write the round's record, whose fields the specification lists (§3.1): the development mode (§2b), the integration branch, the worktrees, the integrator, the seats, the tracker items and the start time. Who may open a round is the Kernel's row for starting work (Kernel §9; the `who-may-start` policy proposed for the Kernel); by default the team's lead.
    *Spec:* [Specs-round](https://github.com/floor/teamcli/wiki/Specs-round) §3.1. *Proof:* none.
@@ -99,9 +99,9 @@ A **round** is the unit of a team's building work under a development mode. It o
    *Spec:* [Specs-round](https://github.com/floor/teamcli/wiki/Specs-round) §3.2, §5 rule 8. *Proof:* none.
    **Today (v0.5.0).** Not built at v0.5.0: no hourly suite runs from the round; `red-stops-merges` is the integrator's discipline and the lead's clearing of the shared marker, and `hourly-suite` is a planned policy row, not in the code (`src/policy/types.ts`).
 
-### 2d. Policies this module defines (policy form)
+### 2d. Policies this module defines (catalogue form)
 
-Two of the round's rules gate, so they are policies, written in the headed format of the Kernel's Policies section and listed there. A module cannot add a refusal (Kernel §13): each is **proposed as enforced**, with the refusal at a gate the Runtime runs under the Kernel's rows; until the Kernel names that gate, each is advised, shown and logged.
+Two of the round's rules gate, so they are policies, written in the headed format of the catalogue of the Kernel's Policies section and listed there. A module cannot add a refusal (Kernel §13): each is **proposed as enforced**, with the refusal at a gate the Runtime runs under the Kernel's rows; until the Kernel names that gate, each is advised, shown and logged.
 
 **`forward-only-install`.** Scope: entity, project, team. Values: `on`, `off`; `on` is tighter. Default: `on`. Kind: proposed enforced, the install step refuses a version older than the running one unless a rollback is declared (reason, the two versions) and recorded; the refusal and the rollback are told to the owner. Set by: the owner; a holder named by grant. Since: 2026-10-17, the owner's direction of 00:55, after the silent rollback of 2026-10-17. Home: this module, commitment 16.
 
@@ -176,7 +176,7 @@ The round was run by hand before it was written: one integration branch in `loca
 | 21 | The workflow graph, enforced by the orchestrator | Not built at v0.5.0: no graph is parsed or enforced and no transition is refused; the round of §2c runs as a by-hand playbook |
 | 22 | Effects never fire-and-forget: hooks, the workflow reconciler | Not built at v0.5.0: effects are fire-and-forget; the bus reconciler of the events spec is built at int/0.5.1 (8acb470b), unreleased |
 | 23 | The reusable-workflow library | Not built at v0.5.0: no workflow library exists; evening–morning is a written definition (docs/workflows/evening-morning.md) |
-| §2d | The two policies | Both proposed as enforced, planned rows of the policy registry, not in `src/policy/types.ts` at `v0.5.0` — advised in intent until the Kernel names their gate |
+| §2d | The two policies | Both proposed as enforced, planned rows of the policy catalogue, not in `src/policy/types.ts` at `v0.5.0` — advised in intent until the Kernel names their gate |
 | — | `team send` | Delivers between seats with a sender header and an outcome; at v0.5.0 the socket leg is not opened and the typed leg delivers (the `delivery-order` policy of 002) |
 | — | The close's review aids | `team commits check <ref> [--since <ref>] [--file <path>] [--json]` exists, the commit and range check against the team file's seat list |
 | — | Earlier proposals | Seven points from an earlier revision await the owner point by point |
@@ -187,7 +187,7 @@ This module adds no gate and no refusal (Kernel §13): every refusal named above
 
 ## 8. Where it sits, and what it leaves to others
 
-Module 010, rank 8: it uses the Kernel's authority (§5, §9, §13, §15) and the Runtime's item lifecycle and seat state (runtime.md commitments 8 and 24), and only selects among settings; the seat state's ranked sources and labels are the Runtime's, the receipt is 002's, the thresholds' enforced names and defaults are the policy registry's, and the machine's heavy-slot rules the round's hourly suite obeys are the operations texts'. The formats of the round — the record, the settings, the close sequence, the timings, the report, the markers — are the round specification's ([Specs-round](https://github.com/floor/teamcli/wiki/Specs-round)).
+Module 010, rank 8: it uses the Kernel's authority (§5, §9, §13, §15) and the Runtime's item lifecycle and seat state (runtime.md commitments 8 and 24), and only selects among settings; the seat state's ranked sources and labels are the Runtime's, the receipt is 002's, the thresholds' enforced names and defaults are the policy catalogue's, and the machine's heavy-slot rules the round's hourly suite obeys are the operations texts'. The formats of the round — the record, the settings, the close sequence, the timings, the report, the markers — are the round specification's ([Specs-round](https://github.com/floor/teamcli/wiki/Specs-round)).
 
 ## 9. Prior art and alternatives
 
@@ -218,5 +218,5 @@ The by-hand playbook of 2026-10-16 and 2026-10-17 is the prior art §3 records; 
 ## 12. Links to the spec
 
 - [Specs-round](https://github.com/floor/teamcli/wiki/Specs-round) — the round's formats: the record (§3.1), the settings with defaults and what exists at the tag (§3.2), the close sequence (§3.3), the timings and the daily report (§3.4), the install and the rollback (§3.5), and the rules as BCP-14 lines (§5).
-- [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) — the policy entry, the four level sources and the catalogue; this module's two policies are rows of `registries/policy-names.md` (`forward-only-install`, `round-close-sequence`, both proposed as enforced, planned rows of the policy registry, not in `src/policy/types.ts` at `v0.5.0` — advised in intent until the Kernel names their gate) and the liveness thresholds are the enforced names listed there.
+- [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) — the policy entry, the four level sources and the catalogue; this module's two policies are rows of `registries/policy-names.md` (`forward-only-install`, `round-close-sequence`, both proposed as enforced, planned rows of the policy catalogue, not in `src/policy/types.ts` at `v0.5.0` — advised in intent until the Kernel names their gate) and the liveness thresholds are the enforced names listed there.
 - Registries contributed: none beyond those policy-names rows; this module adds no event kind, exit code or capability.

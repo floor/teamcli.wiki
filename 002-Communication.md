@@ -112,7 +112,7 @@ stay in this module.
    the exception messaging.md's "What delivered means" describes; trigger-only delivery stays the
    target promise, and this leg is the gap disclosed. The watch still rings
    `Team: run team messages` when a mailbox record waits, and nudges `Team watch: reports are
-   waiting in.agents/team.log`; nothing writes a mailbox record yet.
+   waiting in .agents/team.log`; nothing writes a mailbox record yet.
 
 2. **A message is a record.** A message MUST be a record: who it is from, who it is for, what kind
    of thing it is (a task, a result, a question, an answer, a thing ready to be accepted, a thing
@@ -371,6 +371,7 @@ stay in this module.
     not in this build (`src/commands/send.ts`) — and no clock names one.
 
 **Accepted 2026-10-18 as amendment 01; frozen, editorial changes only.**
+
 The eighteen commitments below are 002 amendment 01's, accepted on 2026-10-18 under the
 owner's delegation (two owner decisions) and folded as the text stood at batch 11 (`9cc3b10`). They run on from the sixteen above and are
 frozen: editorial changes only, until a later amendment. Their Today lines read at int/0.5.1
@@ -936,7 +937,7 @@ Raised by the re-lay:
 
 12. **Who may talk to whom: setting or refusal?** If TeamCLI declines to deliver a message the
     setting does not allow, that is a refusal, and a module may not add one (Kernel §13). Decided
-    for this release line (an owner decision): admission is a setting; the expected answer for 002 amendment 01 is a policy of the enforced kind whose gate is the Kernel's; the round confirms.
+    for this release line (an owner decision): admission is a setting; the expected answer for the amendment is a policy of the enforced kind whose gate is the Kernel's; the round confirms.
 13. **`team send`'s authority.** The admit rules are a fixed list in the code. If they are
     enforced, which Kernel capability backs them, given that the vocabulary is closed and has none
     for sending? For this release line, none: admission is a setting (an owner decision); the Kernel

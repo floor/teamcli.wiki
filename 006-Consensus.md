@@ -373,8 +373,7 @@ text.
    commitment 8 enforced by the tool when votes exist.
 5. **The unanswered voice and the watch.** The link the Runtime lacks is a message with a due time
    and a receipt: the asking is a `team send` of kind `question` with `--wait` on its thread, and
-   the missing answer is the thread's `timeout` plus the seat event that explains it (002's
-   the Kernel's Grants section). Confirm that the link is 002's and not a record of this module.
+   the missing answer is the thread's `timeout` plus the seat event that explains it (002's amendment 01). Confirm that the link is 002's and not a record of this module.
 6. **One text or the missing half of 005.** 005 keeps the finding and its closing (commitment 6)
    and the review of the whole (commitment 11) and cites this module for how several voices decide;
    this module keeps the means, the counting, the floor, silence, the end of rounds, lending and

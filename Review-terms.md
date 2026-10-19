@@ -16,7 +16,7 @@
    ("none the author's and never the authoring model"); the owner's correction of 2026-10-15 relayed for
    Board (§3.8: "an independent reviewer is not the authoring model").
 3. **At most one reviewer from the lab that coordinates the round**, so that the organiser's lab never
-   makes a majority. Source: the owner's decision of 2026-10-07 that no lab is reserved for a role and the 4 October rule is removed (`../../decisions/decisions.md`, entry 10), and the practice since RFC 001 (no round had more than one reviewer from the coordinating lab).
+   makes a majority. Source: the owner's decision of 2026-10-07 that no lab is reserved for a role and the 4 October rule is removed (the decisions log, entry 10), and the practice since RFC 001 (no round had more than one reviewer from the coordinating lab).
 4. **Where only one lab, or one model, is available, the decision says so**, and the round counts as
    one lab's, below the floor. Source: RFC 006 commitment 6; Board §3.7.
 

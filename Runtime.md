@@ -386,6 +386,7 @@ addresses a seat by what the registry says it is.
    starter are supporting pieces only, and no proposal or preview transaction exists.
 
 **Accepted 2026-10-18 as amendment 01; frozen, editorial changes only.**
+
 Commitment 51 below is Runtime amendment 01's: accepted on 2026-10-18 under the owner's delegation
 (two owner decisions) and folded as the text stood at batch 11 (`9cc3b10`). Its four sibling
 clauses sit in the chapters Runtime amendment 01 declares — 49 in chapter C, 50 in D, 52 in I, 53 in J —
@@ -457,6 +458,7 @@ that precedes it is commitment 50 (chapter D).
    agent record: the commit-signature policy's model match needs it (§10, question 11).
 
 **Accepted 2026-10-18 as amendment 01; frozen, editorial changes only.**
+
 49. **A seat's conversation is resumed deterministically, or the seat is refused.** When a seat
     declares conversation resume, TeamCLI MUST pre-assign a deterministic conversation identifier
     at initial launch or resume the recorded conversation identifier across CLI process exits only
@@ -616,6 +618,7 @@ that precedes it is commitment 50 (chapter D).
     10's process identity, with the agent session herdr reports), which is as far as waking goes.
 
 **Accepted 2026-10-18 as amendment 01; frozen, editorial changes only.**
+
 50. **A seat's declared account resolves against the entity's launch accounts first.** TeamCLI
     MUST resolve a seat's declared account against the entity's secret-adjacent launch-accounts
     configuration first and fall back to the machine's billing-accounts configuration when absent
@@ -997,6 +1000,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
     `down` per team.
 
 **Accepted 2026-10-18 as amendment 01; frozen, editorial changes only.**
+
 52. **Declared gates run under bounded machine-wide slots.** TeamCLI MUST run a project's declared
     light check, background hub sweep, hourly full suite and pre-push gate under bounded
     machine-wide light, heavy and hourly slot locks that reclaim dead holder processes by checking
@@ -1051,6 +1055,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
     advised names gate nothing, and the owner's notice is the command's log line.
 
 **Accepted 2026-10-18 as amendment 01; frozen, editorial changes only.**
+
 53. **One entity-root command and one-release forwarders carry the migration.** TeamCLI MUST
     provide a canonical entity-root lookup command (`team root`) and an in-process
     launch-environment forwarder command (`team launch-env`), so the remaining launch,
@@ -1290,8 +1295,7 @@ controls, and Runtime amendment 01's launch, account and gate mechanics.
 Tier 2, between the Kernel it conforms to and the modules that use it (Kernel §16; the organisation
 of 2026-10-17). It implements the registry, the seat state, the launch, the channels' adapters, the
 watch, the resolver's mechanics, the records and the meters; it defines no capability, no admission
-rule's authority and no policy. Who may run which command and who may agree to more: the Kernel and
-Runtime amendment 01. The policy object, its levels and its catalogue: the Kernel's Policies section. How agents and people
+rule's authority and no policy. Who may run which command and who may agree to more: the Kernel and the Kernel's Grants section. The policy object, its levels and its catalogue: the Kernel's Policies section. How agents and people
 reach each other, what a message's receipt means, and the rules of a pane: 002 Communication; this
 text supplies the adapters, the records and the outcome words. What a role is and which seat holds
 `leads`: 009; the Runtime reads the mark. The round, its liveness thresholds and its daily report:

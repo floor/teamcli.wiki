@@ -579,7 +579,7 @@ Registries this text contributes to, in the row shape, in that spec's §6: **`po
 or a role's; and `universes add` — planned under an owner decision),
 **`config`** (`universe` — planned at entity, project and team level under two owner decisions,
 handed to [Specs-config](https://github.com/floor/teamcli/wiki/Specs-config)), and **`briefs`** (`general` — the general
-seat brief,, shipped in 0.5.1 as the built-in
+seat brief, shipped in 0.5.1 as the built-in
 default, delivered by drop and never typed; the registry record under an owner decision).
 
 Handed to other specs through this section, not copied here:
