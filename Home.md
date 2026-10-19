@@ -51,5 +51,5 @@ The full list, with each page's status, is in the [RFCs index](https://github.co
 ## History
 
 The earlier public RFCs 000–009, and the earlier Kernel and Architecture pages, remain readable under
-History, unchanged apart from their links. [The earlier RFC index](https://github.com/floor/teamcli/wiki/History-RFCs-index)
+History, unchanged apart from their links and one outdated term. [The earlier RFC index](https://github.com/floor/teamcli/wiki/History-RFCs-index)
 is the way in.

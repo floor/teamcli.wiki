@@ -29,7 +29,7 @@ only by a new amendment that names what it supersedes.
 ## History
 
 The earlier public series — RFC 000 to RFC 009, and the earlier Kernel and Architecture pages — remains
-readable under History, unchanged apart from links. Its entry point is
+readable under History, unchanged apart from links and one outdated term. Its entry point is
 [the earlier RFC index](https://github.com/floor/teamcli/wiki/History-RFCs-index).
 
 ## How a public RFC is decided
