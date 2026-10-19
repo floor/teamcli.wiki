@@ -373,7 +373,7 @@ stay in this module.
 **Accepted 2026-10-18 as amendment 01; frozen, editorial changes only.**
 
 The eighteen commitments below are 002 amendment 01's, accepted on 2026-10-18 under the
-owner's delegation (two owner decisions) and folded as the text stood at batch 11 (`9cc3b10`). They run on from the sixteen above and are
+owner's delegation (an owner decision) and folded as the text stood at batch 11 (`9cc3b10`). They run on from the sixteen above and are
 frozen: editorial changes only, until a later amendment. Their Today lines read at int/0.5.1
 (8acb470b, unreleased); the tag v0.5.0 does not build them.
 

@@ -80,7 +80,7 @@ names its source. "Owner decision" means one of the later owner decisions listed
    decision. It is heard and recorded. Source: RFC 006 c3, c6.
 3. A "no" from a reviewer is answered in writing in that round's decision record. A point the board
    decides against the reviewers is recorded as such, with both positions, in the text itself where
-   it matters. Source: archived board setting,not c1/c3/c6.
+   it matters. Source: archived board setting, not c1/c3/c6.
 4. No reviewer holds a veto by repeating a point. Source: archived board setting; RFC 006 c7.
 5. The owner can always revoke a power or stop a team. This is not a vote; it is a Kernel act that
    commits unconditionally. Source: Kernel §5, §9 (stop, machine-wide stop, revoke).
@@ -126,7 +126,7 @@ capability grants".
 
 ## 7. Open questions
 
-1. **Board composition vs the archived setting.** and the accepted
+1. **Board composition vs the archived setting.** The archived setting and the accepted
    Charter (Part 3) name a two-member board (the owner and the main coordinator, the entity orchestrator); an RFC passes
    when both say yes. The owner decision describes the three roles (first assistant, architect, entity
    orchestrator) reaching consensus and reporting. Is the owner a voting member on each decision, only on some kinds, or none? Which kinds?
@@ -148,7 +148,7 @@ name the board and the reviewer count. The Charter correction and the Kernel rew
 applied; the rewording was written against an earlier Kernel and its sentence is now §11. Its
 proposed file names are also stale: the board text is the Board page and the process text is the
 review process.
-7. **Grant vs agreement.** an owner decision makes granting the approval. Kernel §10 keeps an
+7. **Grant vs agreement.** An owner decision makes granting the approval. Kernel §10 keeps an
    `agree` capability, two-granter agreement and an agreement record. How they fit is open.
 8. **Who may set this policy.** The Charter says the owner. May the three roles amend it by
    consensus, or only propose?
@@ -156,7 +156,7 @@ review process.
    decision policy the charter points to", a pending
    Charter correction (§1.1). Who may write this file, how a change is signed, and whether it is
    mirrored in team configuration, are not set. The archive is silent.
-10. **Overlap with the Charter's board companion.** That draft copies the archived board setting. Does this
+10. **Overlap with the archived setting** (formerly the Charter's board companion). That draft copies the archived board setting. Does this
     file replace it?
 11. **Veto and retort sources.** RFC 005 and 006 c1/c3/c6 say nothing explicit on veto or retort.
     Rules 4.3 and 4.4 come from the archived board setting and RFC 006 c7.
@@ -166,14 +166,12 @@ review process.
 
 ## 8. Sources
 
-- RFC 006 Consensus, c1, c3, c6 (c7 cited once):
-
-- RFC 005 Quality, c3 (c2 cited in open questions):
-
-- Archived board setting:
+- RFC 006 Consensus, c1, c3, c6 (c7 cited once): [RFC 006 Consensus](https://github.com/floor/teamcli/wiki/History-RFC-006-Consensus)
+- RFC 005 Quality, c3 (c2 cited in open questions): [RFC 005 Quality](https://github.com/floor/teamcli/wiki/History-RFC-005-Quality)
+- Archived board setting
 - Kernel (accepted 2026-10-09): [Kernel](https://github.com/floor/teamcli/wiki/Kernel) §3, §5, §7, §8, §9, §10, §16, §11 (Review record)
 - Charter (accepted 2026-10-11): [Charter](https://github.com/floor/teamcli/wiki/Charter) Part 2, Part 3
-- Hierarchy proposal: (superseded)
+- Hierarchy proposal (superseded)
 - Historical Charter review precedents: an owner decision (private-reading permission and panel additions) and an owner decision (acceptance after the independent review). Both are active; neither settles the later proposals listed below.
 - Owner decisions (as relayed for this draft, 2026-10-15): pending Charter corrections (no reviewer
   count or board names in the Charter; "not the authoring model"; multi-model review is convention);

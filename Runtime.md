@@ -388,7 +388,7 @@ addresses a seat by what the registry says it is.
 **Accepted 2026-10-18 as amendment 01; frozen, editorial changes only.**
 
 Commitment 51 below is Runtime amendment 01's: accepted on 2026-10-18 under the owner's delegation
-(two owner decisions) and folded as the text stood at batch 11 (`9cc3b10`). Its four sibling
+(an owner decision) and folded as the text stood at batch 11 (`9cc3b10`). Its four sibling
 clauses sit in the chapters Runtime amendment 01 declares — 49 in chapter C, 50 in D, 52 in I, 53 in J —
 each under this heading, each frozen: editorial changes only, until a later amendment. Their Today
 lines read at int/0.5.1 (8acb470b, unreleased); the tag v0.5.0 does not build them.
@@ -886,7 +886,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
     against the target, and a target outside the scope is refused under its own rule. A seat
     resolves within its own team's envelope and never another's. The mechanics are the Runtime's;
     what each capability means, and that a capability is not a competence, stays the Kernel's (§3,
-    §4) (an owner decision c and f).
+    §4) (an owner decision, points c and f).
     *Spec:* [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants), the resolver's mechanics (via §12). *Proof:*
     `test/permissions/resolve.test.ts`.
     **Today (v0.5.0).** Built as described (`src/permissions/resolve.ts`, `src/permissions/who.ts`).
@@ -1383,7 +1383,7 @@ decisions named beside them.
     word, through a setting only the owner turns on, off by default: the catalogue's
     `pane-authority` as written, and the code's `dialogs.trust`. The grants record's row for `team
     answer` is amended to say so.
-16. **Offline behaviour and conflicts.** an owner decision leaves it to specify: a store the machine
+16. **Offline behaviour and conflicts.** An owner decision leaves it to specify: a store the machine
     cannot reach either works from a local cache with queued writes or refuses, and two writers'
     changes either meet the contract's atomic compare-and-set or wait. Nothing is decided here.
 17. **Moving between backends.** The same decision leaves the move to specify, under the names

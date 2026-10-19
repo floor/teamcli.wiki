@@ -10,7 +10,7 @@ How does the series separate decisions from living specifications, and which out
 
 ### Glossary: adapter, plugin and profile
 
-The terms follow. The examples describe that design proposal, not a claim that every adapter or plugin already ships.
+The terms follow [Specs-workspace-adapters](https://github.com/floor/teamcli/wiki/Specs-workspace-adapters#2-terms). The examples describe that design proposal, not a claim that every adapter or plugin already ships.
 
 | Term | Meaning | Examples in the proposal |
 |---|---|---|
@@ -78,7 +78,7 @@ Status: **followed** (we do it today), **adopt** (start now), **later** (planned
 ### Texts and specs
 - **BCP 14 (RFC 2119, RFC 8174):** normative keywords. *Adopt, in new texts from this page on.*
 - **MADR:** the common decision-record template (context, options, decision, consequences, status).
-  the owner decisions log already carries that content under its own fields (§6, question 3). *Followed in
+  The owner decisions log already carries that content under its own fields (§6, question 3). *Followed in
   substance; not adopted as a template.*
 - **The Rust RFC template:** the model for §3.7's additions. *Adopt.*
 

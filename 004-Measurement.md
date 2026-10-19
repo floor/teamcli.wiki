@@ -57,7 +57,7 @@ Thirteen commitments in four chapters. Chapter A keeps the measurement subjects,
    *Spec:* [Specs-seat-state-and-watch](https://github.com/floor/teamcli/wiki/Specs-seat-state-and-watch) (the checks).
    *Proof:* `src/watch/checks/idle.ts`, `team-idle.ts`; analytical proof none yet.
    **Today (v0.5.0).** Watch observes idle states; no shape/work comparison. The thresholds of
-   the watch (Runtime commitment 20), sixteen checks (`seat-state-and-watch.md` §3.3), and the owner decision's resolved idle thresholds and
+   the watch (Runtime commitment 20), sixteen checks (`seat-state-and-watch.md` §3.3), and the idle thresholds an owner decision resolved and
    once-per-idle-period owner escalation (`src/watch/checks/idle.ts:7–10,30–37`) are built at
    `v0.5.0`, while team-shape analysis is not built.
 
@@ -256,7 +256,7 @@ the tag on 2026-10-19: no per-stage timestamps in the code.
 |---|---|---|
 | 2 | A team's work | State, log and usage observations exist; no delivery/queue timing analysis or pull history. `src/labels/state.ts`, `src/log.ts`, `src/tasks/lease.ts`; analytical proof none yet. |
 | 3 | Each agent and lab on this work | Usage windows and provenance exist; no performance comparison or cost attribution. `src/information/usage.ts`; proof `test/usage-quota.test.ts` for readings only. |
-| 4 | Team shape | Watch observes idle states and implements the owner decision's resolved idle thresholds and once-per-idle-period owner escalation (`src/watch/checks/idle.ts:7–10,30–37`, `team-idle.ts`), while team-shape analysis is not built; analytical proof none yet. |
+| 4 | Team shape | Watch observes idle states and implements the idle thresholds an owner decision resolved and once-per-idle-period owner escalation (`src/watch/checks/idle.ts:7–10,30–37`, `team-idle.ts`), while team-shape analysis is not built; analytical proof none yet. |
 | 5 | Plan versus actual | No estimate; plan display marks overdue dates. `src/commands/plan.ts`, `src/tasks/adapter.ts`; proof `test/plan.test.ts`. |
 | 6 | Sourced findings | Usage reports source and age; general finding/correction record unbuilt. `src/information/quota.ts`; proof `test/usage-quota.test.ts` for readings only. |
 | 7 | Observed measures | Ranked state sources (blocking conditions first; recent trace overriding an idle hook/screen/herdr word) and observed quota figures exist; broader work measurement unbuilt. `src/labels/state.ts`, `src/information/quota-observe.ts`; proof `test/seat-state.test.ts`, `test/usage-quota.test.ts`. |
@@ -328,7 +328,7 @@ moved to 008's chapter I. The three readings the outline weighed, kept as the re
 
 ## 10. Open questions
 
-1. **The merge — settled.** an owner decision settles it: 004 stands as Measurement, the project
+1. **The merge — settled.** An owner decision settles it: 004 stands as Measurement, the project
    analysis is 008's chapter I. This draft carries the settlement out (commitment 1 moved, §9
    reconciled); the round records it.
 2. **The right to look, in the Kernel's words.** RFC 004 says analysing is a right of its own, by

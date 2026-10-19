@@ -332,7 +332,7 @@ A wrong reading may report, refuse, batch or hold, never spend, open an account,
 
 Chapter J qualifies the older idle wording above and in commitment 20: the Runtime's bounded task-boundary queue and broken-seat exception apply under owner decisions. A reading supplies no new authority for a swap. Project analysis and casting MUST stay within already authorized reads, project visibility, owner model rules and grants; proposing a team or a different lab never permits disclosure by itself.
 
-Marks are owner-set and only tighten; a seat cannot loosen its own limit, and lower levels may turn automatic acts off, never on — except a lead setting `act` for its own team under commitment 32's delegation record of the Kernel's Lifecycle delegation section and within the entity's envelope. The floor is a privileged notice whose owner recipient cannot be removed or self-subscribed to. A wrong reading never widens the resource envelope.
+Marks are owner-set and only tighten; a seat cannot loosen its own limit, and lower levels may turn automatic acts off, never on — except a lead setting `act` for its own team under commitment 32's delegation record in the Kernel's Lifecycle delegation section and within the entity's envelope. The floor is a privileged notice whose owner recipient cannot be removed or self-subscribed to. A wrong reading never widens the resource envelope.
 
 The same-user limit is Kernel §14: unsigned leases, the local socket, reading stores and policy files protect against mistakes, not a hostile sibling process, until containment. The broker dev-mode question is settled by an owner decision and implemented at v0.5.0: broker remains outside gate lifting (`src/policy/types.ts`).
 
