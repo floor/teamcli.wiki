@@ -117,7 +117,7 @@ Example:
 
     Read <home>/.config/team/demo-3f9c2a8e1d7b/rules/implementer.md (sha256 5e1d0a9c4b2f): your standing rules for this session; reply ready and wait for your brief.
 
-A path is typed only when every character is in `A B C ... Z a b c ... z 0 9. _ / @ + -`; a path
+A path is typed only when every character is in `A B C ... Z a b c ... z 0 9 . _ / @ + -`; a path
 holding whitespace or anything else is refused, never quoted or escaped. The line is read back row
 by row — every visible character in order, a row break allowed to stand for at most one space or
 nothing — and only then is Enter pressed, once. A box that already holds exactly the line is
@@ -131,7 +131,7 @@ The refusals a message seat can meet, in the launch's words:
 | `<seat>: left out: rules not typed: its rules file's place holds <what>; the owner removes it, then runs up again` | the final name holds anything but this user's `0600` regular file |
 | `<seat>: left out: rules not typed: its rules file did not read back as written; check the project state folder, then run up again` | the write landed and read back as another text |
 | `<seat>: left out: rules not typed: its rules file could not be written; check the project state folder, then run up again` | any other write fault |
-| `<seat>: left out: rules not typed: its rules file's path can't be typed safely: the read-back can't prove a path outside letters, digits and. _ / @ + -; rename the seat or move the project, then run up again` | the path holds a character the read-back cannot prove |
+| `<seat>: left out: rules not typed: its rules file's path can't be typed safely: the read-back can't prove a path outside letters, digits and . _ / @ + -; rename the seat or move the project, then run up again` | the path holds a character the read-back cannot prove |
 | `<seat>: left out: rules typed, not sent: the rules file changed after it was written` | the before-Enter look found another text; Enter was not pressed |
 
 `team status` and `team doctor` check a message seat's file against the live file's rules text and

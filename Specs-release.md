@@ -170,7 +170,7 @@ Validates the `.agents/team.yaml` `releases` section against the schema and rule
 bun scripts/check-release-date.ts <version>
 ```
 
-Reads `CHANGELOG.md` from the repository root (`process.cwd`). Invoked in `.github/workflows/release.yml` (`bun scripts/check-release-date.ts "${GITHUB_REF_NAME#v}"`) before publishing to verify that `CHANGELOG.md` has a bracketed `## [<version>] - YYYY-MM-DD` section with a real calendar date (not the `YYYY-MM-DD` placeholder). Exits `0` when the bracketed section exists with a valid calendar date, `1` when the section is missing or its date is a placeholder or invalid calendar date, and `2` when `<version>` (`process.argv[2]`) is missing or `CHANGELOG.md` cannot be read.
+Reads `CHANGELOG.md` from the repository root (`process.cwd()`). Invoked in `.github/workflows/release.yml` (`bun scripts/check-release-date.ts "${GITHUB_REF_NAME#v}"`) before publishing to verify that `CHANGELOG.md` has a bracketed `## [<version>] - YYYY-MM-DD` section with a real calendar date (not the `YYYY-MM-DD` placeholder). Exits `0` when the bracketed section exists with a valid calendar date, `1` when the section is missing or its date is a placeholder or invalid calendar date, and `2` when `<version>` (`process.argv[2]`) is missing or `CHANGELOG.md` cannot be read.
 
 ## 5. Rules
 
@@ -226,7 +226,7 @@ Reads `CHANGELOG.md` from the repository root (`process.cwd`). Invoked in `.gith
      - Evaluates non-secret prerequisites in fixed order before touching the Keychain:
        1. If `changelog.outcome.status === 'unknown'`, returns `unknown` (`"release date could not be read"`).
        2. If `changelog.outcome.status === 'missing'`, returns `missing` (`"release date is missing from changelog"`).
-       3. If `!reader.canRead`, returns `unknown` (`"Linear record could not be read"`).
+       3. If `!reader.canRead()`, returns `unknown` (`"Linear record could not be read"`).
      - Reads the API key at most once via `keychainReader` (`/usr/bin/security find-generic-password -s <service> -w`): requires `process.platform === 'darwin'`, `io.stdinIsTTY === true`, subprocess exit `status === 0` with `signal === null` within `KEYCHAIN_TIMEOUT_MS = 5000` ms and `STDOUT_CAP = 4096` bytes, passes stdout to `keyOf` which strips one trailing `\n` (LF) only (a trailing `\r\n` leaves `\r`, which fails the printable ASCII check), and requires a non-empty string where every remaining character is printable non-whitespace ASCII (`0x21..0x7e`). Any failure returns `unknown` (`"Keychain access was unavailable"`).
      - Sends one `POST` to `https://api.linear.app/graphql` with `RELEASE_RECORDS_QUERY` and `variables: { projectId: config.project, first: 100 }`. Any non-`2xx` reply, invalid JSON, top-level `"errors"` property, or non-object `data` returns `unknown` (`"Linear record could not be read"`).
      - In `linearRecord`, first checks `data.project`: if missing, non-object, or `project.id !== config.project`, returns `unknown` (`"Linear record is incomplete"`) immediately. When the project row is well-formed, evaluates the remaining three conditions without short-circuiting in table order (`unknown` > `missing` > `pass`, keeping the first condition's `detail`):
@@ -250,7 +250,7 @@ Reads `CHANGELOG.md` from the repository root (`process.cwd`). Invoked in `.gith
    - (*Source:* `src/release/http.ts`, `src/release/keychain.ts`, `src/release/checks.ts` at `v0.5.0`; *proof:* `test/release/checks.test.ts`, `test/release/records.test.ts`.)
 
 7. **Release-date changelog check script (`scripts/check-release-date.ts`).**
-   - `bun scripts/check-release-date.ts <version>` MUST require a non-empty `<version>` positional argument in `process.argv[2]` (exiting `2` with `Usage: bun scripts/check-release-date.ts <version>` when missing) and read `CHANGELOG.md` from `process.cwd` (exiting `2` when `CHANGELOG.md` cannot be read). It MUST scan lines of `CHANGELOG.md` for the bracketed heading `^## \[<escaped-version>\] - ([0-9]{4})-([0-9]{2})-([0-9]{2})[ \t]*$` (unlike `team release check`'s `changelogCheck`, unbracketed `## <version> - YYYY-MM-DD` headings are not matched) and verify that the captured date is a real calendar date (UTC year/month/day round-trip), exiting `0` on match and `1` when the bracketed section is missing or its date is a placeholder (`YYYY-MM-DD`) or invalid calendar date.
+   - `bun scripts/check-release-date.ts <version>` MUST require a non-empty `<version>` positional argument in `process.argv[2]` (exiting `2` with `Usage: bun scripts/check-release-date.ts <version>` when missing) and read `CHANGELOG.md` from `process.cwd()` (exiting `2` when `CHANGELOG.md` cannot be read). It MUST scan lines of `CHANGELOG.md` for the bracketed heading `^## \[<escaped-version>\] - ([0-9]{4})-([0-9]{2})-([0-9]{2})[ \t]*$` (unlike `team release check`'s `changelogCheck`, unbracketed `## <version> - YYYY-MM-DD` headings are not matched) and verify that the captured date is a real calendar date (UTC year/month/day round-trip), exiting `0` on match and `1` when the bracketed section is missing or its date is a placeholder (`YYYY-MM-DD`) or invalid calendar date.
    - (*Source:* `scripts/check-release-date.ts`, `.github/workflows/release.yml` at `v0.5.0`; *proof:* `test/scripts/check-release-date.test.ts`, `test/release-workflow.test.ts`.)
 
 ## 6. Registries

@@ -304,6 +304,7 @@ The proposed historical-cost input to these estimates is specified in §7.3. An 
 
 The hierarchical token and money records, CLI sources and views extending this commitment are specified in §7.3.
 
+
 ### 7.2. Questions preserved from the chapter
 
 The default unit (account or lab), the last-call point, swap-back, release-critical marking authority, recovery hysteresis, delegation to enable actions and whether plan approval reserves the spend envelope remain open. Cost units are input/output/cache tokens and money where known; price, allocation and estimation details remain open in §7.3. The source’s “four kinds” is an editorial slip corrected to five; all five are preserved. In both mark clauses, a margin nearer zero is tighter; this clarifies the existing wording and settles nothing further. The action record is named `quota.action`, without settling whether it is also a bus kind.

@@ -365,7 +365,7 @@ from a folder root: their tag read is remote.
     validity. It **MUST NOT** be the project root, its parent or any ancestor, the lobby or
     anything under it, a configured worktree landing or anything under it, the per-user team
     configuration folder or anything under it, or any project's approval-store directory.
-    `knowledge:.` **MUST** be refused and `..` **MUST** be refused. Every refusal is
+    `knowledge: .` **MUST** be refused and `..` **MUST** be refused. Every refusal is
     `knowledge.invalid`, exit 2. *Source:* the decision, § Knowledge; not built at v0.5.0.
     *Proof:* none at the tag.
 

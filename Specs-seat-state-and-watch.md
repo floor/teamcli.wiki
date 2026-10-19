@@ -143,7 +143,7 @@ switch off.
 
 A file switches a check off under `watch.checks`; the four always-on checks ignore that switch.
 
-The shipped watch defaults, as `defaultWatch` carries them: a pass every 120 s, `team_idle`
+The shipped watch defaults, as `defaultWatch()` carries them: a pass every 120 s, `team_idle`
 600 s, `unsent_after` 60 s and `nudge_wait` 600 s (`src/file/sections/watch.ts`). The machine's
 readings, checks 11 to 15, are logged every ten minutes: `READINGS_EVERY` is 600 s
 (`src/commands/watch.ts`).

@@ -26,7 +26,7 @@ states map onto TeamCLI's seat states.
 | `pane.type(pane, line)` | the typed leg: bracketed paste preferred, refused for `human: true` | optional |
 | `pane.close(pane)` | close a seat's pane | yes (except headless) |
 | `status.wait(seat, {not: s} or {is: s}, timeout)` | block until the seat's state changes or reaches `s` | optional (a fallback is the screen module, or the CLI's hooks) |
-| `status.stream` | push every state change of every pane | optional |
+| `status.stream()` | push every state change of every pane | optional |
 | `prompt.kind(seat)` | name the prompt a blocked seat shows | optional |
 | `notify(title, body, sound)` | a desktop notification | optional |
 
@@ -45,6 +45,7 @@ states map onto TeamCLI's seat states.
 | status.stream | none | control mode `tmux -C` (`%output`, `%pane-mode-changed`, …) |
 | prompt.kind | the screen module | the screen module |
 | notify | `herdr notification show <title> --body … --sound …` | `tmux display-message`, or a system notification |
+
 
 ### Turn runner flags per profile (verified from each CLI's help, 2026-10-18)
 
