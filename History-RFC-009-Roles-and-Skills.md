@@ -71,10 +71,10 @@ renders it natively. Every adapter satisfies the same **observable contract**: w
 where it is written, how the team **verifies** the seat received it, and — when a harness cannot take a
 binding — that it **says so and refuses where §5 requires**, rather than dropping it silently.
 
-## 7. Source of truth, and de-Flooring
+## 7. Source of truth, and neutral names
 - The **libraries + the project config** are the version-controlled, co-pinned source; the generated
   per-seat file is throwaway.
-- Role definitions are **de-Floored**: they reference `identity.owner`, `identity.orchestrator`, the
+- Role definitions are **organisation-neutral**: they reference `identity.owner`, `identity.orchestrator`, the
   project's trunk — never a specific person or local path.
 
 ## 8. The authority boundary, and the rule-vs-skill test

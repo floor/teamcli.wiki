@@ -2,7 +2,7 @@
 # RFC 000: The Charter (Tier 0)
 
 > **Accepted 2026-10-11 by the project board, after unanimous review by three independent labs**
-> (none the author's lab). It supersedes [RFC 000: Foundation](RFC-000-Foundation) (accepted
+> (none the author's lab). It supersedes [RFC 000: Foundation](https://github.com/floor/teamcli/wiki/History-RFC-000-Foundation) (accepted
 > 2026-10-08), which stays readable, marked as replaced.
 >
 > **Authors of RFC 000:** the project's founder, with Claude (Opus 5.5). Re-laid from RFC 000 as the
