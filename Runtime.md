@@ -28,8 +28,8 @@ addresses a seat by what the registry says it is.
  commitment 5; §11, the general fail-closed rule: it refuses or waits, and says why): a screen it
  cannot read, a caller it cannot place and a registry it cannot read each end in a refusal or an
  "unknown" that names itself.
- *Spec:* [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §5; the command-to-capability map is
- handed to [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) (via §12). *Proof:*
+ *Spec:* [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §5; the command-to-capability map is
+ handed to [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants) (via §12). *Proof:*
  `test/permissions/fail-closed.test.ts`.
  **Today (v0.5.0).** The map from commands to gates is one closed table in
  `src/permissions/map.ts`, one row per command, each row in the decision record's own words
@@ -54,7 +54,7 @@ addresses a seat by what the registry says it is.
  at most one live record. Records are appended, never deleted: ending a seat marks its record and
  nothing else. A rename edits the nickname alone, the display name that is a name for humans and
  confers nothing (an owner decision); a seat rename keeps the id and the grants.
- *Spec:* [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §3.1, §3.2, §5. *Proof:*
+ *Spec:* [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §3.1, §3.2, §5. *Proof:*
  `test/registry-agents.test.ts`, `test/registry/identity.test.ts`, `test/rename.test.ts`.
  **Today (v0.5.0).** Built as described: one file per agent under the tool's configuration
  folder in the owner's home, written through a temporary file and a rename under the folder's
@@ -79,7 +79,7 @@ addresses a seat by what the registry says it is.
  the roster line as a mark; the roster also marks the entity's assistant, a place in the chain
  the send admission reads and not a Kernel capability (§3; 009 Roles and skills: the first assistant is
  just a role).
- *Spec:* [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §3.2, §3.3, §5. *Proof:*
+ *Spec:* [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §3.2, §3.3, §5. *Proof:*
  `test/registry-teams.test.ts`, `test/registry/projects.test.ts`.
  **Today (v0.5.0).** Built, with `team projects` and `team status --project` as its read surfaces
  (`src/commands/projects.ts`, `src/commands/status.ts`). The roster line carries the two marks
@@ -98,7 +98,7 @@ addresses a seat by what the registry says it is.
  every seat, closed, and is never read as "no record". The file's own declaration stands only for
  a team the registry has never seen, and then with no agent id, so no grant can name such a seat
  and no read surface admits it.
- *Spec:* [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §5. *Proof:*
+ *Spec:* [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §5. *Proof:*
  `test/permissions/record-acceptance.test.ts`.
  **Today (v0.5.0).** Built as described; `team check` reports a live seat the roster does not
  list, repaired with `team register <seat>` (`src/commands/check.ts`).
@@ -115,7 +115,7 @@ addresses a seat by what the registry says it is.
  `--pane <id>` adopts a pane herdr never named, naming it as the seat through herdr; a pane herdr
  names as another agent is refused, never renamed. What only a launch knows (the model, version,
  effort and launch line a launch declared) it does not write.
- *Spec:* [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §4; [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md)
+ *Spec:* [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §4; [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch)
  §4. *Proof:* `test/register.test.ts`, `test/register-pane.test.ts`.
  **Today (v0.5.0).** Built (`src/commands/register.ts`, `src/launch/identity.ts`). The run is
  also the repair: on a seat already recorded it verifies the pane again and rewrites the registry
@@ -129,7 +129,7 @@ addresses a seat by what the registry says it is.
  ends as stopped every seat the file stops or that did not reach ready, and marks the team
  stopped when no seat is left running. A stop in one session never ends the agent that now lives
  in another. Nothing is deleted, and the history stays readable.
- *Spec:* [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §5. *Proof:*
+ *Spec:* [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §5. *Proof:*
  `test/registry-down-session.test.ts`, `test/state-departed-seats.test.ts`.
  **Today (v0.5.0).** Built (`src/registry/sync.ts`, `src/state.ts`). `team seats --all` shows the
  stopped rows; `team list` shows the registry beside herdr's sessions with three words, defined,
@@ -145,7 +145,7 @@ addresses a seat by what the registry says it is.
  lobby must be trusted by the file and verified by the lobby gate (a real folder of the user's
  own, with no link on the way), and the seat's CLI trust record is written there before the
  workspace exists, so the launch meets no trust dialog on the lobby.
- *Spec:* [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §3.7; [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md)
+ *Spec:* [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch) §3.7; [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry)
  §3.2. *Proof:* `test/commands/lobby.test.ts`, `test/lobby-recorded-acceptance.test.ts`.
  **Today (v0.5.0).** Built (`src/lobby/gate.ts`, `src/lobby/recorded.ts`,
  `src/launch/pretrust.ts`). The record keeps one entry per session, so a second session and a
@@ -162,8 +162,8 @@ addresses a seat by what the registry says it is.
  in steps: first the registry is the source and the file an export, then the file is no longer
  read. `team export` and `team import` keep a readable copy for review, backup or another
  machine outside the repository.
- *Spec:* [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §3.5, §7 (the planned store; no brief
- record has a format yet); [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.2. *Proof:* none at the tag.
+ *Spec:* [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §3.5, §7 (the planned store; no brief
+ record has a format yet); [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.2. *Proof:* none at the tag.
  **Today (v0.5.0).** Not built: the team's definition is still the `team.yaml` in the project
  root, with grants and policies signed in the machine's configuration; the registry holds the
  agent, team and project records and no role or brief; no command sets a role or a brief, and no
@@ -180,7 +180,7 @@ addresses a seat by what the registry says it is.
  signed grant, policy or brief proves itself wherever it is stored, and a compromised database
  or service cannot forge one; backend credentials go through the entity's accounts, by keychain
  reference, never into a file (commitment 50).
- *Spec:* [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §3.5, §7. *Proof:* none at the tag.
+ *Spec:* [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §3.5, §7. *Proof:* none at the tag.
  **Today (v0.5.0).** Not built: the only store is the files under the tool's configuration
  folder in the owner's home; grants and policies are owner-signed and verified whenever they are
  read or used, while the agent, team and project records carry no signature; there is no backend
@@ -196,9 +196,9 @@ addresses a seat by what the registry says it is.
  position that holds the id (commitment 2), while the attribution is what the watch adds to it.
  An agent MAY also be addressed directly, for example to ask it about its own watch after it was
  relieved (an owner decision).
- *Spec:* [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §3.1, §5 — the watch history is the
+ *Spec:* [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §3.1, §5 — the watch history is the
  registry's next revision; the address rule is handed to
- [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) (via §12). *Proof:* none yet.
+ [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) (via §12). *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0: the registry's record is one per seat, holds no
  attribution and no watch, and every send resolves its recipient from the seat's live pane
  (commitments 15 and 17); no agent is recorded apart from the seat it stands.
@@ -217,8 +217,8 @@ addresses a seat by what the registry says it is.
  `team sessions --by model|team|entity`, and the resume command MUST be
  `team resume <seat> --session <id>`, a resumed session reading the latest handover first. Both
  are planned commands.
- *Spec:* [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §3.1, §5;
- [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §4, the commands and their exit codes. *Proof:* none yet.
+ *Spec:* [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §3.1, §5;
+ [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch) §4, the commands and their exit codes. *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0: nothing records a session, no command lists or resumes
  one, and continuity across `team up` is the live pane's, never a conversation resumed
  (commitment 2).
@@ -234,8 +234,8 @@ addresses a seat by what the registry says it is.
  signed one, the folder-trust prompt, a lead whose restart is owner-only, the handover, the model
  read on screen, and panes a lead opened outside the team file. `team check` and `team watch`
  MUST flag every seat that breaks the rule, including a pane a lead opened by hand.
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md), the entity-level policy and its catalogue
- (via §12); [seat-state-and-watch.md](https://github.com/floor/teamcli/blob/main/docs/specs/seat-state-and-watch.md) §3.3, the checks. *Proof:* none yet.
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies), the entity-level policy and its catalogue
+ (via §12); [Specs-seat-state-and-watch](https://github.com/floor/teamcli/wiki/Specs-seat-state-and-watch) §3.3, the checks. *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0: no entity-level model rule exists and neither
  `team check` nor `team watch` knows one; the watch reports model drift against the file
  (commitment 9), and the swap steps of 2026-10-19 were done by hand.
@@ -258,8 +258,8 @@ addresses a seat by what the registry says it is.
  queue MUST serve any change that needs a restart. A pane a lead opened by hand that breaks the
  rule MUST be flagged to its lead and to `team check`, and MUST NOT be closed automatically,
  since it may be doing work (an owner decision).
- *Spec:* [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §4, the restart and swap commands;
- [seat-state-and-watch.md](https://github.com/floor/teamcli/blob/main/docs/specs/seat-state-and-watch.md) §3.2, the settings; the
+ *Spec:* [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch) §4, the restart and swap commands;
+ [Specs-seat-state-and-watch](https://github.com/floor/teamcli/wiki/Specs-seat-state-and-watch) §3.2, the settings; the
  boundary is 010 Workflow's state. *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0: there is no queue and no swap, `restart` relaunches
  without a handover (commitment 13), and no surface shows a pending swap.
@@ -281,7 +281,7 @@ addresses a seat by what the registry says it is.
  `worked` and is `free`, and a later `up` MUST NOT recreate it; it MUST remove a worktree only
  when the end holds, no seat is recorded in it, and `remove` would not refuse, with no
  `worked` or `free` test on a worktree. A removed worktree keeps its branch.
- *Spec:* [operational-safety.md](https://github.com/floor/teamcli/blob/main/docs/specs/operational-safety.md) §3.1 to §3.3, §5 Rules
+ *Spec:* [Specs-operational-safety](https://github.com/floor/teamcli/wiki/Specs-operational-safety) §3.1 to §3.3, §5 Rules
  1–4. *Proof:* `test/end.test.ts`, `test/commands/add.test.ts`,
  `test/commands/worktree.test.ts`, `test/commands/watch-close.test.ts` and
  `test/watch-workspace.test.ts` at v0.5.0.
@@ -298,12 +298,12 @@ addresses a seat by what the registry says it is.
  and a stale lock taken over only through a second link and a re-read of the token. A launch
  that opens a dialog by hand MUST record the manual marker under the lock before focusing the
  pane (at v0.5.0 the marker is `waiting.manual: true` on the `waiting-owner` record,
- [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §3.5; `manual-owner-control` is the archived prose
+ [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch) §3.5; `manual-owner-control` is the archived prose
  word), and `team answer` MUST refuse the marker. An answer MUST take two fresh reads,
  compare the exact label, version and folder, require the lobby folder on three readings, write
  the recovery `trust-sent-recovery` before the key, restore the waiting state when the send is
  refused, and only observe after a send.
- *Spec:* [operational-safety.md](https://github.com/floor/teamcli/blob/main/docs/specs/operational-safety.md) §3.4, §3.5, §5 Rules 5–7.
+ *Spec:* [Specs-operational-safety](https://github.com/floor/teamcli/wiki/Specs-operational-safety) §3.4, §3.5, §5 Rules 5–7.
  *Proof:* `test/launch/seat-lock.test.ts`, `test/launch/pause.test.ts`, `test/answer.test.ts`
  and `test/close.test.ts` at v0.5.0.
  **Today (v0.5.0).** Built: the manual marker is the boolean `waiting.manual: true` on the
@@ -314,9 +314,9 @@ addresses a seat by what the registry says it is.
 44. **A launched seat's child gets only its declared Git identity.** TeamCLI MUST clear the
  inherited Git and GitHub inputs that would carry the owner's identity, set the declared values
  from the account fields of
- [accounts-and-gates.md](https://github.com/floor/teamcli/blob/main/docs/specs/accounts-and-gates.md) §3.4 in the child process only,
+ [Specs-accounts-and-gates](https://github.com/floor/teamcli/wiki/Specs-accounts-and-gates) §3.4 in the child process only,
  never print or log a value, and make the Git forms that would escape the identity run `false`.
- *Spec:* [operational-safety.md](https://github.com/floor/teamcli/blob/main/docs/specs/operational-safety.md) §3.6, §5 Rule 8.
+ *Spec:* [Specs-operational-safety](https://github.com/floor/teamcli/wiki/Specs-operational-safety) §3.6, §5 Rule 8.
  *Proof:* none at v0.5.0 or at the unreleased integration branch.
  **Today (v0.5.0).** Not built at v0.5.0 or at the unreleased integration branch: no declared identity is
  set and no inherited input is cleared; the herdr server starts detached in a clean environment
@@ -332,7 +332,7 @@ addresses a seat by what the registry says it is.
  reachable from it. A failure MUST say `author is not the declared seat account` or
  `committer is not the declared seat account` and name configuration, never a token. The check
  is a consistency check, not proof, and stays read-only with exit 1.
- *Spec:* [operational-safety.md](https://github.com/floor/teamcli/blob/main/docs/specs/operational-safety.md) §3.7, §5 Rule 9.
+ *Spec:* [Specs-operational-safety](https://github.com/floor/teamcli/wiki/Specs-operational-safety) §3.7, §5 Rule 9.
  *Proof:* none at v0.5.0 or at the unreleased integration branch.
  **Today (v0.5.0).** Not built at v0.5.0 or at the unreleased integration branch: `team check` runs its
  signature and forbidden-pattern checks and compares no author or committer with a declared
@@ -342,8 +342,8 @@ addresses a seat by what the registry says it is.
  message to a seat with no agent on watch MUST wait in the seat's inbox until an agent is
  attributed; the sender MUST get an "off watch" receipt at once; and the team's lead MUST be
  told at the next status, at once when the message is marked urgent (an owner decision).
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md), the delivery rules this answer extends;
- [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §3.1, the attribution commitment 38 adds.
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging), the delivery rules this answer extends;
+ [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §3.1, the attribution commitment 38 adds.
  *Proof:* none at v0.5.0.
  **Today (v0.5.0).** Not built at v0.5.0: a send resolves the recipient from the seat's live
  pane, and no inbox wait, "off watch" receipt or lead notice exists.
@@ -357,8 +357,8 @@ addresses a seat by what the registry says it is.
  `workspace.protected` list MUST be empty; a folder file MUST reject `workspace.mode: worktree`,
  a worktree seat and a declared `workspace.protected` with `folder.git-required`, and the
  Git-dependent operations MUST refuse from a folder root as
- [projects-and-knowledge.md](https://github.com/floor/teamcli/blob/main/docs/specs/projects-and-knowledge.md) §5 Rules 6 and 7 state.
- *Spec:* [projects-and-knowledge.md](https://github.com/floor/teamcli/blob/main/docs/specs/projects-and-knowledge.md) §5 Rules 1–8,
+ [Specs-projects-and-knowledge](https://github.com/floor/teamcli/wiki/Specs-projects-and-knowledge) §5 Rules 6 and 7 state.
+ *Spec:* [Specs-projects-and-knowledge](https://github.com/floor/teamcli/wiki/Specs-projects-and-knowledge) §5 Rules 1–8,
  §3.5 and §4. *Proof:* `test/load.test.ts` (the main-checkout, subfolder and folder cases) and
  `test/commands/plain-folder.test.ts` at v0.5.0.
  **Today (v0.5.0).** In part: the invocation directory's checkout selects the main checkout, and
@@ -379,7 +379,7 @@ addresses a seat by what the registry says it is.
  unchanged-byte rule. A mismatch or a decline MUST leave the application, grant creation and
  launch unapplied, and MUST NOT add another mandatory approval or revive the removed start,
  sign-only or console flow.
- *Spec:* [setup-and-team-models.md](https://github.com/floor/teamcli/blob/main/docs/specs/setup-and-team-models.md) §3.1 to §3.3, §5
+ *Spec:* [Specs-setup-and-team-models](https://github.com/floor/teamcli/wiki/Specs-setup-and-team-models) §3.1 to §3.3, §5
  Rules 1–6. *Proof:* none at v0.5.0.
  **Today (v0.5.0).** Not built at v0.5.0: `contract/cli.json` registers none of `detect`,
  `presets`, `preset` or `guide`; `doctor`'s opt-in `--login` probes and `init`'s one-seat
@@ -403,7 +403,7 @@ lines read at the unreleased integration branch; the tag v0.5.0 does not build t
  in 0.5.0), this entity-wide injection is the mistake-guard default, and TeamCLI MUST resolve
  the identity strictly from that entity's configuration without falling back to another entity's
  token or the owner's login.
- *Spec:* [accounts-and-gates.md](https://github.com/floor/teamcli/blob/main/docs/specs/accounts-and-gates.md) §3.4, §5 Rule 5.
+ *Spec:* [Specs-accounts-and-gates](https://github.com/floor/teamcli/wiki/Specs-accounts-and-gates) §3.4, §5 Rule 5.
  *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0 or at the unreleased integration branch: seats use wrapper scripts
  in the knowledge-base tools folder to inject `GH_TOKEN`, author variables and Git config
@@ -429,7 +429,7 @@ that precedes it is commitment 50 (chapter D).
  must-fix in `status` and `check`. A tool row on a screen carries no clock and is kept for
  display, never weighed as recency. The thresholds are settings inherited entity, project, team,
  seat; a lower level may shorten them, never lengthen them (the Kernel's Policies section §2.3; 010 §2c).
- *Spec:* [seat-state-and-watch.md](https://github.com/floor/teamcli/blob/main/docs/specs/seat-state-and-watch.md) §3.1, §3.2.
+ *Spec:* [Specs-seat-state-and-watch](https://github.com/floor/teamcli/wiki/Specs-seat-state-and-watch) §3.1, §3.2.
  *Proof:* `test/seat-state.test.ts`, `test/labels-traces.test.ts`.
  **Today (v0.5.0).** Built as described, with `team seats` printing STATE and SOURCE per seat and
  `--watch` refreshing every two seconds (`src/labels/state.ts`, `src/commands/seats.ts`). The
@@ -449,7 +449,7 @@ that precedes it is commitment 50 (chapter D).
  keeps the file's display, never the CLI's name. The difference between the file and the
  observation is reported (`team check`, the watch's model-drift report), never written into the
  file.
- *Spec:* [seat-state-and-watch.md](https://github.com/floor/teamcli/blob/main/docs/specs/seat-state-and-watch.md) §3.9. *Proof:*
+ *Spec:* [Specs-seat-state-and-watch](https://github.com/floor/teamcli/wiki/Specs-seat-state-and-watch) §3.9. *Proof:*
  `test/labels-observe.test.ts`.
  **Today (v0.5.0).** Built (`src/labels/observe.ts`, `src/watch/seat-label.ts`). `team register`
  re-applies both lines from the file without a relaunch. The observed model is not stored on the
@@ -474,13 +474,13 @@ that precedes it is commitment 50 (chapter D).
  process table (best-effort guard), and refuse the launch before creating, closing or typing
  into a pane if any live holder is found. CLI profiles that lack deterministic pre-assignment or
  resume MUST be refused fail-closed until evidenced by a measured run.
- *Spec:* [accounts-and-gates.md](https://github.com/floor/teamcli/blob/main/docs/specs/accounts-and-gates.md) §3.1, §3.2, §4.2,
+ *Spec:* [Specs-accounts-and-gates](https://github.com/floor/teamcli/wiki/Specs-accounts-and-gates) §3.1, §3.2, §4.2,
  §5 Rules 1–3. *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0 or at the unreleased integration branch: no conversation resume
  (`resume: true`), fresh-conversation request or per-conversation lock exists; `src/state.ts`,
  `src/commands/up.ts`, `src/commands/add.ts`, `src/commands/restart.ts` and
  `src/launch/execute.ts` record `agent_session`, `start_cwd` and launched process ids to
- recognize a surviving live pane across runs ([registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §4).
+ recognize a surviving live pane across runs ([Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §4).
 
 *Cross-reference:* chapter B records the conversation identifier in the session record
 (commitment 39); chapter D performs the refusal at launch, before a pane is created
@@ -504,7 +504,7 @@ that precedes it is commitment 50 (chapter D).
  only when the seat's identity and ownership are proved, and only then drops the waiting
  record and says the close; a refused or failed close keeps the record. A refusal before the
  first step launches nothing.
- *Spec:* [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §3.1 to §3.6, §4. *Proof:*
+ *Spec:* [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch) §3.1 to §3.6, §4. *Proof:*
  `test/launch/launch.test.ts`, `test/launch/pause.test.ts`.
  **Today (v0.5.0).** Built (`src/launch/execute.ts`, `src/launch/plan.ts`,
  `src/launch/pause.ts`), with the dialog handling of the spec's rule 10: a kept seat's workspace
@@ -533,7 +533,7 @@ that precedes it is commitment 50 (chapter D).
  operator and coordinator name places in the file's chain throughout this text, the seat the
  file declares as its lead or its operator, carried as a roster mark, never a seat found by a
  role's word.
- *Spec:* the map's rows are handed to [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) (via §12).
+ *Spec:* the map's rows are handed to [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants) (via §12).
  *Proof:* `test/permissions/up-register-gates.test.ts`,
  `test/permissions/delegates.test.ts`.
  **Today (v0.5.0).** Built as described (the map, the bridge, the walk; "caller gates are strict
@@ -549,8 +549,8 @@ that precedes it is commitment 50 (chapter D).
  warns and is logged; the record a dev-mode run writes says so in its provenance, and the owner's
  own run in force takes the mark off (an owner decision; the Kernel's Policies section §2.7 and the catalogue's
  `dev-mode`).
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md), the `gate-lift` value (via §12); the
- operations' synopses are in [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §4. *Proof:*
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies), the `gate-lift` value (via §12); the
+ operations' synopses are in [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch) §4. *Proof:*
  `test/dev-mode.test.ts`, `test/dev-mode-gates-matrix.test.ts`.
  **Today (v0.5.0).** Built as the policy: `dev-mode` is a value of the policy object, set at the
  entity, the project or the team by `team policy set`, never at a seat, with an optional expiry;
@@ -586,7 +586,7 @@ that precedes it is commitment 50 (chapter D).
  caller other than the owner meeting an
  idle seat that is not free takes it out and leaves the pane running, renamed so it no longer
  answers the seat's name.
- *Spec:* [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §4; [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md)
+ *Spec:* [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch) §4; [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry)
  §5. *Proof:* `test/restart.test.ts`, `test/registry-down-session.test.ts`.
  **Today (v0.5.0).** Built as described (`src/commands/down.ts`, `src/commands/restart.ts`,
  `src/commands/remove.ts`). Whole-team `restart` and `restart --changed` are designed, in the
@@ -604,7 +604,7 @@ that precedes it is commitment 50 (chapter D).
  and reports a figure past its limit; `team lock` and `team unlock` take and release a named
  machine lock so one heavy run holds it at a time (an owner decision, the hourly suite in a heavy
  slot); `team proc` keeps the processes the seats started as a register in the state.
- *Spec:* [seat-state-and-watch.md](https://github.com/floor/teamcli/blob/main/docs/specs/seat-state-and-watch.md) §3.3, the machine's
+ *Spec:* [Specs-seat-state-and-watch](https://github.com/floor/teamcli/wiki/Specs-seat-state-and-watch) §3.3, the machine's
  limits and the readings the watch logs. *Proof:*
  `test/doctor-machine.test.ts`, `test/lock.test.ts`, `test/proc.test.ts`.
  **Today (v0.5.0).** Built as listed (`src/commands/doctor.ts`, `src/commands/lock.ts`,
@@ -634,7 +634,7 @@ that precedes it is commitment 50 (chapter D).
  attributes without reading secret values into memory. The machine-level billing
  `accounts.yaml` stays separate and linked by `usage_account:` until the registry's pluggable
  storage holds accounts (an owner decision; §10 question 23).
- *Spec:* [accounts-and-gates.md](https://github.com/floor/teamcli/blob/main/docs/specs/accounts-and-gates.md) §3.3, §4.2,
+ *Spec:* [Specs-accounts-and-gates](https://github.com/floor/teamcli/wiki/Specs-accounts-and-gates) §3.3, §4.2,
  §5 Rules 4–5. *Proof:* `test/usage.test.ts` at v0.5.0 (52db9b75) for billing accounts; none
  yet for entity launch accounts.
  **Today (v0.5.0).** Not built at v0.5.0 or at the unreleased integration branch for per-entity launch
@@ -659,7 +659,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
 30. **No workspace backend is a dependency of the core.** The core MUST NOT depend on any
  workspace backend: `headless` is the built-in default adapter, and `herdr` and `tmux` are
  optional adapters on one contract.
- *Spec:* [workspace-adapters.md](https://github.com/floor/teamcli/blob/main/docs/specs/workspace-adapters.md) §2, the terms, and §3,
+ *Spec:* [Specs-workspace-adapters](https://github.com/floor/teamcli/wiki/Specs-workspace-adapters) §2, the terms, and §3,
  the contract; §5 rule 1. *Proof:* none at v0.5.0; planned 0.6.
  **Today (v0.5.0).** Not built: the core calls herdr directly for the operations of
  commitments 10 and 13; there is no adapter contract.
@@ -667,26 +667,26 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  conversation (its session id in the registry, `resume`, commitment 49), its messages
  and the event log (002 commitments 17–34); a seat whose process ended loses nothing, and its next
  turn resumes the conversation.
- *Spec:* [workspace-adapters.md](https://github.com/floor/teamcli/blob/main/docs/specs/workspace-adapters.md) §3, `turn.run`, and §5
+ *Spec:* [Specs-workspace-adapters](https://github.com/floor/teamcli/wiki/Specs-workspace-adapters) §3, `turn.run`, and §5
  rule 6. *Proof:* none at v0.5.0.
  **Today (v0.5.0).** Not built: no conversation record and no `resume`; a seat's life is its
  live process.
 32. **Headless seats are turn runners.** When a message reaches a seat, TeamCLI MUST run one turn
  of the seat's CLI non-interactively on its saved conversation, record the reply and the
  outcome, and let the process end. No terminal or multiplexer is needed.
- *Spec:* [workspace-adapters.md](https://github.com/floor/teamcli/blob/main/docs/specs/workspace-adapters.md) §3, `turn.run` and the
+ *Spec:* [Specs-workspace-adapters](https://github.com/floor/teamcli/wiki/Specs-workspace-adapters) §3, `turn.run` and the
  turn runner's per-profile flags; §5 rule 2. *Proof:* none at v0.5.0; planned 0.5.3.
  **Today (v0.5.0).** Not built: no headless path and no turn runner.
 33. **The optional adapters keep a CLI alive only for viewing.** `herdr` and `tmux` MAY keep a
  seat's CLI alive interactively for live viewing and `attach`; they MUST NOT be required for
  any command.
- *Spec:* [workspace-adapters.md](https://github.com/floor/teamcli/blob/main/docs/specs/workspace-adapters.md) §4, the adapter setting,
+ *Spec:* [Specs-workspace-adapters](https://github.com/floor/teamcli/wiki/Specs-workspace-adapters) §4, the adapter setting,
  and §3, the mapping per adapter. *Proof:* none at v0.5.0.
  **Today (v0.5.0).** Not built: herdr is required; a run outside it with no terminal is
  refused (commitment 11).
 34. **The events, their recipients and the escalation are TeamCLI's.** They MUST be identical
  whatever the adapter.
- *Spec:* [workspace-adapters.md](https://github.com/floor/teamcli/blob/main/docs/specs/workspace-adapters.md) §5 rule 4 and §6,
+ *Spec:* [Specs-workspace-adapters](https://github.com/floor/teamcli/wiki/Specs-workspace-adapters) §5 rule 4 and §6,
  `seat-states`. *Proof:* none at v0.5.0; planned 0.5.2.
  **Today (v0.5.0).** Not built as an adapter commitment: the watch's reports are TeamCLI's;
  the status events are not built.
@@ -695,19 +695,19 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  `idle`; in `headless` the turn runner knows them exactly — a turn running is `working`, one
  ended with output is `done`, one ended at a permission or input request is `blocked`, and no
  turn is `idle`.
- *Spec:* [workspace-adapters.md](https://github.com/floor/teamcli/blob/main/docs/specs/workspace-adapters.md) §5 rule 2 and §3, the
+ *Spec:* [Specs-workspace-adapters](https://github.com/floor/teamcli/wiki/Specs-workspace-adapters) §5 rule 2 and §3, the
  mapping per adapter. *Proof:* none at v0.5.0.
  **Today (v0.5.0).** Not built: no adapter contract exists.
 36. **Status waiters and turn runners never answer.** They MUST NOT type into, or answer a
  prompt in, a pane marked `human: true`; answering stays a human act, or a lead's act under its
  rights.
- *Spec:* [workspace-adapters.md](https://github.com/floor/teamcli/blob/main/docs/specs/workspace-adapters.md) §5 rule 3. *Proof:*
+ *Spec:* [Specs-workspace-adapters](https://github.com/floor/teamcli/wiki/Specs-workspace-adapters) §5 rule 3. *Proof:*
  none at v0.5.0.
  **Today (v0.5.0).** Not built: no status waiter and no turn runner; the watch's nudge is
  commitment 21's.
 37. **Every status event is a signed record.** It MUST be a signed record in the event log (002
  commitments 17–34), one per transition, never one per poll.
- *Spec:* [workspace-adapters.md](https://github.com/floor/teamcli/blob/main/docs/specs/workspace-adapters.md) §5 rule 4 and §6,
+ *Spec:* [Specs-workspace-adapters](https://github.com/floor/teamcli/wiki/Specs-workspace-adapters) §5 rule 4 and §6,
  `seat-states`. *Proof:* none at v0.5.0; planned 0.5.2.
  **Today (v0.5.0).** Not built: no status event and no signed event record.
 
@@ -725,14 +725,14 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  to a box that still holds exactly the trigger, at growing waits, and a box that has cleared is
  waited on for a bounded time in all. Every drop file opens with a header naming the sender's
  agent id and the rule that admitted the send.
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md), the outcome words, the drop file and the
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging), the outcome words, the drop file and the
  trigger line (via §12). *Proof:* `test/send-deliver.test.ts`,
  `test/send-readback-boundaries.test.ts`.
  **Today (v0.5.0).** Built as described for the typed path (`src/send/deliver.ts`); in part for
  the compose path: the Jules profile's compose module types the brief through the CLI's screens
  (`src/commands/send.ts:1090` and `:1136–1143`, `src/profiles/jules.yaml:47`;
  `test/jules-compose.test.ts`), and its delivery evidence is a created-session proof line, not
- the generic wake-line evidence ([messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md), "What `delivered`
+ the generic wake-line evidence ([Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging), "What `delivered`
  means"). The seat's lock is held around
  the write, so a launch of the same seat cannot act beside it and two sends cannot type into one
  pane at once. A receiver-side hold is held, never delivered (002 Communication).
@@ -745,7 +745,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  Each leg either takes the send, which ends the walk, or definitely cannot, which is recorded as
  a failure and hands the send to the next leg; a missing acknowledgement after a send that went
  through is never a failure (an owner decision; the catalogue's `delivery-order`).
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md), the legs and the order's rule (via §12); the
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging), the legs and the order's rule (via §12); the
  `delivery-legs` registry (via §12). *Proof:* `test/send-delivery-order.test.ts`.
  **Today (v0.5.0).** The walk, the chain and the records are built (`src/send/deliver.ts`,
  `src/settings/inherit.ts`), and the order is a signed policy in the chain,
@@ -770,7 +770,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  delivery down as one history line, the body not passing through the CLI. TeamCLI attests
  nothing on the sender's behalf: a CLI process holds no permission mode, and a false attestation
  to another tool's gate would be spoofing (an owner decision).
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md), the route record and the address words
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging), the route record and the address words
  (via §12). *Proof:* `test/route.test.ts`, `test/send-native-channel.test.ts`.
  **Today (v0.5.0).** Built (`src/commands/route.ts`, `src/commands/send.ts`), with the rules item
  a team pastes into its file quoted on the send page; this repository writes no team file.
@@ -789,7 +789,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  the chain, not a capability, commitment 3), never a role word; a pair with a record on each side
  and no rule is refused exactly as a pair the registry never knew, and the refusal lists the
  rules.
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md), the admission rule table (via §12).
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging), the admission rule table (via §12).
  *Proof:* `test/send-admit.test.ts`, `test/send/project-admission.test.ts`.
  **Today (v0.5.0).** Built as described (002 Communication, the hybrid model; the project level
  included; `src/send/admit.ts`). A sender the registry holds no record for yet is judged as the
@@ -806,7 +806,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  records: the pair, the rule, the address and its state. A refusal, a dry run and `--list` write
  no history line and one log line. `team messages` shows a message already waiting in a seat's
  mailbox and writes the receipt that says it was shown.
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md), the history and route records (via §12).
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging), the history and route records (via §12).
  *Proof:* `test/feed.test.ts`, `test/messages.test.ts`.
  **Today (v0.5.0).** The history, the route records and `team feed` are built
  (`src/send/history.ts`, `src/commands/feed.ts`). The mailbox and its receipts are the read side
@@ -832,7 +832,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  `--no-notify` silences the operator's alone; the operator's are also what the nudge stands for,
  one fixed line typed into an idle seat so that seat reads the log. Every line goes to the team
  log with its time, and the machine's readings go there at the watch's own interval.
- *Spec:* [seat-state-and-watch.md](https://github.com/floor/teamcli/blob/main/docs/specs/seat-state-and-watch.md) §3.1 to §3.5.
+ *Spec:* [Specs-seat-state-and-watch](https://github.com/floor/teamcli/wiki/Specs-seat-state-and-watch) §3.1 to §3.5.
  *Proof:* `test/watch.test.ts`, `test/watch-checks.test.ts`.
  **Today (v0.5.0).** Built as described (`src/watch/pass.ts`, `src/watch/check.ts`). The
  interval, the idle windows, the blind window and the escalation to the owner are the enforced
@@ -858,7 +858,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  allows nobody; settled by an owner decision, §10 question 15). That is the `pane-authority`
  policy's one sanctioned path (the Kernel's Policies section catalogue; 002 Communication): a key into another agent's
  pane belongs to its lead, a seat above it, or the owner's word for that case.
- *Spec:* [seat-state-and-watch.md](https://github.com/floor/teamcli/blob/main/docs/specs/seat-state-and-watch.md) §3.6. *Proof:*
+ *Spec:* [Specs-seat-state-and-watch](https://github.com/floor/teamcli/wiki/Specs-seat-state-and-watch) §3.6. *Proof:*
  `test/watch-nudge-boundaries.test.ts`.
  **Today (v0.5.0).** Built as described (`src/watch/pass.ts`, `src/commands/answer.ts`). The
  paths by which TeamCLI types into another agent's pane are three: a seat's `team send` (the
@@ -881,7 +881,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  resolves within its own team's envelope and never another's. The mechanics are the Runtime's;
  what each capability means, and that a capability is not a competence, stays the Kernel's (§3,
  §4) (an owner decision c and f).
- *Spec:* [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md), the resolver's mechanics (via §12). *Proof:*
+ *Spec:* [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants), the resolver's mechanics (via §12). *Proof:*
  `test/permissions/resolve.test.ts`.
  **Today (v0.5.0).** Built as described (`src/permissions/resolve.ts`, `src/permissions/who.ts`).
  The role bundle is empty in 0.5.0: the file declares no per-role capabilities, so capabilities
@@ -901,7 +901,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  generation; it takes effect at the next gate check, depends on no ledger, and never restores an
  older record: a later grant under the same name is a new record (the decision record of
  the accepted 2026-10-18 fold, points a, d and g).
- *Spec:* [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md), the grant and revocation records (via §12); the
+ *Spec:* [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants), the grant and revocation records (via §12); the
  `capabilities` registry (via §12). *Proof:* `test/grant.test.ts`,
  `test/grant-boundaries.test.ts`.
  **Today (v0.5.0).** Built (`src/grant.ts`, `src/permissions/grants.ts`): `team grant
@@ -928,7 +928,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  admits the replacement of a lead's agent and nothing else; `restart` is not delegable. In 0.5.0
  a `delegates` entry is read as a standing grant with a command list (the Kernel's Policies section, open
  question 4, closed for 0.5.0 by an owner decision).
- *Spec:* [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md), the delegation record and the delegate entry
+ *Spec:* [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants), the delegation record and the delegate entry
  (via §12). *Proof:* `test/delegate.test.ts`, `test/delegate-section.test.ts`,
  `test/permissions/delegates.test.ts`.
  **Today (v0.5.0).** Built (`src/commands/delegate.ts`, `src/permissions/grants.ts`): `team
@@ -955,7 +955,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  answers `team next` over a local socket, the file's policy filtering every record before it
  crosses. The plan lives in the tracker the team already uses; with none, in the file (007
  commitment 11).
- *Spec:* [tasks-and-broker.md](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md) (via §12). *Proof:*
+ *Spec:* [Specs-tasks-and-broker](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker) (via §12). *Proof:*
  `test/issues.test.ts`, `test/next.test.ts`, `test/broker-contract.test.ts`.
  **Today (v0.5.0).** Built as listed (`src/commands/issues.ts`, `src/commands/next.ts`,
  `src/commands/plan.ts`, `src/commands/broker.ts`). The lease is local to the clone, nothing
@@ -980,9 +980,9 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  per change, when, which command, by whom, what, rotated at its size, a write that fails dropped
  so no command depends on it); and the seat's own files (the hooks' settings and state, the drop
  files). The log is evidence, never a decision.
- *Spec:* [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §3.5;
- [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §3; the record sets' shapes are handed to
- [records-and-ledger.md](https://github.com/floor/teamcli/blob/main/docs/specs/records-and-ledger.md) (via §12). *Proof:*
+ *Spec:* [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch) §3.5;
+ [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §3; the record sets' shapes are handed to
+ [Specs-records-and-ledger](https://github.com/floor/teamcli/wiki/Specs-records-and-ledger) (via §12). *Proof:*
  `test/state.test.ts`, `test/log.test.ts`, `test/unsigned-state-boundaries.test.ts`.
  **Today (v0.5.0).** Built as listed, and this is the whole of §15 that exists: no record carries
  the hash of the previous one, there is no signed head, no intent and outcome pair around an
@@ -1010,8 +1010,8 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  slots during its dependency-aware test leg (an owner decision; §10 question 25). A gate
  lock with no readable process id MUST never be auto-reclaimed by a timer and MUST be cleared
  only by an explicit owner command after verifying no runner is active.
- *Spec:* [accounts-and-gates.md](https://github.com/floor/teamcli/blob/main/docs/specs/accounts-and-gates.md) §3.5, §3.6, §4.1, §4.2,
- §5 Rule 6; [quality-gates.md](https://github.com/floor/teamcli/blob/main/docs/specs/quality-gates.md) §3, §4, §5. *Proof:*
+ *Spec:* [Specs-accounts-and-gates](https://github.com/floor/teamcli/wiki/Specs-accounts-and-gates) §3.5, §3.6, §4.1, §4.2,
+ §5 Rule 6; [Specs-quality-gates](https://github.com/floor/teamcli/wiki/Specs-quality-gates) §3, §4, §5. *Proof:*
  `test/lock.test.ts` at v0.5.0 (52db9b75) for `team lock` / `team unlock`; gate script stub
  suites (`hourly-suite.test.zsh`, `lock-reclaim.test.zsh`, `light-check-limit.test.zsh`,
  `light-check-release-race.test.zsh`, `cli-smoke-selection.test.zsh`) outside the repository;
@@ -1035,7 +1035,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  effective value per level, its setter, its expiry and its kind, from the one resolution the
  gates use. A policy is a reserved object (§3): the store is written by the tool's own commands
  alone.
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) (via §12); the `policy-names` registry (via §12).
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) (via §12); the `policy-names` registry (via §12).
  *Proof:* `test/policy.test.ts`, `test/settings-as-policies.test.ts`.
  **Today (v0.5.0).** Built (`src/policy/types.ts`, `src/policy/sources.ts`,
  `src/policy/resolve.ts`, `src/commands/policy.ts`): four sources, the policy object with its
@@ -1060,7 +1060,7 @@ brings a new capability (decision support, a knowledge base, a future chat conne
  files and import verified session transcripts before reloading resumable seats, migrate
  non-primary entities first and the tool's own team last while seats are idle with external
  backups, and delete the forwarders once zero references remain.
- *Spec:* [accounts-and-gates.md](https://github.com/floor/teamcli/blob/main/docs/specs/accounts-and-gates.md) §4.2, §5 Rules 4, 7.
+ *Spec:* [Specs-accounts-and-gates](https://github.com/floor/teamcli/wiki/Specs-accounts-and-gates) §4.2, §5 Rules 4, 7.
  *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0 or at the unreleased integration branch for `team root` or
  `team launch-env`; `src/entities.ts` (built at v0.5.0, 52db9b75, and unchanged at the unreleased integration branch,
@@ -1407,7 +1407,7 @@ decisions named beside them.
 25. Settled by an owner decision: `team gate push` acquires one of the four light slots
  during its dependency-aware test leg. Commitment 52 carries it.
 26. **The config carry as numbered promises.** An earlier proposal asks for the config direction (three owner decisions) as a numbered Runtime promise
- with the [config spec](https://github.com/floor/teamcli/blob/main/docs/specs/config.md) link, target 0.5.3 and its Today unbuilt,
+ with the [config spec](https://github.com/floor/teamcli/wiki/Specs-config) link, target 0.5.3 and its Today unbuilt,
  the two revoked decisions not revived. That would add commitments, so it is not an exact fold
  item; the carry below stands as written until the question is decided.
 27. **The MCP and voice carries as numbered promises.** An earlier proposal asks for explicit promises for the generated command tools and the device-tested
@@ -1420,7 +1420,7 @@ decisions named beside them.
 0.5.3 shape with three commands — `team config` for the levels above a seat, `team settings` for a
 seat's settings, `team seat` for the seat as an object; one key registry; restart and resume for a
 live seat and the next turn for a headless one; signed and logged. The spec draft is
-[config.md](https://github.com/floor/teamcli/blob/main/docs/specs/config.md); none is built at v0.5.0. (The two revoked decisions are not folded.)
+[Specs-config](https://github.com/floor/teamcli/wiki/Specs-config); none is built at v0.5.0. (The two revoked decisions are not folded.)
 
 **To fold at the round: two owner decisions.** The TeamCLI MCP offers every command:
 its tools are generated from TeamCLI's own command list, so a new command reaches the MCP without
@@ -1438,41 +1438,41 @@ MCP is to be studied, not decided.
 
 ## 12. Links to the spec
 
-- [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §3, the agent, team and project records; §3.5, the
+- [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §3, the agent, team and project records; §3.5, the
  planned store (commitments 28 and 29); §5, the rules; §6, the `operations` and `exit-codes`
  entries this area writes.
-- [seat-state-and-watch.md](https://github.com/floor/teamcli/blob/main/docs/specs/seat-state-and-watch.md) §3.1, the state's sources;
+- [Specs-seat-state-and-watch](https://github.com/floor/teamcli/wiki/Specs-seat-state-and-watch) §3.1, the state's sources;
  §3.2, the thresholds; §3.3, the checks; §3.4 and §3.5, the report; §3.6, the two typed lines;
  §3.7, the watch record; §3.9, the two sidebar lines; §5, the rules; §6, the
  `seat-states-and-prompt-kinds` and `policy-names` entries.
-- [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §3.1 to §3.6, the rules delivery, the profiles, the
+- [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch) §3.1 to §3.6, the rules delivery, the profiles, the
  overrides and the state file; §3.7, the lobby; §4, the commands and the exit codes; §6, the
  `operations`, `exit-codes` and `cli-ranges` entries. The handover of 007 commitment 7 — the four
  facts, the reconstruction from records with "not known", and the arriving seat's read-back — is
  handed here for launch.md to specify (commitment 13).
-- [workspace-adapters.md](https://github.com/floor/teamcli/blob/main/docs/specs/workspace-adapters.md) §2 to §6, the eight proposed
+- [Specs-workspace-adapters](https://github.com/floor/teamcli/wiki/Specs-workspace-adapters) §2 to §6, the eight proposed
  workspace-adapter commitments (30 to 37), the terms, the contract's operations, the herdr and
  tmux mappings, the turn runner's flags, the state mapping and the status events; §6, its
  `workspace-adapters` and `seat-states` entries.
-- [operational-safety.md](https://github.com/floor/teamcli/blob/main/docs/specs/operational-safety.md) §3.1 to §3.7, the end conditions
+- [Specs-operational-safety](https://github.com/floor/teamcli/wiki/Specs-operational-safety) §3.1 to §3.7, the end conditions
  and their proof, the temporary seats, the worktrees, the one dialog writer and the manual
  marker, the answer's checks and recovery, the child's Git environment and the commit account
  rule; §4, the commands and their result ids; §5, the rules; §6, the `exit-codes` rows; the
  waiting record's `state` values and `manual` field are
- [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §3.5's, read here and not contributed again.
-- [projects-and-knowledge.md](https://github.com/floor/teamcli/blob/main/docs/specs/projects-and-knowledge.md) §3.1 to §3.6, the
+ [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch) §3.5's, read here and not contributed again.
+- [Specs-projects-and-knowledge](https://github.com/floor/teamcli/wiki/Specs-projects-and-knowledge) §3.1 to §3.6, the
  `knowledge` section, the resolved directory, the README and init stub, the delivered rules
  line, the output lines and the approval record's observation; §4, the commands; §5, the rules;
  §6, the `exit-codes` entries and the vault mapping.
-- [setup-and-team-models.md](https://github.com/floor/teamcli/blob/main/docs/specs/setup-and-team-models.md) §3.1 to §3.3, the detection
+- [Specs-setup-and-team-models](https://github.com/floor/teamcli/wiki/Specs-setup-and-team-models) §3.1 to §3.3, the detection
  report, the presets and model package, and the preview; §4, the commands at the tag and the
  proposed read-only interfaces; §5, the rules; §6, the proposed result ids.
-- [accounts-and-gates.md](https://github.com/floor/teamcli/blob/main/docs/specs/accounts-and-gates.md) §3.1 and §3.2, the resume fields
+- [Specs-accounts-and-gates](https://github.com/floor/teamcli/wiki/Specs-accounts-and-gates) §3.1 and §3.2, the resume fields
  and the per-conversation lock; §3.3, the entity launch accounts; §3.4, the entity GitHub
  identity; §3.5 and §3.6, the private patterns and the declared gates; §4.1 and §4.2, `team
  lock`, `team unlock`, `--fresh`, `team check --repair`, `team root`, `team launch-env` and
  `team gate`; §5 Rules 1–7; §7, its open points. Commitments 49 to 53.
-- [quality-gates.md](https://github.com/floor/teamcli/blob/main/docs/specs/quality-gates.md) §3 to §5, the gate test selection, the
+- [Specs-quality-gates](https://github.com/floor/teamcli/wiki/Specs-quality-gates) §3 to §5, the gate test selection, the
  reports and the markers (commitment 52).
 
 Registries this text contributes to: `operations`, `exit-codes`, `cli-ranges`,

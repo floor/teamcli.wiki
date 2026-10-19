@@ -100,7 +100,7 @@ stay in this module.
  delivery: `team send` writes, `team messages` reads. The only thing still typed is a short,
  fixed line that wakes an agent which is doing nothing, "you have something waiting"; that line
  is the Runtime's.
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §3 (the drop file, the history line), §4
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §3 (the drop file, the history line), §4
  (`team send`). *Proof:* `test/send.test.ts` at `v0.5.0`.
  **Today (v0.5.0).** The write side is built. `team send` writes the message whole and delivers
  it, with an explicit outcome; what it writes is a drop file and a line in the project's message
@@ -120,11 +120,11 @@ stay in this module.
  the message points at them, and only at files inside what the team was agreed to work in.
  Pointing at a file serves nothing: the receiver opens it within its own `read` scope (Kernel
  §3). The module owns the record's shape; the Runtime keeps it.
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §3 (the message record, the receipt).
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §3 (the message record, the receipt).
  *Proof:* `test/messages.test.ts` at `v0.5.0`.
  **Today (v0.5.0).** In part, on both sides, not yet one store. The receive side's signed record
  is unchanged: its file layout and the id it is named by are
- [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §3's (the message record); a copy under
+ [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §3's (the message record); a copy under
  another id, in another place, or bound elsewhere does not verify; `team init` keeps the mailbox
  folder out of git (`src/commands/messages.ts`). The send
  side records who it is from, who it is for, the body and the outcome, in a drop file and a
@@ -135,7 +135,7 @@ stay in this module.
  and TeamCLI MUST know which: sent, delivered, read, answered. A message nobody read is something
  TeamCLI can show, not something found out later. The module's part is the record of each step
  and an explicit outcome for every send.
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §4 (the outcomes and their exit codes),
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §4 (the outcomes and their exit codes),
  §5 (the delivery rules). *Proof:* `test/send-deliver.test.ts` at `v0.5.0`.
  **Today (v0.5.0).** Yes for sends, in part for reads. Every send ends in one of seven outcomes
  with its exit code, and `delivered` says exactly what was seen — for a compose seat (Jules), a
@@ -157,10 +157,10 @@ stay in this module.
  written in the message, and shows the receiver the one it saw. The enforced part, that a sender
  cannot present itself as another, is identity in the Kernel (§11), and a name a caller supplies
  is recorded as an unauthenticated claim, never as the actor (Kernel §15).
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §3 (the record's `from`), §5 (the
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §3 (the record's `from`), §5 (the
  admission rules). *Proof:* `test/send-admit.test.ts` at `v0.5.0`.
  **Today (v0.5.0).** In part. The registry holds an agent record per seat, its id minted once
- and never reused ([registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §3.1, §3.4); the send path
+ and never reused ([Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §3.1, §3.4); the send path
  names the sender by that id
  and prints the rule that admitted it on the drop's first line (`src/send/admit.ts`,
  `senderHeader`). A sender the registry holds no record for is judged from the team file's
@@ -183,7 +183,7 @@ stay in this module.
  owner named, through TeamCLI. Whether declining to deliver a message outside the setting is
  itself a refusal, and so the Kernel's, is open (question 12); decided for this release line:
  admission is a setting (an owner decision).
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §5 (the admission rules).
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §5 (the admission rules).
  *Proof:* `test/send-admit.test.ts` at `v0.5.0`.
  **Today (v0.5.0).** The rules exist, as a fixed list in the code, default deny, with an
  owner-admitted pair (a setting, written through `team grant`, recorded as a setting, never a
@@ -203,7 +203,7 @@ stay in this module.
  and each person is being waited on for, and since when. This is the module's own work, read from
  its records; the clock that says something has waited too long is the Runtime's, and a round's
  liveness (010 Workflow, commitment 14) reads the same records.
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §3 (the history line), §4 (`team feed`).
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §3 (the history line), §4 (`team feed`).
  *Proof:* `test/feed.test.ts` at `v0.5.0`.
  **Today (v0.5.0).** In part. Every send that got somewhere appends a line — sender, recipient,
  body, outcome — to the project's message history, and `team feed` shows them (by seat,
@@ -251,7 +251,7 @@ stay in this module.
  summary. A team that tells you everything is a team you stop
  listening to. No setting makes a message an instruction from someone you did not name; that is
  the Kernel's and not a setting.
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §5 (the `delivery-order` policy's rules).
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §5 (the `delivery-order` policy's rules).
  *Proof:* `test/settings-inherit.test.ts` at `v0.5.0`.
  **Today (v0.5.0).** In part. The delivery order is a policy in the catalogue form, per entity,
  project, team and seat, with the fallback `native`, `mcp-inbox`, `typed` and the rule that a
@@ -275,7 +275,7 @@ stay in this module.
  efficiency — per-stage latency and failure rates — in one live view; and keep security on every
  route: per-channel authentication, rate limits, signed replies, redaction, and a record of
  every message (an owner decision).
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §3 (the envelope's fields); the
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §3 (the envelope's fields); the
  router's own rules have no spec yet.
  *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0: there are no adapters, no envelope, no inbox and no
@@ -306,7 +306,7 @@ stay in this module.
  `name@team` — a position's name or a nickname — and the form MUST resolve through the
  registry, never from a name typed into a message (an owner decision). The registry's agent id
  stays the identity underneath.
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §5 (the `name@team` forms and their
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §5 (the `name@team` forms and their
  resolution).
  *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0 as this text requires: the forms resolve at the tag
@@ -341,7 +341,7 @@ stay in this module.
  read what MUST be kept for 90 days by default, as a setting per entity. An undelivered message
  MUST be kept until it is delivered or the retention ends, and MUST be named in the daily report
  after 24 hours. (an owner decision)
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §3 (the history line, the receipts).
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §3 (the history line, the receipts).
  *Proof:* none for retention; the history's file and its rotation are `test/send.test.ts`'s at
  `v0.5.0`.
  **Today (v0.5.0).** In part, by size only. The history rotates at 1 MB keeping three files
@@ -352,7 +352,7 @@ stay in this module.
 15. **An outside agent never instructs a leading seat by being named.** An outside agent MUST reach
  a leading seat only through that agent's own team's lead, or through an owner's grant; a name
  in a team file MUST NOT be enough. (an owner decision; the Kernel's Grants section)
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §5 (the admission rules). *Proof:* none
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §5 (the admission rules). *Proof:* none
  yet.
  **Today (v0.5.0).** In part, by default only. The rule that reaches across teams admits a
  lead pair — the lead of one team writing to the lead of another — within one entity, subject
@@ -379,8 +379,8 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
  the two registry ids, the admitting rule on it, written whole or not at all. The drop file goes;
  the typed leg types the wake line that names the record; the history line stays, one per settled
  send.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §3, and
- [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §3. *Proof:* the messages and send tests at the
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §3, and
+ [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §3. *Proof:* the messages and send tests at the
  tip.
  **Today (the unreleased integration branch).** Built: `team send` writes the signed record into the
  recipient's folder with the sender's and recipient's agent ids, the rule and the thread fields
@@ -389,7 +389,7 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
 
 18. **The id is the record's name**, minted by the sender's tool, never reused; a second record of
  one id MUST be dropped by the receiver.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §3. *Proof:* the messages tests at the tip.
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §3. *Proof:* the messages tests at the tip.
  **Today (the unreleased integration branch).** Built as stated: the filename is the id.
 
 19. **Status is derived, never edited**, from the receipts in the order the event log gives them,
@@ -399,7 +399,7 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
  the message's status while no later attempt has. Each status is a receipt record beside the
  message (Kernel §15: monotonic, derived state). The attempt outcomes `not-submitted`, `timeout`,
  `unreachable` and `refused` stay outcomes of an attempt, not statuses of the message.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §3 (the status words). *Proof:* the messages
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §3 (the status words). *Proof:* the messages
  tests at the tip.
  **Today (the unreleased integration branch).** Built: the receipt makes the record's status move
  (`src/commands/messages.ts`).
@@ -410,7 +410,7 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
  the thread adds (commitment 34): **a thread admits nothing by itself**. `--wait` becomes "wait for the
  first reply on this thread within the window", carried by whichever leg the receiving seat's
  policy takes, and a reply after the window still arrives, as an event, with the thread open.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §3, §4 (`team reply`). *Proof:* the reply tests
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §3, §4 (`team reply`). *Proof:* the reply tests
  at the tip.
  **Today (the unreleased integration branch).** Built: `team reply <id> [<text>] [--close]` writes a
  signed record in the sender's folder on the same thread, admitted while the thread is open
@@ -418,14 +418,14 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
 
 21. **A question is a kind, an answer another**; a thread MUST end on `team reply --close` or when
  `thread-ttl` passes with no record; a reply on a closed thread opens a new one that cites it.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §3. *Proof:* the reply tests at the tip.
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §3. *Proof:* the reply tests at the tip.
  **Today (the unreleased integration branch).** The close is built: `--close` ends the thread, and a
  later reply opens a new one that cites the closed thread's last record.
 
 22. **The owner's messages are records too**: written like any other with `owner` as the recipient,
  delivered by the Runtime to his own channels, the liaison's connector beside them where he chose
  one; his answer returns on the thread by the channel he used.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §5 (the owner delivery). *Proof:* the bus's
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §5 (the owner delivery). *Proof:* the bus's
  owner tests at the tip.
  **Today (the unreleased integration branch).** Built in the bus's owner delivery
  (`src/bus/owner.ts`).
@@ -438,7 +438,7 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
  delivery changes no state. **The record is the truth and the event is derived from it**: whoever
  doubts an event reads the record it names. The signature is the checkout's message key, which
  every seat holds: it says a tool of this checkout wrote the event, not which seat.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §3 (the event record). *Proof:* the bus log
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §3 (the event record). *Proof:* the bus log
  tests at the tip.
  **Today (the unreleased integration branch).** Built: the bus appends signed event records to the
  project's event log (`src/bus/log.ts`, `src/commands/bus.ts`).
@@ -455,7 +455,7 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
  with no event and raise them, so a tool that crashed between its record and its publish loses
  time, never the event. The watch becomes a subscriber first and a poller second, keeping the
  reads no event can give; its poll raises `seat.unreachable` for a seat that died without a word.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §4 (`team bus`), §5 (gap and reconcile).
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §4 (`team bus`), §5 (gap and reconcile).
  *Proof:* the bus and reconcile tests at the tip.
  **Today (the unreleased integration branch).** Built: `team bus` runs the bus over
  `.agents/bus.sock`, appending signed event records and reconciling durable message and seat
@@ -465,7 +465,7 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
 25. **The list, with who receives each by default.** The event kinds and their default recipients
  are the spec's table; "lead" is the seat whose role holds `leads`; "operator" is the file's
  operator seat; "sender" and "subject" are the records' own fields.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §3 (the kinds table). *Proof:* the kinds tests
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §3 (the kinds table). *Proof:* the kinds tests
  at the tip.
  **Today (the unreleased integration branch).** Built as a closed table (`src/bus/kinds.ts`), with
  the accepted fold's kinds plus `release.ready`, `decision.needed`, `record.invalid`,
@@ -492,7 +492,7 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
  recipients among its own seats and may remove none that any level above it set. The thresholds
  that delay a notice (`held-threshold`, `unreachable-threshold`, `idle-threshold`) tighten the
  other way, shorter only. Kind: enforced by the bus; every delivery and every refusal is logged.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §5 (the routing policy's form). *Proof:* the
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §5 (the routing policy's form). *Proof:* the
  routing and refusals tests at the tip.
  **Today (the unreleased integration branch).** Built: the routing policy, the privileged kinds and
  the named refusal (`src/bus/routing.ts`, `src/bus/refusals.ts`, `src/policy/events.ts`).
@@ -504,7 +504,7 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
  in front of them: a liaison seat held, unreachable or wrong silences nothing the machine shows.
  His answer comes back on the thread by the channel he used, and the watch's owner-addressed
  reports become events routed to `owner`, so his list is one list.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §5. *Proof:* the owner tests at the tip.
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §5. *Proof:* the owner tests at the tip.
  **Today (the unreleased integration branch).** Built in the bus (`src/bus/owner.ts`).
 
 28. **The MCP inbox is the transport for Claude seats.** The launch installs an MCP server in the
@@ -518,7 +518,7 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
  a notice waits there, `sent`, until the prompt clears; the inbox still wins the order because it
  never types into the prompt. This is the expectation, measured in the build before the text
  claims it.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §4. *Proof:* the inbox tests at the tip.
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §4. *Proof:* the inbox tests at the tip.
  **Today (the unreleased integration branch).** Built (`src/mcp/inbox.ts`); the `mcp-inbox` leg
  takes a send only while the seat's own inbox server is listening, and is skipped as unavailable
  otherwise (`src/settings/inherit.ts`, the delivery order's note).
@@ -531,7 +531,7 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
  nothing is `unreachable` after `unreachable-threshold`, said, never typed at. **The leg needs no
  bus** — the record on disk is what the seat reads — which is why it can land first. Which CLIs
  take a watcher is measured in the build before the leg's default order is claimed for them.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §4; the leg's name to the delivery-legs
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §4; the leg's name to the delivery-legs
  registry. *Proof:* the delivery tests at the tip.
  **Today (the unreleased integration branch).** Built: `drop` is a fourth leg beside `native`,
  `mcp-inbox` and `typed` (`src/settings/inherit.ts`, `DELIVERY_LEGS`); it writes the same 0600
@@ -543,7 +543,7 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
  next leg runs, and the log says why. For every other seat `typed` remains the last fallback,
  under the pane rules of the Kernel's Policies section (an empty idle prompt only; unsent text or a dialog is
  `held`).
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §5. *Proof:* the delivery tests at the tip.
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §5. *Proof:* the delivery tests at the tip.
  **Today (the unreleased integration branch).** The fallback order is built: `mcp-inbox`, then
  `drop`, then `typed`; the human-pane refusal is stated in the order's own note
  (`src/settings/inherit.ts`).
@@ -554,8 +554,8 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
  (an owner decision). The `native` leg is not in the default order: a level that names it is the
  sender choosing its own cross-session channel and recording the delivery itself, so `native` is
  the one leg a declared word may add.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §4;
- [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §4 (`team route`, `--record`).
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §4;
+ [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §4 (`team route`, `--record`).
  *Proof:* the route tests at the tip.
  **Today (the unreleased integration branch).** As stated (`src/settings/inherit.ts`).
 
@@ -566,7 +566,7 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
  finds and an event it raises: nothing is orphaned on disk, and a sender whose command returned
  no outcome reads the message's status from the record. The separate `--record` step remains only
  for the native leg.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §4, §5. *Proof:* the send and reconcile tests
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §4, §5. *Proof:* the send and reconcile tests
  at the tip.
  **Today (the unreleased integration branch).** Built: the record is written whole by the send, and
  the reconcile pass raises events for records that have none (`src/bus/reconcile.ts`).
@@ -594,7 +594,7 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
  went through, never on a missing acknowledgement; every attempt recorded with its leg and
  reason; a duplicate id dropped by the receiver; a transport that cannot start is
  `unreachable`, said, not silent.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §5. *Proof:* the bus, reconcile and delivery
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §5. *Proof:* the bus, reconcile and delivery
  tests at the tip.
  **Today (the unreleased integration branch).** Built in the bus's seats and reconcile passes
  (`src/bus/seats.ts`, `src/bus/reconcile.ts`); the retry pacing is the build's tuning, per the
@@ -620,7 +620,7 @@ frozen: editorial changes only, until a later amendment. Their Today lines read 
  the routing policy and, for bodies, the mailbox's rules (§10, question 18: not a wall yet).
  4. **The owner is told** of every roster, grant and policy change through the same bus (Kernel
  §11), the first delivery of [Runtime](https://github.com/floor/teamcli/wiki/Runtime)'s §10 question 8.
- *Spec:* [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §3, §5. *Proof:* the reply and inbox tests at
+ *Spec:* [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §3, §5. *Proof:* the reply and inbox tests at
  the tip.
  **Today (the unreleased integration branch).** Built: a reply is admitted while the thread is open
  (`src/commands/reply.ts`), and the inbox verifies and shows a record, never runs it
@@ -693,7 +693,7 @@ logged. The ordered ranking of channels must be configurable per team, not hardc
 
 Decided 2026-10-17: that ordered ranking is the `delivery-order` policy of the Kernel's Policies section,
 tried in order until one leg confirms, every attempt recorded; the legs and the fallback rules are
-in [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §5.
+in [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §5.
 
 ## 3. Why
 
@@ -967,17 +967,17 @@ spec holds them yet.
 
 ## 12. Links to the spec
 
-- [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §3: the message record, the receipt, the drop
+- [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §3: the message record, the receipt, the drop
  file, the history line, the route record, and the envelope (planned).
-- [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §4: `team send`, `team messages`, `team feed`,
+- [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §4: `team send`, `team messages`, `team feed`,
  `team route` — synopses, options, outcomes and exit codes.
-- [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §5: the address grammar, the addressing rows
+- [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §5: the address grammar, the addressing rows
  (planned), the admission rules, the delivery-order rules, the typing rules.
-- [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §3: the event record, the status words, the kinds table
+- [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §3: the event record, the status words, the kinds table
  (commitments 17–26).
-- [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §4: `team bus`, `team reply`, the inbox and the delivery
+- [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §4: `team bus`, `team reply`, the inbox and the delivery
  legs (commitments 24–32).
-- [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §5: the routing policy's form, gap and resync, the
+- [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §5: the routing policy's form, gap and resync, the
  reconcile pass, the retry and admission rules (commitments 26–34).
 - Registries this text contributes to: delivery-legs (`native`, `mcp-inbox`, `drop`, `typed`),
  exit-codes (the `send.*`, `messages.*`, `feed.*`, `route.*`, `bus.*`, `reply.*` rows),

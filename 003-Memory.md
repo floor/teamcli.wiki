@@ -57,7 +57,7 @@ what 0.5.0 does.
  (commitment 9). The giving is the launch's (Runtime commitment 10): the text is this module's,
  the delivery the Runtime's.
  *Spec:* the rules text and its carriers are in
- [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §3. *Proof:* at the tag,
+ [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch) §3. *Proof:* at the tag,
  `test/launch/rules-file.test.ts`.
  **Today (v0.5.0).** True of the rules, and of nothing learned since. A launch builds one rules
  text per seat (`src/launch/rules.ts`, `rulesOf`) and gives the same text to every seat of the
@@ -163,7 +163,7 @@ what 0.5.0 does.
  filter at a start is this module's: an agent is given the entries its predicate admits and no
  others, and the index it sees is already filtered.
  *Spec:* the predicate is the Kernel's; the filtered delivery is
- [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §3. *Proof:* none yet.
+ [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch) §3. *Proof:* none yet.
  **Today (v0.5.0).** Every seat of a team is given the same rules, whatever it may see. The team
  file carries a `visibility` of `public` or `private`, defaulting from the identity's
  forbidden-public list (`src/file/sections/visibility.ts`), and the rules delivery does not read
@@ -198,7 +198,7 @@ what 0.5.0 does.
  message history, its retention is a setting (30 days by default), it is read under commitment
  10's grants, and it is redacted of secrets before it is written.
  *Spec:* the history and the receipts are in
- [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §3. *Proof:* none yet.
+ [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §3. *Proof:* none yet.
  **Today (v0.5.0).** Nothing records a conversation. The message history of `team send` is kept
  in the project's state folder, and `team feed` reads and follows it (`src/send/history.ts`); a
  shown message leaves a signed receipt beside its record (`src/commands/messages.ts`). The
@@ -292,7 +292,7 @@ what 0.5.0 does.
  clear it without a new approval or other authorization; and the log line **MUST NOT** authorize
  anything. Only the fixed default is observed — `<root>/.agents/docs/`,
  never another folder, where `<root>` is the project root — and `knowledge: false` **MUST** turn
- it off. ([the projects-and-knowledge spec](https://github.com/floor/teamcli/blob/main/docs/specs/projects-and-knowledge.md) §5 rule
+ it off. ([the projects-and-knowledge spec](https://github.com/floor/teamcli/wiki/Specs-projects-and-knowledge) §5 rule
  13; the archived project-folder decision of 2026-10-05; the coverage audit's one 0009 row with no destination)
  *Spec:* the resolution's formats, its historical approval observation and its lines are the
  projects-and-knowledge spec's §3 and §5; the folder itself is the knowledge base commitment 1's
@@ -478,17 +478,17 @@ proposed answers.
 
 ## 12. Links to the spec
 
-- [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §3 — the rules text's build and its carriers by CLI.
-- [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §3 — the message history and the receipts.
+- [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch) §3 — the rules text's build and its carriers by CLI.
+- [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §3 — the message history and the receipts.
 - The owner's directions of
  2026-10-18, folded here as commitments 13–16: the vault's schema and operations, task-scoped
  context and handovers, and the vault grant's scope.
-- [projects-and-knowledge.md](https://github.com/floor/teamcli/blob/main/docs/specs/projects-and-knowledge.md) — the project root, the
+- [Specs-projects-and-knowledge](https://github.com/floor/teamcli/wiki/Specs-projects-and-knowledge) — the project root, the
  team file's `knowledge` section, and the default folder's automatic observation, its historical
  approval record and its output (commitment 17); current authority over knowledge is the
  grant/create flow (an owner decision).
 
-**For [launch.md](https://github.com/floor/teamcli/blob/main/docs/specs/launch.md) §3:** the rules text's build (`rulesOf`): the four
+**For [Specs-launch](https://github.com/floor/teamcli/wiki/Specs-launch) §3:** the rules text's build (`rulesOf`): the four
 lines the tool itself depends on (the signature, "never stop at a question", never `grant`,
 `delegate`, `revoke` or edit `trust:`, never switch or reset a protected checkout); the lines the
 seat's CLI profile carries for every seat of that CLI; the file's `rules` in order; the seat's two
@@ -501,10 +501,10 @@ typed line carrying the file's path and the first twelve hex digits of its SHA-2
 Enter. `reload`'s comparison of recorded model, version and effort, and of a message seat's rules
 file against the live text; `remove` deletes a temporary seat's file only.
 
-**For [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) §3:** the history line, its mode and
+**For [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) §3:** the history line, its mode and
 rotation, and the signed receipts beside their record.
 
-**For [projects-and-knowledge.md](https://github.com/floor/teamcli/blob/main/docs/specs/projects-and-knowledge.md):** the default
+**For [Specs-projects-and-knowledge](https://github.com/floor/teamcli/wiki/Specs-projects-and-knowledge):** the default
 knowledge folder's observation and its lines — the log line, the `status` and `doctor` output and
 the historical approval preview — with commitment 17's no-gating rule; current authority is the
 grant/create flow (an owner decision), not a revived approval; the folder itself is the knowledge
@@ -517,7 +517,7 @@ and record as the latter.
 **For the Runtime's storage adapters (an owner decision):** the vault's storage as an adapter of the
 same family, a git repository by default; its schema and operations are the source note's.
 
-**For [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §3.6 (planned):** the memory entry's
+**For [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §3.6 (planned):** the memory entry's
 provenance fields, with the source, acceptance and removal semantics commitments 4–7 give them.
 
 **For policies (the catalogue):** the six
@@ -525,7 +525,7 @@ memory settings' rows — `memory-accept`, `memory-at-start`, `memory-attach-lim
 `memory-review-after`, `conversation-recording`,
 `conversation-retention`.
 
-**For [registries/policy-names.md](https://github.com/floor/teamcli/blob/main/docs/specs/registries/policy-names.md):** the six
+**For [Specs-registries-policy-names](https://github.com/floor/teamcli/wiki/Specs-registries-policy-names):** the six
 settings' planned rows (`memory-accept`, `memory-at-start`, `memory-attach-limit`,
 `memory-review-after`, `conversation-recording`, `conversation-retention`); the catalogue rows stay
 planned until the text is accepted (commitment 12).

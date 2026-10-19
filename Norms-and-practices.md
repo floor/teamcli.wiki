@@ -44,7 +44,7 @@ The terms follow. The examples describe that design proposal, not a claim that e
  version ranges, delivery legs, prompt kinds. A new entry needs a spec change and its check, not an
  RFC round, unless it breaks a commitment.
 
- Alongside the eight registries assembled in this refactor, one **key registry** is shared by `team config`, `team settings` and `team seat`, targeting 0.5.3: [config-keys in the config spec draft](https://github.com/floor/teamcli/blob/main/docs/specs/config.md#6-registries), under an owner decision. The port manifest keeps a row for each of the eight.
+ Alongside the eight registries assembled in this refactor, one **key registry** is shared by `team config`, `team settings` and `team seat`, targeting 0.5.3: [config-keys in the config spec draft](https://github.com/floor/teamcli/wiki/Specs-config#6-registries), under an owner decision. The port manifest keeps a row for each of the eight.
 
 6. **The spec MUST NOT link to this private repository.** It is public.
 7. **An RFC MUST keep the Charter's six parts** (Part 3: the question; what we propose, as commitments;
@@ -68,7 +68,7 @@ The terms follow. The examples describe that design proposal, not a claim that e
 
 What is missing is registries for event kinds, policy names, delivery legs and prompt kinds. They are
 listed today inside RFC drafts ([002-Communication](https://github.com/floor/teamcli/wiki/002-Communication)
-commitment 25, with the table in [events.md](https://github.com/floor/teamcli/blob/main/docs/specs/events.md) §3; the policy catalogue; the
+commitment 25, with the table in [Specs-events](https://github.com/floor/teamcli/wiki/Specs-events) §3; the policy catalogue; the
 Runtime's chapter E) and move to the spec at the split of §5.
 
 ### Original §4. The outside norms we follow

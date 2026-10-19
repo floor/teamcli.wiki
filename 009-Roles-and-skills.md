@@ -27,7 +27,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  shipping in 0.5.1 as a built-in registry record, delivered by `team up` by drop, never typed; it is a `briefs` registry record, overridable by an entity or a
  project (roles.md §6).
  How a library is distributed stays outside this text.
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.2. *Proof:* none at the unreleased integration branch.
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.2. *Proof:* none at the unreleased integration branch.
  **Today (the unreleased integration branch).** Not built: no roles or skills library exists, and
  no file section declares roles or skills; a seat's `role` is a required string recorded on its
  line (`src/file/sections/seats.ts`), and nothing reads a definition behind it. At
@@ -51,7 +51,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  visibly, naming both rules, and the seat does not launch or the task is refused, rather than
  silently honouring one (`duty-conflict`; proposed Kernel launch-resolution hosting, §10 question
  7).
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.3, §3.6. *Proof:* none at the unreleased integration branch.
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.3, §3.6. *Proof:* none at the unreleased integration branch.
  **Today (the unreleased integration branch).** Not built: no level declares a library, an overlay
  or a role reference, and no role inherits. The four levels exist as records — the entity is a
  name on the team's record, and projects and teams have records of their own — but the role
@@ -68,7 +68,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  name for humans, unique within the team, conferring nothing. A seat's list is its role's bundle
  plus its own seat-level grants, inside the team's envelope (the Kernel's Grants section, record point
  c); the occupant signs and holds nothing of its own (Kernel §4).
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.1, §3.2. *Proof:*
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.1, §3.2. *Proof:*
  `test/rename.test.ts`.
  **Today (the unreleased integration branch).** In part: a seat's name, its required `role` and its
  optional `nickname` are built (`src/file/sections/seats.ts`), and `team rename` carries the
@@ -81,7 +81,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  or the team, by a context, or by a task, never baked into a role. A context is a declared
  trigger — a phase, a file kind the work touches, or a label — named in the configuration of the
  level that declares it, never inferred.
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.4. *Proof:* none at the unreleased integration branch.
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.4. *Proof:* none at the unreleased integration branch.
  **Today (the unreleased integration branch).** Not built: nothing binds a skill and no context
  trigger is declared. A task record reads and prints `needs` (`src/tasks/format.ts`), and
  `team next` does not take any record that carries one (`src/commands/next.ts`).
@@ -95,8 +95,8 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  rules-file-only harness the seat launches with an allow-list; a task, or a mid-session context
  change, needing an agreed skill outside the allow-list makes the seat restart with it, or refuse
  the task and say so, never proceed without it.
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.4; the escalation chain is handed to
- [round.md](https://github.com/floor/teamcli/blob/main/docs/specs/round.md) through §12. *Proof:* `test/next.test.ts`.
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.4; the escalation chain is handed to
+ [Specs-round](https://github.com/floor/teamcli/wiki/Specs-round) through §12. *Proof:* `test/next.test.ts`.
  **Today (the unreleased integration branch).** Not built: a task's `needs` is recorded and its
  record is skipped by `team next` (`test/next.test.ts`); no agreed set, escalation, live load or
  allow-list exists at this tag.
@@ -105,7 +105,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  configuration MUST be pinned together by content in the agreement record (Kernel §10). The
  generated per-seat file is throwaway output. An upgrade of a library is reviewed and re-agreed
  like any change.
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.5. *Proof:* none at the unreleased integration branch.
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.5. *Proof:* none at the unreleased integration branch.
  **Today (the unreleased integration branch).** Not built: there is no library to pin and no
  agreement record that names one. The owner's signed records that do exist — capability grants —
  are pinned by a signature over their bytes, and a revocation is its own appended record
@@ -120,7 +120,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  authority gate: the `required-skill-delivery` policy (§3.6 of the spec), proposed to be enforced
  at the Runtime's launch step under an explicit Kernel launch-resolution contract (§10 question
  7).
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.6, §5 rule 7. *Proof:* none at the unreleased integration branch.
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.6, §5 rule 7. *Proof:* none at the unreleased integration branch.
  **Today (the unreleased integration branch).** Not built: `required-skill-delivery` is not in the
  policy object at this tag (`src/policy/types.ts` names no such policy), and no skill is
  delivered, so neither refusal nor report is reached.
@@ -134,8 +134,8 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  state the Runtime keeps (runtime.md commitment 8): a seat whose state is `unknown` past its
  threshold is `blind`, and a required binding on a blind seat counts as not verified. Capability
  enforcement does not depend on the adapter; it is the tool's (Kernel §3).
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.4; the seat state and its threshold are
- [seat-state-and-watch.md](https://github.com/floor/teamcli/blob/main/docs/specs/seat-state-and-watch.md) §3.9, §5 rule 14.
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.4; the seat state and its threshold are
+ [Specs-seat-state-and-watch](https://github.com/floor/teamcli/wiki/Specs-seat-state-and-watch) §3.9, §5 rule 14.
  *Proof:* none at the unreleased integration branch.
  **Today (the unreleased integration branch).** Not built: no neutral format, no adapter and no
  delivery report. The seat state exists (`src/state.ts`, `src/watch/`), and no adapter writes a
@@ -147,7 +147,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  `identity.leads` and the project's trunk. `identity.leads` resolves by capability: the seat whose
  role holds `leads` (commitment 11); when the team has none, it resolves to nobody and the owner
  is the team-level address (Kernel §9). It never resolves by a role name.
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.2, §5 rule 2. *Proof:* none at the unreleased integration branch.
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.2, §5 rule 2. *Proof:* none at the unreleased integration branch.
  **Today (the unreleased integration branch).** No definition exists to carry a name. The one
  resolution the promise touches at this tag is `lead@<team>`, which addresses the seat its file
  marks `leads`, never a seat by a role's name (`src/send/resolve.ts`); `identity.owner` and
@@ -176,8 +176,8 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  refused with a clear message, never a silent fallback. The constraint is recorded through the
  role-binding decision (2026-10-12) and its Kernel §5 mapping is open (§10, question 13); the
  refusal is proposed as the Kernel's own (§10, question 7).
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.3, §5 rule 4; the envelope and the grant
- rules are handed to [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) through §12. *Proof:*
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.3, §5 rule 4; the envelope and the grant
+ rules are handed to [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants) through §12. *Proof:*
  `test/policy.test.ts`, `test/settings-as-policies.test.ts`.
  **Today (the unreleased integration branch).** In part: the intersection is built exactly as the
  promise says — a seat's effective authority is its role's bundle plus its seat grants,
@@ -199,7 +199,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  by a word (an owner decision). A seat named after its role is still found by the capability its
  role holds; the name is the position's label, and the nickname beside it a name for humans
  (an owner decision).
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.1, §5 rules 5 and 6, §6. *Proof:*
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.1, §5 rules 5 and 6, §6. *Proof:*
  `test/check-lead-role-note.test.ts`, `test/leads-at-most-one.test.ts`.
  **Today (the unreleased integration branch).** In part: `leads` is a per-seat mark in the file,
  read as the team's lead (`src/file/sections/lead.ts`), and a second mark is refused at its line
@@ -231,7 +231,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  guessed), **name**, **title**, **role**, **team role** and **role name** (while reserving
  "character" for another scope) — follow
  (an owner decision).
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.7, §4, §5 rules 15 and 16, §6. *Proof:*
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.7, §4, §5 rules 15 and 16, §6. *Proof:*
  none at the unreleased integration branch.
  **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch: no
  `universe` setting, no `team universes add` command, no automatic name selection on `team add`,
@@ -247,7 +247,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  entry, the seat's name MUST change with the entry it plays, while the stable identity underneath
  MUST remain the registry's agent id (`agt_…`), never the name, so routing, grants, leases,
  history and the session registry stay intact across the rename (an owner decision).
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.1, §3.7, §5 rules 13 and 17. *Proof:*
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.1, §3.7, §5 rules 13 and 17. *Proof:*
  `test/rename.test.ts` (for `team rename` preserving the registry id, grants and task leases);
  none at the unreleased integration branch for casting-driven rename or Kernel capability leases.
  **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch for
@@ -261,8 +261,8 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  entity-wide uniqueness rule); across the entity, a seat MUST be addressed as `name@team` (002
  Communication), while its canonical identity in the registry remains its agent id
  (an owner decision, §3).
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.1, §3.7, §5 rules 11, 12 and 18, and
- [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md). *Proof:* `test/rename.test.ts`,
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.1, §3.7, §5 rules 11, 12 and 18, and
+ [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging). *Proof:* `test/rename.test.ts`,
  `test/route.test.ts`.
  **Today (the unreleased integration branch).** Not built at v0.5.0 for universe entries; in part at
  the unreleased integration branch for seat names and nicknames: the team file enforces team-local uniqueness of
@@ -285,7 +285,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  while `architect` joins the base functions under
  an owner decision); the catalogue's `archivist` and `recorder` map onto `documentarist`, and
  `first assistant` onto `operator`, as team roles in the universe's words (commitment 19).
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.2, §3.7, §5 rule 19. *Proof:* none at
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.2, §3.7, §5 rule 19. *Proof:* none at
  the unreleased integration branch.
  **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch: a
  seat's `role` is a free string (`src/file/sections/seats.ts`), and nothing maps a team role onto
@@ -298,7 +298,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  §1–§2) — kept distinct from the
  team-role word (commitment 15) and conferring no capability or authority of its own (commitment
  11).
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.7, §5 rule 20, and [casting.md](https://github.com/floor/teamcli/blob/main/docs/specs/casting.md). *Proof:* none at the unreleased integration branch.
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.7, §5 rule 20, and [Specs-casting](https://github.com/floor/teamcli/wiki/Specs-casting). *Proof:* none at the unreleased integration branch.
  **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch: no
  universe `roles.md` file or standing role-name definition is read by the tool.
 
@@ -309,7 +309,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  plan cost, and actual-use lessons across the project, review, autonomy, availability and
  visibility dimensions, with later contributions held to those checks and no model granting
  authority.
- *Spec:* [setup-and-team-models.md](https://github.com/floor/teamcli/blob/main/docs/specs/setup-and-team-models.md) §§3.2, 5.5–5.8,
+ *Spec:* [Specs-setup-and-team-models](https://github.com/floor/teamcli/wiki/Specs-setup-and-team-models) §§3.2, 5.5–5.8,
  §7. *Proof:* none at v0.5.0, nor at the unreleased integration branch for the model library.
  **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch:
  `examples/team.yaml` validation exists, but is not the model library.
@@ -318,7 +318,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  report` stays the owner's.** A project lead MAY set `required-skill-delivery: report` for a
  harness listed as unable to deliver skills, while nobody below the owner MAY set
  `duty-conflict: report` (an owner decision; qualifies commitments 2 and 7).
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.6, §5 rules 7 and 8. *Proof:* none at
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.6, §5 rules 7 and 8. *Proof:* none at
  the unreleased integration branch.
  **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch:
  neither policy is in `src/policy/types.ts`.
@@ -329,7 +329,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  admission rules differ: it rules on texts and dispatches nothing), while `archivist` and
  `recorder` MUST map onto `documentarist`, and `first assistant` onto `operator`, as team roles
  in the universe's words (an owner decision; settles commitment 15's §10 question 10).
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.2, §3.7, §5 rule 19. *Proof:* none at
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.2, §3.7, §5 rule 19. *Proof:* none at
  the unreleased integration branch.
  **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch: a
  seat's `role` is a free string (`src/file/sections/seats.ts`), and no base-function list or
@@ -340,7 +340,7 @@ contract at the Runtime's launch step, with that hosting open in §10 (question 
  source copy MUST be protected like a product trunk under the gate-pass and author-inequality
  rules, whereas drafts and work files MAY be committed directly by seats whose write scope
  covers them (an owner decision; settles Annex A §A.6 question 1).
- *Spec:* [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.2, §5 rule 1. *Proof:* none at the unreleased integration branch.
+ *Spec:* [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.2, §5 rule 1. *Proof:* none at the unreleased integration branch.
  **Today (the unreleased integration branch).** Not built at v0.5.0, nor at the unreleased integration branch:
  write scopes and trunk protection for accepted texts, decision records and source copies are
  followed in practice and not enforced by the tool.
@@ -549,7 +549,7 @@ None argued in this text.
 
 ## 12. Links to the spec
 
-- [roles.md](https://github.com/floor/teamcli/blob/main/docs/specs/roles.md) §3.1 — the seat line's role and nickname (built).
+- [Specs-roles](https://github.com/floor/teamcli/wiki/Specs-roles) §3.1 — the seat line's role and nickname (built).
 - §3.2 — the role definition, including `base_function`, `communication` and `architect` (planned);
  §3.3 — a level's reference and overlay (planned).
 - §3.4 — a skill binding, a task's needs, and the adapter's four questions (planned).
@@ -558,11 +558,11 @@ None argued in this text.
 - §4 — `team universes add`, `team config set … universe`, and `team add` next-free-name selection
  (planned).
 - §5 — rules 1 to 20 with their source and proof at the tag.
-- [setup-and-team-models.md](https://github.com/floor/teamcli/blob/main/docs/specs/setup-and-team-models.md) §§3.2, 5.5–5.8, §7 —
+- [Specs-setup-and-team-models](https://github.com/floor/teamcli/wiki/Specs-setup-and-team-models) §§3.2, 5.5–5.8, §7 —
  team-model dimensions, the four role-based presets, explicit fit requirements and preflight
  reporting, validation on every model change, and the offline core and browsable model library
  (planned; from archived internal RFC `0012-team-models.md`).
-- [casting.md](https://github.com/floor/teamcli/blob/main/docs/specs/casting.md) — the universe package (`canon.md`, `casting.md`,
+- [Specs-casting](https://github.com/floor/teamcli/wiki/Specs-casting) — the universe package (`canon.md`, `casting.md`,
  `review.md`, `roles.md`), sourced entries, cast and casting-review records, `universe` setting,
  `team universes add`, and `team cast` (planned).
 
@@ -571,7 +571,7 @@ Registries this text contributes to, in the row shape, in that spec's §6: **`po
 **`operations`** (`start`, `stop`, `restart`, `reload`, `add`, `remove`, never a capability, a lease
 or a role's; and `universes add` — planned under an owner decision),
 **`config`** (`universe` — planned at entity, project and team level under two owner decisions,
-handed to [config.md](https://github.com/floor/teamcli/blob/main/docs/specs/config.md)), and **`briefs`** (`general` — the general
+handed to [Specs-config](https://github.com/floor/teamcli/wiki/Specs-config)), and **`briefs`** (`general` — the general
 seat brief,, shipped in 0.5.1 as the built-in
 default, delivered by drop and never typed; the registry record under an owner decision).
 

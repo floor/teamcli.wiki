@@ -138,8 +138,8 @@ principal; they are the **degenerate case of today's tool** (§14) and are named
 set is complete.
 
 *Spec:* the words and dimensions are in
-[registries/capabilities.md](https://github.com/floor/teamcli/blob/main/docs/specs/registries/capabilities.md); the operation rows in
-[registries/operations.md](https://github.com/floor/teamcli/blob/main/docs/specs/registries/operations.md). *Proof:* the vocabulary
+[Specs-registries-capabilities](https://github.com/floor/teamcli/wiki/Specs-registries-capabilities); the operation rows in
+[Specs-registries-operations](https://github.com/floor/teamcli/wiki/Specs-registries-operations). *Proof:* the vocabulary
 and the command map at the tag: `test/authority-edit.test.ts`, `test/permissions/grants.test.ts`.
 **Today (v0.5.0).** In part: the eight operational words are a closed, versioned list on a signed
 grant record (`src/permissions/grants.ts`, `GRANT_CAPABILITIES`, `GRANT_VOCABULARY_VERSION`), and a
@@ -229,7 +229,7 @@ cardinality/SoD constraint over the Kernel `review` record — not a module pred
 
 *Spec:* the constraint program's form is the policy spec's (`policies.md`), owned elsewhere; the
 ledger records it ranges over are in
-[records-and-ledger.md](https://github.com/floor/teamcli/blob/main/docs/specs/records-and-ledger.md) §3. *Proof:* none yet. **Today
+[Specs-records-and-ledger](https://github.com/floor/teamcli/wiki/Specs-records-and-ledger) §3. *Proof:* none yet. **Today
 (v0.5.0).** Not built: no constraint program is read; the resolver takes a role bundle and active
 grants only (`src/permissions/resolve.ts`).
 
@@ -292,7 +292,7 @@ account are authorized against the seat's own scope at act-time and are not part
 (§3 `deploy`, §15).
 
 *Spec:* the effect id's fields are in
-[records-and-ledger.md](https://github.com/floor/teamcli/blob/main/docs/specs/records-and-ledger.md) §3. *Proof:* none yet. **Today
+[Specs-records-and-ledger](https://github.com/floor/teamcli/wiki/Specs-records-and-ledger) §3. *Proof:* none yet. **Today
 (v0.5.0).** Not built as an enforced scope: a grant record carries a concrete `scope` of absolute
 paths and resolves inside the team's declared roots (`src/permissions/grants.ts`), and the resolver
 refuses a target outside it (`src/permissions/resolve.ts`); no file effect is gated by it, and the
@@ -398,7 +398,7 @@ A lease is anchored:
  with the ban above and the mandatory parent, and the board ratifies it (§17).
 
 *Spec:* the lease record's fields and the liveness walk are in
-[records-and-ledger.md](https://github.com/floor/teamcli/blob/main/docs/specs/records-and-ledger.md) §3. *Proof:* none yet. **Today
+[Specs-records-and-ledger](https://github.com/floor/teamcli/wiki/Specs-records-and-ledger) §3. *Proof:* none yet. **Today
 (v0.5.0).** Not built: grants are standing signed records with an optional expiry and an
 append-only revocation record (`src/permissions/grants.ts`); no lease, parent pointer, lineage walk
 or cascade exists.
@@ -582,8 +582,8 @@ owner's identity it additionally needs `act-as` (§3), and any file content it d
 within the seat's `read` scope (§3) — these compose with the principal, they do not replace it.**
 
 *Spec:* the rows are in
-[registries/operations.md](https://github.com/floor/teamcli/blob/main/docs/specs/registries/operations.md); the record of signer and
-actor is in [records-and-ledger.md](https://github.com/floor/teamcli/blob/main/docs/specs/records-and-ledger.md) §3. *Proof:* none
+[Specs-registries-operations](https://github.com/floor/teamcli/wiki/Specs-registries-operations); the record of signer and
+actor is in [Specs-records-and-ledger](https://github.com/floor/teamcli/wiki/Specs-records-and-ledger) §3. *Proof:* none
 yet. **Today (v0.5.0).** In part: a team's one lead is read from `leads: true` or the
 `coordinator:` key (`src/file/sections/lead.ts`), and the command map admits the owner or the lead
 to `up`, `down`, `restart`, `reload`, `remove` and `rename` (`src/permissions/map.ts`); there is no
@@ -643,7 +643,7 @@ advisory.**
  not prevented**; **one agreement is a whole file**.
 
 *Spec:* the grant record and its signature are in
-[records-and-ledger.md](https://github.com/floor/teamcli/blob/main/docs/specs/records-and-ledger.md) §3; the agreement's canonical
+[Specs-records-and-ledger](https://github.com/floor/teamcli/wiki/Specs-records-and-ledger) §3; the agreement's canonical
 proposal is the same spec's. *Proof:* none yet for the agreement; the owner-only grant record is
 proved at the tag by `test/authority-edit.test.ts`. **Today (v0.5.0).** In part: the owner writes a
 standing grant alone, as a signed record naming an agent id or a team id, a capability list from
@@ -722,7 +722,7 @@ running as you.**
  (§14).
 
 *Spec:* the notice record and the stop/revocation flags are in
-[records-and-ledger.md](https://github.com/floor/teamcli/blob/main/docs/specs/records-and-ledger.md) §3. *Proof:* none yet. **Today
+[Specs-records-and-ledger](https://github.com/floor/teamcli/wiki/Specs-records-and-ledger) §3. *Proof:* none yet. **Today
 (v0.5.0).** In part: the approval and grant records are signed with a key kept under the home
 (`src/store/keys.ts`), and the same-user limit below stands; secrets are handled as `§14` records;
 nothing in the list above is enforced as a refusal.
@@ -822,7 +822,7 @@ deploy re-validates the pass against current authority and against any voiding o
 act-time). The gate and merge records are **Kernel types**; a module payload is neither.
 
 *Spec:* every record type, the effect id, the intent/outcome ordering and the liveness rules are
-in [records-and-ledger.md](https://github.com/floor/teamcli/blob/main/docs/specs/records-and-ledger.md) §3. *Proof:* none yet. **Today
+in [Specs-records-and-ledger](https://github.com/floor/teamcli/wiki/Specs-records-and-ledger) §3. *Proof:* none yet. **Today
 (v0.5.0).** Not built: the approval store keeps one signed per-project approval record and a
 generation (`src/store/store.ts`), and grants and revocations are separate signed records
 (`src/permissions/grants.ts`); there is no general action ledger, no chain and head, no intent or
@@ -999,15 +999,15 @@ drafted.
 
 ## 12. Links to the spec
 
-- [records-and-ledger.md](https://github.com/floor/teamcli/blob/main/docs/specs/records-and-ledger.md) §3 — the record types of §15,
+- [Specs-records-and-ledger](https://github.com/floor/teamcli/wiki/Specs-records-and-ledger) §3 — the record types of §15,
  the effect id, intent and outcome, the lease record and the signed head.
-- [registries/capabilities.md](https://github.com/floor/teamcli/blob/main/docs/specs/registries/capabilities.md) — the capability
+- [Specs-registries-capabilities](https://github.com/floor/teamcli/wiki/Specs-registries-capabilities) — the capability
  words of §3 and the scope dimensions each takes.
-- [registries/operations.md](https://github.com/floor/teamcli/blob/main/docs/specs/registries/operations.md) — the §9 authorization
+- [Specs-registries-operations](https://github.com/floor/teamcli/wiki/Specs-registries-operations) — the §9 authorization
  table rows.
 
 **The entries this text contributes to the registries** are in
-[records-and-ledger.md](https://github.com/floor/teamcli/blob/main/docs/specs/records-and-ledger.md) §6, in each registry's row shape:
+[Specs-records-and-ledger](https://github.com/floor/teamcli/wiki/Specs-records-and-ledger) §6, in each registry's row shape:
 under `capabilities.md` the operational words `write`, `read`, `review`, `gate`, `merge`, `deploy`,
 `use-broker`, `act-as` and the administrative words `create`, `grant`, `agree`, `leads`, and under
 `operations.md` the §9 rows, each with its authorizing principal and bounds. The registries' owner
@@ -1028,7 +1028,7 @@ The commitments, numbered as in the accepted text, grouped under its chapters.
 #### The grant (§3)
 
 3.1. **A grant is the Kernel's standing grant, never a lease (Kernel §7, §10).** The grantor is the owner; the grantee is a registry identity, a team by its team id or a seat by its registry id; the capability words come from the closed vocabulary with its version pinned; the scope sits within the declared roots; the time issued is recorded; an optional expiry MUST be checked at every use; the record carries a generation and the owner's signature over the whole. There MUST be no parent pointer, no re-lease, no liveness walk: a dated grant is a standing grant with an expiry, and it is called a grant.
- *Spec:* [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) §3.1. *Proof:* test/permissions/grants.test.ts, test/grant.test.ts.
+ *Spec:* [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants) §3.1. *Proof:* test/permissions/grants.test.ts, test/grant.test.ts.
  **Today (v0.5.0).** The signed record in the owner's grants folder, one JSON file per record, signed under the grant's own domain tag so a renamed or edited record does not verify; a record with a field this version does not know is skipped (`src/permissions/grants.ts`).
 
 3.2. **The grantee is a registry identity and nothing else.** A seat MUST be named by the id the registry minted for it, which the seat keeps across its occupants, a rename and a relaunch (an owner decision; commitments 2); a team by its team id. A record spelling a name, a seat, a pane, a session or a runner is not a grant. A registry identity with no seat is a grantee too (an owner decision): the same grant record with `seat: none`, its admission checked at delivery against the grant, so the watch plays no part — and no new vocabulary word is needed.
@@ -1040,7 +1040,7 @@ The commitments, numbered as in the accepted text, grouped under its chapters.
  **Today (v0.5.0).** `GRANT_CAPABILITIES` is the eight; a team grant naming one of the four is refused at write with the reason named; `dialogs.trust` is the one `GRANT_SETTINGS` word (`src/permissions/grants.ts`: `GRANT_CAPABILITIES`, `TEAM_GRANT_FORBIDDEN`, `GRANT_SETTINGS`).
 
 3.4. **A vault is reached through a grant's scope (an owner decision).** An entity's vault — its long-term memory, the memory module's object (003) — is read and written under grants and nothing else: the grant carries the capability (`read` or `write`, words of the closed vocabulary) and a **vault scope**, a path pattern within one entity's vault, its written form the spec's (planned, §3.9 there). A grant MUST NOT reach into two entities' vaults, and a seat MUST NOT read or write another entity's vault (the memory module's commitment 1). By the owner's word, an entity's main orchestrator holds `read` and `write` on its entity's whole vault; every other seat holds the scopes its role and task need. Every vault read and write is logged with the scope it used, and cross-memory reads ride the same grants: one source of truth per fact, no open memory.
- *Decided with:* an owner decision and §2.8. *Spec:* the vault scope's written form and its generic examples are [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) §3.9 (planned); the vault's schema and operations are the memory module's spec's to come; the record is grants.md §3.1 with a scope of the vault form (planned). *Proof:* none at the tag.
+ *Decided with:* an owner decision and §2.8. *Spec:* the vault scope's written form and its generic examples are [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants) §3.9 (planned); the vault's schema and operations are the memory module's spec's to come; the record is grants.md §3.1 with a scope of the vault form (planned). *Proof:* none at the tag.
  **Today (v0.5.0).** Not built: no `vault:` scope is parsed, no vault command exists (`src/permissions/grants.ts`; `contract/cli.json`), and no grant of this shape is in the folder; the vault is today a folder agents edit by hand under its own conventions, which the memory module's plan replaces with commands under grants (its §4, steps 3–4). The decision's `ingest` and `record` are read here as the vault commands' operations, not capability words — question 9.
 
 #### Who grants (§4)
@@ -1202,7 +1202,7 @@ On a single-user machine whose signing key every seat can read, everything here 
 | The session's `rfc-structure.md` table | **Superseded** where it adds `revoke` to §3, a `revoke` row to §9, `sealed_under` to §15, a holder's `approve`, or a runtime window on a grant: none of these is in the record, and the record wins |
 | The team file's `delegates` and `grant` sections | **Kept in 0.5.0**, read as standing grants with a command list (§10 here); their retirement is a later release's, after amendment 03 |
 
-The mechanics (the folder, the record files, the commands, the map as code, the resolver) are the spec's: [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md). Tier 1: every rule here is a refusal or a recorded obligation (Kernel §2); the mechanics are the spec's and the Runtime's.
+The mechanics (the folder, the record files, the commands, the map as code, the resolver) are the spec's: [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants). Tier 1: every rule here is a refusal or a recorded obligation (Kernel §2); the mechanics are the spec's and the Runtime's.
 
 ### 9. Prior art and alternatives
 
@@ -1227,7 +1227,7 @@ The session of 2026-10-15 argued a structure this text supersedes where it adds 
 
 ### 12. Links to the spec
 
-- [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) §3.1–3.2 — the grant and revocation records (from §3, §6).
+- [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants) §3.1–3.2 — the grant and revocation records (from §3, §6).
 - grants.md §3.3–3.5 — the folder, the send-grant, the create-grant (from §9, §14).
 - grants.md §3.6–3.7 — the file's `delegates` and `grant` forms (from §10).
 - grants.md §3.8 — the lifecycle delegation record, planned (from amendment 03).
@@ -1244,31 +1244,31 @@ Every working day produces rules that are neither a capability the Kernel names 
 ### 2. What we propose
 
 2.1. **A policy MUST be a named rule with a value, set at one level, by a named setter, on a date, with a kind.** Its content — the name, the allowed values, the default, the kind, the gate or surface it applies to — is defined once, in the text whose feature it governs, and listed in the catalogue; this section defines the object and its rules, not the policies themselves. **Enforced policies come from a closed, release-owned vocabulary**, like capabilities (Kernel §3): the tool can refuse only what it knows. An advised policy can be a project's own text; the tool carries it and shows it (§2.5).
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §3.1, §3.3. *Proof:* test/policy.test.ts.
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §3.1, §3.3. *Proof:* test/policy.test.ts.
  **Today (v0.5.0).** The object is built: a signed entry per policy per level, and a catalogue in code of eight enforced names and six advised ones with their defaults and tightening rules (`src/policy/types.ts`).
 
 2.2. **Four levels: entity, project, team, seat.** A policy set at a level MUST apply to everything below it: an entity binds its projects, a project its teams, a team its seats (the entity boundary and the team and seat levels of an owner decision; the owner decision's 'defined by project, team').
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §3.2. *Proof:* test/policy.test.ts.
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §3.2. *Proof:* test/policy.test.ts.
  **Today (v0.5.0).** The four levels are code (`src/policy/types.ts:21–23`), each with one source file (`src/policy/sources.ts:1–6`); a fifth, machine level exists only in the settings inheritance, not in the policy levels (§10, question 9).
 
 2.3. **Inheritance tightens, never loosens.** A lower level MAY set a policy only to a value **within** the value it inherits; "within" is defined by the policy's own text — a total order on its values, or the within relation of Kernel §6 where the value is a scope. A policy whose text defines no order cannot be overridden below the level that set it, with one exception, for advised policies only (§2.5): where the policy's own text says a lower level chooses, as 010 §2b says of the development mode, the lower level's value stands as a choice, not a loosening; nothing is refused, and the choice is recorded and shown like any value (§2.6). A value that loosens what is inherited MUST be **refused when the policy is loaded**, not when it is used, and the refusal names the two levels. Where no level sets a value, the release default applies; **for a policy that lifts a gate (§2.7), absent means off.** Where two values at one level conflict, the stricter stands; a pair the tool cannot order is refused (fail closed, Kernel §11). This is the resolver grants and role bindings already use: the most specific level wins while it tightens, deny beats allow at equal rank.
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) rule 3. *Proof:* test/policy.test.ts, test/settings-as-policies.test.ts.
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) rule 3. *Proof:* test/policy.test.ts, test/settings-as-policies.test.ts.
  **Today (v0.5.0).** The chain resolves outermost first and refuses a loosening at load, naming both levels and values (`src/policy/resolve.ts`, `src/policy/types.ts`); the lower-level-chooses exception is carried by two advised names; one source per level means one value per name per level, so the two-values-at-one-level rule has no case in the code; the settings resolver still lets the project level loosen four settings, which this section does not allow (a residue of the settings surface: `src/settings/inherit.ts:56,102,156,162`; §10 and the spec's open points 1–7 contain no such question — add one to `policies.md` §7).
 
 2.4. **Setters per level.** Entity: the owner, by a signed owner act (Kernel §8). Project and team: the owner; or a holder the owner named for that level by grant, a second owner within the owner's bounds (Kernel §8, §10); or, for a team and only tighter than what it inherits, the role holding `leads` for that team (Kernel §9), where the owner delegated the right to tighten, which is never a right to loosen. Seat: a seat may set a policy for itself only tighter than what it inherits, and never one that lifts a gate or widens what it may do (§2.7; Kernel §3 and §8, no agent gives itself more). **No self-service, at any level:** a change that widens the setter's own authority, names the setter as its own approver, or lets the setter's seat gate its own work MUST be refused at load (Kernel §5, separation of duties; §10).
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) rule 1, open point 3. *Proof:* test/policy.test.ts.
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) rule 1, open point 3. *Proof:* test/policy.test.ts.
  **Today (v0.5.0).** `team policy set` and `team policy unset` admit the owner only, at every level (`src/commands/policy.ts`); the non-owner setters the section names are not wired.
 
 2.5. **Two kinds, fixed by the policy's defining text, not by the setter.** An **enforced** policy is checked at the gate of the operation it names and **refuses**: it does nothing, names the policy, the level that set it and the rule, and offers no prompt and no fallback to the owner's terminal. An **advised** policy is **shown** to the actor where it applies (in a seat's brief at start, and before the command it concerns), and the showing is logged; it never blocks, and a departure from it is a finding for the modules that read findings (Quality, Analysis), never a refusal. A project MUST NOT turn an advised policy into an enforced one (that would add a refusal outside the Kernel, §13), nor an enforced one into an advised one; a policy whose values include `off` is switched off by its value, under §2.3.
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §3.3. *Proof:* test/policy.test.ts.
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §3.3. *Proof:* test/policy.test.ts.
  **Today (v0.5.0).** The kinds are fixed by the catalogue and a mismatched kind is refused at load (`src/policy/types.ts`, `src/policy/resolve.ts:171–177`); the enforced kind refuses at the caller gate it owns — `gate-lift` (in code: `dev-mode`, until the rename ships; `src/dev_mode.ts`); the advised showing — the brief at start, the line before the command, the logged departure — is not built; `team policy` lists advised values and one advised name is read by a setting's helper (`src/settings/seat-numbering.ts:29`).
 
 2.6. **Every change is a record, and the owner is told.** Setting, changing, expiring and revoking a policy are ledger records (Kernel §15) carrying the level, the setter, the old and the new value and the time; the owner is told (Kernel §11). A policy MUST be read from one signed source (the team file's owner sections, the entity's configuration); a readable copy beside the texts is never the source, and a difference is reported, never resolved in favour of the copy. A policy the tool cannot read, verify or order MUST be refused; the default does not silently apply in its place.
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) rules 2, 4 and 6, open points 1–2. *Proof:* test/policy.test.ts.
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) rules 2, 4 and 6, open points 1–2. *Proof:* test/policy.test.ts.
  **Today (v0.5.0).** Each level's source is signed and verified fail closed — a source that cannot be parsed, lacks the key, fails verification or mismatches its target refuses and the default never stands in (`src/policy/sources.ts`, `src/policy/resolve.ts`); a set or an unset writes a log line and an expiry is logged once and reverts to the default (`src/commands/policy.ts:298`, `src/log.ts`); no ledger record and no separate notice to the owner exist yet.
 
 2.7. **A policy may lift a "who may run it" gate only for everyday operations — a closed list the owner fixed (an owner decision; exactly those operations, an owner decision), held by the spec's gate-lift rules and not restated here.** It may **never** reach `grant`, `delegate`, `revoke`, `approve`, `create`, `agree`, `leads`, the machine-wide stop, a reserved object (Kernel §3), the constraint program (§5) or an owner-sovereign limit (§8). Such a policy MUST be set at entity, project or team, never by a seat for itself; MUST carry an optional expiry; MUST lift only the caller gate, never the placement, CLI, record or scope checks; and **every use MUST be logged** with the caller, the command and the level that set it. The first policy of this class is `gate-lift` (in code: `dev-mode`, until the rename ships; the catalogue).
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) rules 5, 7 and 8. *Proof:* test/policy.test.ts, test/dev-mode.test.ts, test/dev-mode-gates.test.ts.
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) rules 5, 7 and 8. *Proof:* test/policy.test.ts, test/dev-mode.test.ts, test/dev-mode-gates.test.ts.
  **Today (v0.5.0).** Built (`src/dev_mode.ts`, `src/policy/types.ts`, `src/log.ts`): `gate-lift` set at entity, project or team with an optional expiry; while `on` for the caller's level the caller gate of the class's operations folds into a warning — nine in the code, the decision's seven plus two more, read as the same words (amendment 01's question 4; the list is the spec's) — every use warned and logged; the compatibility variable is honoured only while no value governs, then ignored and logged once; an expiry reverts to `off` and is named in the next refusal; the reaches the section forbids are outside it (the spec's gate-lift rules name them).
 
 2.8. **No policy goes below the Kernel's floor.** Whatever a policy says: an agent never approves its own work (§5); an agent never grants itself a right or widens its own (§3, §7, §10); deny wins through every role, overlay, lease, envelope and policy (§8); the owner holds the keys and the emergency stop (§9, §11); administrative rights are never leased (§3, §7); the reserved objects stay outside every policy (§3). Where a policy and the floor disagree, the floor wins and the tool refuses, naming the rule. A policy MAY be stricter than the floor, never looser.
@@ -1276,49 +1276,49 @@ Every working day produces rules that are neither a capability the Kernel names 
  **Today (v0.5.0).** The floor holds where the policy resolves (`src/policy/types.ts`, `src/policy/resolve.ts`): the chain fails closed, and no policy name reaches an owner power (the catalogue's enforced names are everyday-setting names alone).
 
 2.9. **Every command MUST be checked against the policies in force.** `team init`, `team create`, `team up` and the other commands read the effective policy for their level before acting. A missing or unknown level permits nothing beyond the default.
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §4 (the commands) and §5 rule 7 (the nine operations' gate, the part built); no rule yet makes every command resolve. *Proof:* none at the tag for the general rule; the resolving paths are covered by test/dev-mode-gates-matrix.test.ts and test/policy.test.ts.
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §4 (the commands) and §5 rule 7 (the nine operations' gate, the part built); no rule yet makes every command resolve. *Proof:* none at the tag for the general rule; the resolving paths are covered by test/dev-mode-gates-matrix.test.ts and test/policy.test.ts.
  **Today (v0.5.0).** In part (`src/dev_mode.ts`, `src/check/team.ts`, `src/commands/policy.ts`): the commands that resolve a chain today are the gate-lift gates, `team check` (which reports refusals with their repairs for the team and each seat) and `team policy` itself (view, set and unset); the seat-numbering helper also resolves one advised name, though it is not a command; a command with no policy of its own to read resolves nothing.
 
 2.10. **Granting is the approval; there is no `team approve`** (owner, 2026-10-15). A grant, or a policy that allows an act, MUST take effect when it is set and recorded; nothing waits for a separate yes.
- *Spec:* Kernel §10; [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §4. *Proof:* none at the tag for the general rule.
+ *Spec:* Kernel §10; [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §4. *Proof:* none at the tag for the general rule.
  **Today (v0.5.0).** `team approve` is not a command (`contract/cli.json`); the name is still registered as a stub that prints the removal message and approves nothing (`src/cli.ts`); a policy set takes effect at the next read of its chain. As the structural reading: after a grant is revoked, `approve` is refused as `grant.not-ordinary` (test/authority-edit.test.ts at v0.5.0); a standing grant of `approve` passes.
 
 2.11. **Policies and grants are two things.** A grant gives a seat a capability (Kernel §3, §10); a policy sets how the tool behaves for a level. A policy MUST NOT add a capability to a seat's list; where a policy opens a gate (§2.7), the gate is the Kernel's and the opening is bounded here. A project's rules for who decides on an RFC and how many reviewers it takes are a project's policies of the advised kind, kept in advised project policies, not the tool's.
- *Spec:* Kernel §§3, 10; [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §3.3 (the catalogue's names). *Proof:* none at the tag.
+ *Spec:* Kernel §§3, 10; [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §3.3 (the catalogue's names). *Proof:* none at the tag.
  **Today (v0.5.0).** The two vocabularies are separate in code (`src/policy/types.ts`, `contract/cli.json`): no policy name is a capability word, and the command map admits no one through a policy; the project-level advised names `board` and `review-terms` are strings the tool writes and lists and nothing else reads.
 
 2.12. **Where a policy is written, and how it is read.** Each level has one source, and the source is signed: the entity's configuration, under the tool's own folder in the owner's home, signed by the owner (the machine level of open question 9 is its parent, where the owner so decides); the project's registry record, written by the owner through `team policy` and signed as a grant is (amendment 01); the team file's owner sections, the record in the clone; and, for a seat setting a policy for itself (§2.4), the seat's own registry record, written by the tool with the seat as actor and the owner told. These sources are reserved authority objects in the Kernel's sense ("the team's configuration", §3): no seat-requested file effect reaches them, and a policy written anywhere else MUST NOT be read. A gate reads the chain outermost first, entity, project, team, seat, fresh at every check, and resolves it once (§2.3); a level whose source cannot be read, verified or ordered refuses the command and names the level (§2.6), the default never standing in for a broken source. The effective policy of a level is readable by any caller the record admits to the read surfaces: `team policy` prints, for one level, every policy in force, its value, the level and the setter that set it, its expiry and its kind, from the same resolution the gate uses, so the view and the gate cannot disagree. The format of the sources, the writing commands and the view are the spec's; the loading of them at every check is the Runtime's (§8).
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §3.2, §3.4, rule 9. *Proof:* test/policy.test.ts.
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §3.2, §3.4, rule 9. *Proof:* test/policy.test.ts.
  **Today (v0.5.0).** Built as four source files with a signed `policies:` map each, read outermost first and verified fail closed (`src/policy/sources.ts`, `src/policy/resolve.ts`, `src/commands/policy.ts`); a seat-level policy, set by the owner, is written to the seat's registry record (§2.12's seat source); `team policy` prints the effective view per level from the same resolution the gates use, and `--json` carries it as a schema; unsigned legacy fields are still read — the delivery order beside the signed maps (`src/check/team.ts` for its shadow report), and the seat-state thresholds in the settings resolver (`src/settings/declared.ts`, `src/commands/seats.ts:67–75`, `src/watch/pass.ts:333`); `team check` reports the delivery order when shadowed, and has no shadow check for the thresholds.
 
 2.13. **The entity's model rule.** The entity's model rule MUST be an entity-level, advised policy (an owner decision; advised until the Kernel has a model predicate — §10, question 3), carried out by the tool in every team of the entity: it lists the seats that break the rule, proposes each replacement from the seat's allowed models and the team's visibility, swaps one by one with the handover and reads the status bar back, and `team check` and `team watch` flag every breach.
- *Spec:* [policies.md §5, rule 10](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md#5-rules); [policy-names](https://github.com/floor/teamcli/blob/main/docs/specs/registries/policy-names.md), the planned `model-rule` row. *Proof:* none at the tag.
+ *Spec:* [policies.md §5, rule 10](https://github.com/floor/teamcli/wiki/Specs-policies#5-rules); [policy-names](https://github.com/floor/teamcli/wiki/Specs-registries-policy-names), the planned `model-rule` row. *Proof:* none at the tag.
  **Today (v0.5.0).** Not built at v0.5.0: `model-rule` is not in `src/policy/types.ts`; this remains a proposed policy.
 
 2.14. **The queued swap's wait is a setting.** A swap queued under the model rule MUST wait for the seat's task boundary (an owner decision), and the seat takes no new task while it waits (an owner decision), and the wait before the swap runs at the next pause between two turns is a setting — 30 minutes proposed, the swap logged — while a broken seat swaps at once (an owner decision).
- *Spec:* [policies.md §5, rule 11](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md#5-rules); [policy-names](https://github.com/floor/teamcli/blob/main/docs/specs/registries/policy-names.md), the planned `swap-wait-seconds` row. *Proof:* none at the tag.
+ *Spec:* [policies.md §5, rule 11](https://github.com/floor/teamcli/wiki/Specs-policies#5-rules); [policy-names](https://github.com/floor/teamcli/wiki/Specs-registries-policy-names), the planned `swap-wait-seconds` row. *Proof:* none at the tag.
  **Today (v0.5.0).** Not built at v0.5.0: `swap-wait-seconds` is not in `src/policy/types.ts`; the queue and its wait remain proposed.
 
 2.15. **The minimum review labs are a setting.** The minimum review labs MUST be a setting (an owner decision): a policy at entity, project or team level, default 2, setting the least number of labs — other than the author's — that review the naming-method text and every casting; it is not Quality's `review-count`, which counts reviewers, not labs.
- *Spec:* [policies.md §5, rule 12](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md#5-rules); [policy-names](https://github.com/floor/teamcli/blob/main/docs/specs/registries/policy-names.md), the planned `review-labs-min` row. *Proof:* none at the tag.
+ *Spec:* [policies.md §5, rule 12](https://github.com/floor/teamcli/wiki/Specs-policies#5-rules); [policy-names](https://github.com/floor/teamcli/wiki/Specs-registries-policy-names), the planned `review-labs-min` row. *Proof:* none at the tag.
  **Today (v0.5.0).** Not built at v0.5.0: `review-labs-min` is not in `src/policy/types.ts`; the lab minimum remains a proposed policy.
 
 2.16. **The team file is sectioned, and the tool's commands stay plain.** The team file MUST be parsed and written one section at a time — each section a module owning its own schema fragment, the cross-section checks held by the core, the owner sections named by metadata generated from the section list, never by a hand-kept list — and the tool's commands MUST stay plain functions over the parsed file, with no registry of command objects between the parse and the call. A new section lands as one module and its own fragment; nothing else in the file's reading changes.
- *Spec:* [cli-extension.md](https://github.com/floor/teamcli/blob/main/docs/specs/cli-extension.md) §3.7, rules 7–8. *Proof:* test/file-sections.test.ts (rule 7); none at the tag for rule 8 — a structural reading of the commands.
+ *Spec:* [Specs-cli-extension](https://github.com/floor/teamcli/wiki/Specs-cli-extension) §3.7, rules 7–8. *Proof:* test/file-sections.test.ts (rule 7); none at the tag for rule 8 — a structural reading of the commands.
  **Today (v0.5.0).** Built: twenty-nine section modules under `src/file/sections/`, each owning its fragment; the owner sections' names are generated (`OWNER_SECTIONS` from `SECTIONS`); the commands are plain functions.
 
 2.17. **The entity's value stands across its projects.** Where the entity has set a policy, a project below it MUST NOT displace the value: the entity's value always stands (an owner decision). Where the owner wants a project to go further within a policy the chain cannot order, the entity's policy MUST be written as a bound — a floor or a ceiling — not a value; there is no `project-first` flag.
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §3.2, rule 3. *Proof:* test/policy.test.ts.
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §3.2, rule 3. *Proof:* test/policy.test.ts.
  **Today (v0.5.0).** Built as the chain's own order: the resolver reads the entity level outermost and a project value that loosens it is refused at load; no `project-first` flag exists (`src/policy/types.ts`); a bound is how the owner writes the entity's policy, not a code shape.
 
 2.18. **A board reaches the advised policies only.** Where a project's own charter delegates to a board (the Charter's Part 2), the board MAY change that project's advised policies without the owner, and MUST NOT change an enforced one (an owner decision); the reach is the delegation's, never this section's.
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §3.3 (the kinds); none at the tag for the board's reach — the spec's rule 1 is still owner-only. *Proof:* test/policy.test.ts.
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §3.3 (the kinds); none at the tag for the board's reach — the spec's rule 1 is still owner-only. *Proof:* test/policy.test.ts.
  **Today (v0.5.0).** Not built (`src/commands/policy.ts`, `src/policy/types.ts`): `team policy set` admits the owner only (§2.4), no board principal exists in the code, and the project-level advised names `board` and `review-terms` are strings the tool lists and nothing else reads (§2.11).
 
 ### Adding a policy
 
 1. Define it in the text whose feature it governs, in the headed format, inside that text's rounds.
-2. Add its block or row to the policy catalogue in [`policies.md`](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md#33-the-catalogue-built-the-names-the-release-owns), in the same commit.
+2. Add its block or row to the policy catalogue in [`policies.md`](https://github.com/floor/teamcli/wiki/Specs-policies#33-the-catalogue-built-the-names-the-release-owns), in the same commit.
 3. An enforced policy needs a gate that refuses and a log line; an advised one needs the surface where it
    is shown. Say which.
 4. Values a team sets go in its team file or entity configuration, recorded as its defining text says; never in
@@ -1413,12 +1413,12 @@ An early draft (2026-10-15) proposed three candidate locations and "a policy is 
 
 ### 12. Links to the spec
 
-- [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §3.1 — the signed policy entry (from §2.1, §2.6).
-- [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §3.2 — the four level sources and the expired marker (from §2.12).
-- [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §3.3 — the catalogue names, aliases, defaults and tightening rules (from the catalogue's rows).
-- [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §3.4, §4 — the `team policy` output schema and command synopses (from §2.12).
-- [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §5 — the resolver's, the signer's and the gate-lift runtime's rules (from §2.3, §2.5, §2.6, §2.7).
-- [cli-extension.md](https://github.com/floor/teamcli/blob/main/docs/specs/cli-extension.md) §3.1–3.8, §5 — the screen grammar, the composer-region safety floor, the restricted portable patterns, the staged escape hatch, the sectioned team file and the plain commands, the conformance suite (from §2.16, the carried feature note of question 10).
+- [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §3.1 — the signed policy entry (from §2.1, §2.6).
+- [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §3.2 — the four level sources and the expired marker (from §2.12).
+- [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §3.3 — the catalogue names, aliases, defaults and tightening rules (from the catalogue's rows).
+- [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §3.4, §4 — the `team policy` output schema and command synopses (from §2.12).
+- [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §5 — the resolver's, the signer's and the gate-lift runtime's rules (from §2.3, §2.5, §2.6, §2.7).
+- [Specs-cli-extension](https://github.com/floor/teamcli/wiki/Specs-cli-extension) §3.1–3.8, §5 — the screen grammar, the composer-region safety floor, the restricted portable patterns, the staged escape hatch, the sectioned team file and the plain commands, the conformance suite (from §2.16, the carried feature note of question 10).
 - Registries contributed: policy-names.md (policies.md §6, both tables).
 
 ## Lifecycle delegation
@@ -1436,21 +1436,21 @@ Who may start, stop, restart, reload, add a declared copy to, or remove an ordin
 3.3. **operations.** MUST be a subset of `start`, `stop`, `restart`, `reload`, `add-same-copy`, `remove-ordinary`, `register`, `swap` (the lead's agent replaced and nothing else, as in the Runtime's commitment 24), and MUST NOT reach `--abandon` (owner only, an owner decision), an `add` that is not a same-copy (a grant, §9), the removal of a seat holding `grant`, `agree` or `leads` (owner only), a change to a sovereign section of the file, or `grant`, `agree`, `create` or a lease.
 3.4. **teams.** An explicit list by team id. An owner-signed record MAY name any team of the entity; a `leads`-signed record names its own team and no other. **One act per team**: a `stop` or a `start` names one team and never reaches another (§9), whatever the list holds.
 3.5. **issued, expiry, generation, signature, revocation.** Issued; an optional expiry checked at every use; a generation; the signer's signature; and it MUST be revoked by a separate revocation record from the signer or the owner (§7, §15).
- *Spec:* [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) §3.8. *Proof:* none at the tag.
- **Today (the unreleased integration branch).** Not built: no record of this kind exists in the code at the integration tip (`src/delegate-types.ts`, `src/file/sections/delegate.ts` — the only delegation forms, no lifecycle-record type); the shape above is this section's decision, staged in the spec as a planned format ([grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) §3.8).
+ *Spec:* [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants) §3.8. *Proof:* none at the tag.
+ **Today (the unreleased integration branch).** Not built: no record of this kind exists in the code at the integration tip (`src/delegate-types.ts`, `src/file/sections/delegate.ts` — the only delegation forms, no lifecycle-record type); the shape above is this section's decision, staged in the spec as a planned format ([Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants) §3.8).
 
 3.6. **How an act under it is read.** The signer MUST be the principal on every record the act writes and the delegate is the actor (§9; Runtime commitment 24); the log line says both before the effect. A same-copy `add` under an owner-signed record is authorized by that record, the owner's standing agreement to the copies the file declares exactly as written (§10); under a `leads`-signed record the add is executed only, and waits for an `agree` holder or the owner as today. A delegated run needs no gate-lift (in code: `dev-mode`, until the rename ships): the record is the caller gate's answer, and gate-lifting returns to what an owner decision made it, a development convenience and never the way a team is operated.
- *Spec:* [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) §3.8, "How an act under it is read". *Proof:* none at the tag.
+ *Spec:* [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants) §3.8, "How an act under it is read". *Proof:* none at the tag.
  **Today (the unreleased integration branch).** Not built; a delegated run still needs gate-lift (§6 row 3.6).
 
 4. **What it replaces, and what it does not change.**
 
 4.1. **Replaces:** the `delegates` section and the `grant` section's lifecycle scope words it consults (`up`, `down`, `reload`) — `approve` is read and inert, `init` is owner-only and stays the owner's, and the record's `swap` replaces the section's `swap`, which no gate consults — both owner sections read as standing grants in 0.5.0; and the dependence of operators' lifecycle commands on gate-lifting. The file sections MUST stay readable until migrated; `team check` MUST report an entry with no record behind it, and 0.5.1 writes the record from the entry at the owner's `team grant` (the approval, amendment 02 §2.10).
- *Spec:* [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) §§3.6–3.8. *Proof:* none at the tag.
+ *Spec:* [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants) §§3.6–3.8. *Proof:* none at the tag.
  **Today (the unreleased integration branch).** The file forms it replaces stand (the `delegates` and `grant` sections, read as standing grants; `src/file/sections/delegate.ts`, `src/file/sections/grant.ts`, `src/file/types.ts`); the migration step, the `team check` report and the write-from-entry are not built (§6 row 4.1).
 
 4.2. **Does not change.** This section MUST NOT change the §9 table's principals (the owner, `leads` for its own team); the owner-sovereign limits of §8; the closed vocabulary of §3, which gains no word; the send admission (002), where the lead of the entity's own team already reaches every team lead of the entity and any further pair is the owner's send grant, a setting; or anything the owner decided on 2026-10-17 (three owner decisions, one of them kept as its universal-channel requirement alone, its address grammar superseded by another). The owner's direction for a main orchestrator "that can handle many teams" is met by this record signed by him for every team of the entity, with him as principal on every act; where that direction said "grant", the Kernel's word is this record.
- *Spec:* [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) §§3.6–3.8. *Proof:* none at the tag.
+ *Spec:* [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants) §§3.6–3.8. *Proof:* none at the tag.
  **Today (the unreleased integration branch).** Holds (`src/permissions/map.ts`, `src/policy/types.ts`): the §9 principals, §8's limits, §3's vocabulary and the send admission are as they were; the create-grant's admission by name remains ended by an owner decision (§6 row 4.2).
 
 ### 3. Why
@@ -1487,7 +1487,7 @@ The record is integrity, not authority, on a machine whose signing key every sea
 
 ### 8. Where it sits, and what it leaves to others
 
-Kernel amendment 03, beside amendments 01 and 02: it amends the Kernel's §9 (the lifecycle rows and the executing actor), with §3 (lifecycle operations are not capabilities), §7 (only operational capabilities are leasable), §8 (what a rebind revokes), §10 (the same-copy) and §15 (the record) cited; it adds one record kind and changes no accepted sentence until it is itself accepted (the review process, rule 4). The record's format is the grants spec's ([grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) §3.8); the caller gate it answers is the Runtime's; the roles that need it are 009's catalogue.
+Kernel amendment 03, beside amendments 01 and 02: it amends the Kernel's §9 (the lifecycle rows and the executing actor), with §3 (lifecycle operations are not capabilities), §7 (only operational capabilities are leasable), §8 (what a rebind revokes), §10 (the same-copy) and §15 (the record) cited; it adds one record kind and changes no accepted sentence until it is itself accepted (the review process, rule 4). The record's format is the grants spec's ([Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants) §3.8); the caller gate it answers is the Runtime's; the roles that need it are 009's catalogue.
 
 ### 9. Prior art and alternatives
 
@@ -1504,6 +1504,6 @@ The `delegates` section is the existing mechanism for the case, and the section 
 
 ### 12. Links to the spec
 
-- [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) §3.8 — the lifecycle delegation record, its fields and the reading of an act under it (from §3); marked planned, not built at the unreleased integration branch.
-- The caller gate the record answers: [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §5 rules 7–8 (the gate-lift runtime), and the map's rows in [grants.md](https://github.com/floor/teamcli/blob/main/docs/specs/grants.md) §6.
+- [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants) §3.8 — the lifecycle delegation record, its fields and the reading of an act under it (from §3); marked planned, not built at the unreleased integration branch.
+- The caller gate the record answers: [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) §5 rules 7–8 (the gate-lift runtime), and the map's rows in [Specs-grants](https://github.com/floor/teamcli/wiki/Specs-grants) §6.
 - Registries contributed: none new (the operations list is the operations registry's, fed by amendment 01).

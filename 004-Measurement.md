@@ -31,8 +31,8 @@ Thirteen commitments in four chapters. Chapter A keeps the measurement subjects,
  check, where the team stood still, and what it cost — with the delivery outcomes and the release
  history beside them (an owner decision). The records are the Runtime's and 008's; the reading is
  this module's.
- *Spec:* [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) (the records),
- [tasks-and-broker.md](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md) (the lease). *Proof:*
+ *Spec:* [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) (the records),
+ [Specs-tasks-and-broker](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker) (the lease). *Proof:*
  `src/labels/state.ts`, `src/log.ts`, `src/tasks/lease.ts`; analytical proof none yet.
  **Today (v0.5.0).** State, log and usage observations exist; no delivery/queue timing analysis
  or pull history.
@@ -42,7 +42,7 @@ Thirteen commitments in four chapters. Chapter A keeps the measurement subjects,
  delivered — on this work, never on a public test. A comparison says what each was given to do;
  where the work given was not alike it says "not comparable" and gives no ranking (that is what
  "not comparable" is computed from, the question §10.5 asks the round to test).
- *Spec:* [budgets.md](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#73-proposed-cost-accounting-and-views-not-implemented)
+ *Spec:* [Specs-budgets](https://github.com/floor/teamcli/wiki/Specs-budgets#73-proposed-cost-accounting-and-views-not-implemented)
  (the cost views). *Proof:* `src/information/usage.ts`; `test/usage-quota.test.ts` for readings
  only.
  **Today (v0.5.0).** Usage windows and provenance exist; no performance comparison or cost
@@ -54,7 +54,7 @@ Thirteen commitments in four chapters. Chapter A keeps the measurement subjects,
  shape: an agent that waits all day, a kind of work nobody takes, one agent everything waits on,
  a team larger than its work; each said with what was observed and what a different shape would
  be expected to change.
- *Spec:* [seat-state-and-watch.md](https://github.com/floor/teamcli/blob/main/docs/specs/seat-state-and-watch.md) (the checks).
+ *Spec:* [Specs-seat-state-and-watch](https://github.com/floor/teamcli/wiki/Specs-seat-state-and-watch) (the checks).
  *Proof:* `src/watch/checks/idle.ts`, `team-idle.ts`; analytical proof none yet.
  **Today (v0.5.0).** Watch observes idle states; no shape/work comparison. The thresholds of
  the watch (Runtime commitment 20), sixteen checks (`seat-state-and-watch.md` §3.3), and the owner decision's resolved idle thresholds and
@@ -64,7 +64,7 @@ Thirteen commitments in four chapters. Chapter A keeps the measurement subjects,
 5. **The plan, against what happened.** TeamCLI MUST set each estimate beside the real time, and
  say which kinds of work are always late and by how much. The estimate and the deadline are
  008's (commitment 12); the comparison is this module's.
- *Spec:* [tasks-and-broker.md](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md) (the task records).
+ *Spec:* [Specs-tasks-and-broker](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker) (the task records).
  *Proof:* `src/commands/plan.ts`, `src/tasks/adapter.ts`; `test/plan.test.ts`.
  **Today (v0.5.0).** No estimate; plan display marks overdue dates against the clone's clock and
  never acts on them (008 commitment 12).
@@ -78,16 +78,16 @@ The four rules. 005, 008 and 010 cite them here instead of restating them (an ow
  on. A finding that cannot be traced is an opinion, and TeamCLI does not present one as the other.
  A wrong finding is corrected by the owner and keeps the trace of its correction. Shared with 005
  commitment 5 (a check says what it looked at): one rule, two readers.
- *Spec:* [seat-state-and-watch.md](https://github.com/floor/teamcli/blob/main/docs/specs/seat-state-and-watch.md) (the typed
+ *Spec:* [Specs-seat-state-and-watch](https://github.com/floor/teamcli/wiki/Specs-seat-state-and-watch) (the typed
  lines). *Proof:* `src/information/quota.ts`; `test/usage-quota.test.ts` for readings only.
  **Today (v0.5.0).** Usage reports source and age; general finding/correction record unbuilt.
 
 7. **A team is measured from what TeamCLI saw, not from what agents say of themselves.** An agent's
  report and a lab's figures MUST remain one source, named as such, never the measure. An agent
  that is judged by its own reports learns to write reports.
- *Spec:* [seat-state-and-watch.md](https://github.com/floor/teamcli/blob/main/docs/specs/seat-state-and-watch.md) (the state
+ *Spec:* [Specs-seat-state-and-watch](https://github.com/floor/teamcli/wiki/Specs-seat-state-and-watch) (the state
  ranking),
- [budgets.md](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#73-proposed-cost-accounting-and-views-not-implemented).
+ [Specs-budgets](https://github.com/floor/teamcli/wiki/Specs-budgets#73-proposed-cost-accounting-and-views-not-implemented).
  *Proof:* `src/labels/state.ts`, `src/information/quota-observe.ts`; `test/seat-state.test.ts`,
  `test/usage-quota.test.ts`.
  **Today (v0.5.0).** The seat state is ranked from what the tool reads — the held note and the
@@ -126,7 +126,7 @@ The four rules. 005, 008 and 010 cite them here instead of restating them (an ow
  for how long, whether a finding may start a proposal unasked (by default it may not): each
  MUST sit in the catalogue's form (the Kernel's Policies section), inheriting entity, project, team, seat,
  tightening only.
- *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) (the policy object and the chain).
+ *Spec:* [Specs-policies](https://github.com/floor/teamcli/wiki/Specs-policies) (the policy object and the chain).
  *Proof:* `src/policy/types.ts`; none yet.
  **Today (v0.5.0).** No analysis-policy family exists; `daily-report` is a planned policy row for 010, not in the code (`src/policy/types.ts`).
 
@@ -139,8 +139,8 @@ The inputs, from the decisions of 2026-10-18 and 2026-10-19. The records themsel
  records (an owner decision): one record per session under its seat, written by TeamCLI itself at
  `up`, restart, the swap and `down`, never from the agent's word, so the figures of commitments
  2 and 3 rest on records no agent wrote. The record's fields and lifecycle are those in
- [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §3.7 (the session record, planned at v0.5.0; an owner decision); this text adds none.
- *Spec:* [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §3.7 (the session record, planned at v0.5.0; an owner decision).
+ [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §3.7 (the session record, planned at v0.5.0; an owner decision); this text adds none.
+ *Spec:* [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §3.7 (the session record, planned at v0.5.0; an owner decision).
  *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0 beyond `team usage`'s readings: no session records are
  written; until they are, the records are kept by hand (an owner decision).
@@ -149,7 +149,7 @@ The inputs, from the decisions of 2026-10-18 and 2026-10-19. The records themsel
  registry's hierarchy — agent (the occupant's session), seat, team, project, entity — in tokens
  and, where known, in money; a figure that is not exposed MUST stay "unknown", never zero
  (an owner decision). Money figures come from the entity's accounts, stated as such.
- *Spec:* [budgets.md](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#73-proposed-cost-accounting-and-views-not-implemented)
+ *Spec:* [Specs-budgets](https://github.com/floor/teamcli/wiki/Specs-budgets#73-proposed-cost-accounting-and-views-not-implemented)
  (the sources per CLI, the views and the staged plan). *Proof:* `src/information/usage.ts` for
  token readings only; none for the roll-ups.
  **Today (v0.5.0).** Not built at v0.5.0 beyond `team usage`, which reports tokens only
@@ -159,7 +159,7 @@ The inputs, from the decisions of 2026-10-18 and 2026-10-19. The records themsel
  each stage of a round trip and the failure rate, from the timestamps the communication
  module's envelope is designed to carry (`messaging.md` §3, the `at` map, one per stage; planned at `v0.5.0`) (two owner decisions; 002's chapter on
  adapters, envelope and router). A latency target is set from the measurement, not before it.
- *Spec:* [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) (the envelope's fields). *Proof:*
+ *Spec:* [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) (the envelope's fields). *Proof:*
  none yet.
  **Today (v0.5.0).** Not built at v0.5.0: no per-stage timestamps are kept anywhere in the code
  at the tag; per-stage measurement is the decisions' plan.
@@ -168,7 +168,7 @@ The inputs, from the decisions of 2026-10-18 and 2026-10-19. The records themsel
  rounds to pass, work returned, cost per task (an owner decision) — so the next cast weighs how the
  last one did, once the session registry exists. The casting itself is 008's; the numbers are
  this module's.
- *Spec:* [tasks-and-broker.md](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md) (the task records the
+ *Spec:* [Specs-tasks-and-broker](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker) (the task records the
  numbers come from). *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0: no casting, no measured results; the decision places
  the casting in 008 after the session registry and `team config`.
@@ -369,15 +369,15 @@ unchanged, and another asks to retain the four source questions until a decision
 
 No new spec is lifted from this text. Its formats are other texts':
 
-- [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) §3.7 (the session record, planned at v0.5.0; an owner decision) is the format commitment 11 reads; this text adds no field to it.
-- [budgets.md](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#73-proposed-cost-accounting-and-views-not-implemented)
+- [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) §3.7 (the session record, planned at v0.5.0; an owner decision) is the format commitment 11 reads; this text adds no field to it.
+- [Specs-budgets](https://github.com/floor/teamcli/wiki/Specs-budgets#73-proposed-cost-accounting-and-views-not-implemented)
  §7.3 — the cost accounting by entity, project, team, seat and agent, its sources, views and
  staged plan (commitments 3 and 12).
-- [seat-state-and-watch.md](https://github.com/floor/teamcli/blob/main/docs/specs/seat-state-and-watch.md) — the watch's checks and
+- [Specs-seat-state-and-watch](https://github.com/floor/teamcli/wiki/Specs-seat-state-and-watch) — the watch's checks and
  readings, the typed lines (commitments 4, 6, 7).
-- [tasks-and-broker.md](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md) — the task and lease records
+- [Specs-tasks-and-broker](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker) — the task and lease records
  (commitments 2, 5, 14).
-- [messaging.md](https://github.com/floor/teamcli/blob/main/docs/specs/messaging.md) — the envelope's per-stage timestamps whose
+- [Specs-messaging](https://github.com/floor/teamcli/wiki/Specs-messaging) — the envelope's per-stage timestamps whose
  latency and failure rates commitment 13 measures (002's).
-- [registry.md](https://github.com/floor/teamcli/blob/main/docs/specs/registry.md) — the agent, team and project records
+- [Specs-registry](https://github.com/floor/teamcli/wiki/Specs-registry) — the agent, team and project records
  commitment 12 rolls cost up along.

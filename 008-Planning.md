@@ -14,53 +14,53 @@ The module registers no capability (Kernel §13): the Runtime hosts the commands
 
 1. **A team declares one task source, in its team file.** A team MUST declare its sole task source and how it is read, pulled and ordered. No declaration means no inferred backlog; several sources remain deferred.
 
- *Spec:* [tasks-and-broker §3.1](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md#31-the-task-source-section). *Proof:* test/issues.test.ts.
+ *Spec:* [tasks-and-broker §3.1](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker#31-the-task-source-section). *Proof:* test/issues.test.ts.
  **Today (v0.5.0).** Built: one file or broker source with strict section validation, contained path and optional pull, fallback and cadence. Source: `src/file/sections/tasks.ts`.
 
 2. **The task record is a typed set of fields, and a missing field is absent.** A task record MUST contain its identity and title and preserve missing optional information as absent. Invalid records and repeated accepted identities are refused with their source position and reason, never silently dropped.
 
- *Spec:* [tasks-and-broker §3.2](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md#32-task-records-and-refusals). *Proof:* test/issues.test.ts; test/linear.test.ts; test/broker.test.ts.
+ *Spec:* [tasks-and-broker §3.2](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker#32-task-records-and-refusals). *Proof:* test/issues.test.ts; test/linear.test.ts; test/broker.test.ts.
  **Today (v0.5.0).** Built: typed records and indexed refusals; no lifecycle state or estimate. File/policy spelling and wire spelling differ for blockers, as the spec records. Source: `src/tasks/adapter.ts; src/tasks/file.ts; src/tasks/linear.ts; src/broker/server.ts`.
 
 3. **The adapter hides the source; the record is the same whatever the source.** Adapters MUST return the same typed record independently of the source. The file adapter is read-only; a tracker adapter runs inside the broker, bounds its read, withholds the credential and reports any incomplete page.
 
- *Spec:* [tasks-and-broker §3.5](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md#35-field-policy-and-tracker-adapter). *Proof:* test/linear.test.ts.
+ *Spec:* [tasks-and-broker §3.5](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker#35-field-policy-and-tracker-adapter). *Proof:* test/linear.test.ts.
  **Today (v0.5.0).** Built: file and Linear reads; the tracker query is bounded, read-only and reports an additional page without reading it. A nonpositive numeric tracker priority becomes absent. Source: `src/tasks/linear.ts; src/tasks/file.ts`.
 
 ### B. The intake and the pull
 
 4. **Authority to take an item is an owner-set intake rule, not the tracker's fields.** A seat MUST take only work covered by the owner-set intake agreement; out-of-scope repositories and unavailable required skills escalate instead of granting new scope. Source metadata confers no authority (Kernel §10; 009 required skills).
 
- *Spec:* [tasks-and-broker §7](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md#7-open-points). *Proof:* test/next.test.ts.
+ *Spec:* [tasks-and-broker §7](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker#7-open-points). *Proof:* test/next.test.ts.
  **Today (v0.5.0).** Not built as an intake rule: the file or filtered tracker page supplies the set. Nonempty blockers, repositories or needs prevent every seat taking the item; no scope resolution or escalation runs. Source: `src/commands/next.ts`.
 
 5. **A seat pulls; it is not pushed, and it never pulls what is another's.** A declared seat MUST pull under the team’s pull rule and its recorded placement, preserving another seat’s assignment unless the owner selected the broader rule. Any seat may pull, not only the lead; this is the round’s acknowledgement until receipts exist, and an empty queue is reported once (010 commitments 13 and 15).
 
- *Spec:* [tasks-and-broker §5](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md#5-rules). *Proof:* test/next.test.ts.
+ *Spec:* [tasks-and-broker §5](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker#5-rules). *Proof:* test/next.test.ts.
  **Today (v0.5.0).** Built: declared-seat/recorded-pane placement, own/all assignment rule and own-only option; waiting polls at declared cadence and stops on signal or a nonadvancing clock. Source: `src/commands/next.ts`.
 
 6. **`team plan` shows the queue; `team issues` lists the source.** The plan MUST show the ordered queue a claim would consider without claiming or writing; the source listing preserves source order and confers no claim or intake agreement. Chapter H extends the proposal to goal planning against the budget (commitment 18), without changing what exists today.
 
- *Spec:* [tasks-and-broker §4](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md#4-commands-and-options). *Proof:* test/plan.test.ts; test/issues.test.ts.
+ *Spec:* [tasks-and-broker §4](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker#4-commands-and-options). *Proof:* test/plan.test.ts; test/issues.test.ts.
  **Today (v0.5.0).** Built as a queue display and file listing. The plan uses the pull gate and broker read, shows held items, and marks passed deadlines without acting; source listing refuses broker sources. Goal decomposition is not built. Source: `src/commands/plan.ts; src/commands/issues.ts`.
 
 ### C. The lease
 
 7. **A seat holds an item by a lease, and two live leases never cover one item.** A claim MUST hold a bounded lease before work so two live leases never cover one item within the declared local boundary. The holder renews or releases it; expiry returns the item, allowing duplicate or retried work, which needs safe idempotent recording and untorn renewal.
 
- *Spec:* [tasks-and-broker §3.3](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md#33-local-lease). *Proof:* test/next.test.ts.
+ *Spec:* [tasks-and-broker §3.3](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker#33-local-lease). *Proof:* test/next.test.ts.
  **Today (v0.5.0).** Partial: local unsigned leases, renewed by re-running the pull; no background renewal, remote exclusion or tracker claim. A missing held record keeps its lease and prevents taking another. Release records no progress. Source: `src/tasks/lease.ts`.
 
 ### D. The broker
 
 8. **A vendor seat never holds the tracker's credential.** The broker MUST withhold its tracker credential and API access from every returned field, hosting the Kernel’s refusal (§11, §13). Task prose remains a person’s text and is not scrubbed for a secret they typed; the Kernel’s operation vocabulary stands, while the implemented wire subset lives in the spec.
 
- *Spec:* [tasks-and-broker §3.4](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md#34-broker-request-and-answer). *Proof:* test/broker.test.ts; test/broker-contract.test.ts.
+ *Spec:* [tasks-and-broker §3.4](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker#34-broker-request-and-answer). *Proof:* test/broker.test.ts; test/broker-contract.test.ts.
  **Today (v0.5.0).** Built for the bounded read only: interactive owner start, credential in memory and one header, strict request and response, stale-socket safeguards, and error details kept at the broker terminal. Nothing supervises the process. Source: `src/broker/server.ts; src/broker/protocol.ts; src/tasks/linear.ts`.
 
 9. **The broker isolates nothing: it is integrity, not authenticity.** The text MUST state that broker placement guards integrity rather than authenticating a hostile process of the same user. A separate principal or sandbox is needed for isolation (Kernel §11, §12, §14).
 
- *Spec:* [tasks-and-broker §3.4](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md#34-broker-request-and-answer). *Proof:* test/broker.test.ts.
+ *Spec:* [tasks-and-broker §3.4](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker#34-broker-request-and-answer). *Proof:* test/broker.test.ts.
  **Today (v0.5.0).** As stated: placement and filesystem permissions, no operational capability gate or same-user isolation. Source: `src/broker/server.ts; src/permissions/map.ts`.
 
 ### E. The policy
@@ -68,31 +68,31 @@ The module registers no capability (Kernel §13): the Runtime hosts the commands
 10. **The team says which fields cross, per field, and the broker applies it before the bytes
  cross.** The broker MUST apply the team’s field policy before serialization, preserving the record’s identity and title and omitting excluded fields rather than blanking them. Source-reference transformation happens before final validation; filtering after delivery would be too late.
 
- *Spec:* [tasks-and-broker §3.5](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md#35-field-policy-and-tracker-adapter). *Proof:* test/broker.test.ts.
+ *Spec:* [tasks-and-broker §3.5](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker#35-field-policy-and-tracker-adapter). *Proof:* test/broker.test.ts.
  **Today (v0.5.0).** Built: explicit allow/omit and identity transform, default omission of description, final-id and duplicate checks before bytes cross. File sources have no policy. Source: `src/broker/policy.ts; src/broker/server.ts`.
 
 ### F. Order, time and the plan
 
 11. **The order is priority first, then the team's fallback.** The tool MUST order by priority, then by the team’s fallback, without judging the item’s worth. The lead sets priority; the implementation’s narrower fallback behavior is stated in Today and remains an editorial question.
 
- *Spec:* [tasks-and-broker §5](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md#5-rules). *Proof:* test/next.test.ts; test/plan.test.ts.
+ *Spec:* [tasks-and-broker §5](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker#5-rules). *Proof:* test/next.test.ts; test/plan.test.ts.
  **Today (v0.5.0).** Built with a narrower fallback: equal numeric/text priorities keep input order; the id fallback applies only to absent priority. Both plan and pull use that order. Source: `src/commands/next.ts`.
 
 12. **Time is the module's to keep: cadence, back-off, deadlines, quiet hours.** The module MUST surface missed deadlines and retain each estimate beside what happened, with idle back-off and owner-set quiet hours. Chapter H names the estimate’s currencies and the re-plan on budget events; cadence alone does not fulfill this promise (010 commitment 5).
 
- *Spec:* [tasks-and-broker §5](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md#5-rules). *Proof:* test/next.test.ts; test/plan.test.ts.
+ *Spec:* [tasks-and-broker §5](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker#5-rules). *Proof:* test/next.test.ts; test/plan.test.ts.
  **Today (v0.5.0).** Cadence for waiting only, plus printed deadlines and an overdue mark. No estimate, back-off, quiet hours, notification or budget-driven reschedule. Source: `src/commands/next.ts; src/commands/plan.ts`.
 
 ### G. What stays human, and what is recorded
 
 13. **Direction, priority, assignment and acceptance stay human, or a named delegate's.** Direction, priority, assignment and acceptance MUST remain the owner’s or a named delegate’s. Selection among agreed eligible items is not another agreement; done is a report, and closing the source needs an owner rule or delegation (Kernel §9).
 
- *Spec:* [tasks-and-broker §7](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md#7-open-points). *Proof:* test/linear.test.ts.
+ *Spec:* [tasks-and-broker §7](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker#7-open-points). *Proof:* test/linear.test.ts.
  **Today (v0.5.0).** As stated, with no tracker writes at all: holder comments, state moves and closing comments are made by a person or the owner’s connector. Source: `src/tasks/linear.ts; src/commands/next.ts`.
 
 14. **Every pull, release and expiry is a record the team can read.** Pulls, releases, expiries and broker answers/refusals MUST leave a team-readable record of who, what, when, source and rule in the Runtime store, for the daily report; Kernel §15 applies to gated acts.
 
- *Spec:* [tasks-and-broker §7](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md#7-open-points). *Proof:* none yet for the promised history.
+ *Spec:* [tasks-and-broker §7](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker#7-open-points). *Proof:* none yet for the promised history.
  **Today (v0.5.0).** Not built: only the lease file records a take, release removes it, and failed reads are printed at the broker terminal. Round pulls depend on seat reports. Source: `src/tasks/lease.ts; src/broker/server.ts`.
 
 ### H. The budget, planning’s input
@@ -101,46 +101,46 @@ The cost-accounting extension follows an owner decision. It extends commitments 
 
 15. **Every account's figures are read from what the tool can observe, and nothing else.** Budget figures MUST come only from observed and owner-declared sources, naming the account, lab, window, used and remaining resource, reset, measurement time and provenance. Preferred sources fall back in order; no reporting path opens a credential, key or CLI session file (Kernel §11; Budgets source §§3–5 and §8).
 
- *Spec:* [budgets §3.1](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#31-team-file-budgets-section). *Proof:* test/usage-quota.test.ts; test/budget-run.test.ts.
+ *Spec:* [budgets §3.1](https://github.com/floor/teamcli/wiki/Specs-budgets#31-team-file-budgets-section). *Proof:* test/usage-quota.test.ts; test/budget-run.test.ts.
  **Today (the unreleased integration branch).** Built at the unreleased integration branch: usage reporting, quota view, machine observations and approved check figures; the cited budget and observation formats are unchanged from the release tag. Source: `src/information/usage.ts; src/information/quota.ts; src/information/machine-readings.ts; src/budgets/run.ts`.
 
 16. **A figure the tool cannot read or trust is unknown, never plenty; its pace is "not known".** Unknown or stale figures MUST remain unknown rather than room, and unavailable pace is said. A single screen sight is unconfirmed until change or independent agreement; the Kernel’s spend envelope fails closed while the subscription rule and any future owner policy stay distinct.
 
- *Spec:* [budgets §5](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#5-rules). *Proof:* test/readings.test.ts; test/budget-refusals.test.ts.
+ *Spec:* [budgets §5](https://github.com/floor/teamcli/wiki/Specs-budgets#5-rules). *Proof:* test/readings.test.ts; test/budget-refusals.test.ts.
  **Today (the unreleased integration branch).** Built at the unreleased integration branch, as reading states and unknown wording. No unknown-accounting policy or spend envelope is built; quota clock margin and two-point budget slope are separate measures. Source: `src/budgets/readings.ts; src/budgets/gate.ts; src/information/quota.ts`.
 
 17. **The marks are the owner's policies: warn, tighten and floor, per account and per lab, tightening
  only.** Budget marks MUST be owner-set policies in the inheritance chain, tightening only and never widening the Kernel’s resource envelope (§8). A lower level may move a mark earlier; a mark nearer zero is tighter. Marks announce and act at a boundary; their units and proposed defaults are in the spec.
 
- *Spec:* [budgets §7.1](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#71-proposed-chapter-h-interfaces-not-implemented). *Proof:* none yet for the proposed policies.
+ *Spec:* [budgets §7.1](https://github.com/floor/teamcli/wiki/Specs-budgets#71-proposed-chapter-h-interfaces-not-implemented). *Proof:* none yet for the proposed policies.
  **Today (the unreleased integration branch).** Not built at the unreleased integration branch as policies: used marks, reserve and floor remain an owner-controlled file section; pace alerts remain a separately run script. Source: `src/file/sections/budgets.ts; src/policy/types.ts`.
 
 18. **The plan is cut against the budget, and the trade-offs are said in plain words.** A plan MUST break a goal into estimated items, read account headroom first, propose assignment and timing within the budget, and explain timing/cost alternatives in plain words. Estimates MUST draw on recorded past costs, preserving the distinction between an estimate and an observed outcome; unavailable history is unknown, never zero (an owner decision). It writes the source queue only after the owner or a named delegate approves, keeps estimates beside outcomes, and never becomes an intake rule or a pull by itself (an owner decision).
 
- *Spec:* [budgets §7.1](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#71-proposed-chapter-h-interfaces-not-implemented) and [§7.3](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#73-proposed-cost-accounting-and-views-not-implemented). *Proof:* none yet.
+ *Spec:* [budgets §7.1](https://github.com/floor/teamcli/wiki/Specs-budgets#71-proposed-chapter-h-interfaces-not-implemented) and [§7.3](https://github.com/floor/teamcli/wiki/Specs-budgets#73-proposed-cost-accounting-and-views-not-implemented). *Proof:* none yet.
  **Today (the unreleased integration branch).** Not built at the unreleased integration branch: the plan still takes no goal, reads no budget and stores no estimate. Leads cut the plan by hand from reporting and owner rules. Source: `src/commands/plan.ts; src/tasks/adapter.ts`.
 
 19. **Budget events are raised on the bus, and the owner hears the floor at once.** Five budget kinds MUST be raised once per crossing with provenance, rearmed on reset or recovery, to the recipients the spec preserves; the separate action record remains in the spec. A floor needing the owner reaches the owner, lead and operator at once as a privileged decision; delegated owner-notice rule an owner decision remains the owner’s to revise.
 
- *Spec:* [budgets §6](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#6-registries). *Proof:* test/watch-budget.test.ts; test/provider-error-check.test.ts.
+ *Spec:* [budgets §6](https://github.com/floor/teamcli/wiki/Specs-budgets#6-registries). *Proof:* test/watch-budget.test.ts; test/provider-error-check.test.ts.
  **Today (the unreleased integration branch).** Not built at the unreleased integration branch for budget kinds. The bus exists there, unreleased, but no quota kind is in its closed vocabulary; budget and provider-error watch reports remain the substitutes. Source: `src/bus/kinds.ts; src/watch/checks/budget.ts; src/watch/checks/provider-error.ts`.
 
 20. **The circuit breaker: four automatic actions, each a Runtime act under an owner policy, logged
  and reversible, loosening nothing.** Automatic budget actions MUST remain owner-policy-controlled Runtime acts, recorded with before, after and reversal; an action that cannot be recorded does not happen (Kernel §15). Swaps preserve identity, grants, lease and work, wait for idle, respect independent review and declared accounts, and are not automatically swapped back; launch refusal, report batching and holding non-release pulls loosen no limit, and only the owner’s answer lifts the floor hold or widens it.
 
- *Spec:* [budgets §7.1](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#71-proposed-chapter-h-interfaces-not-implemented). *Proof:* test/budget-refusals.test.ts; none yet for the other actions.
+ *Spec:* [budgets §7.1](https://github.com/floor/teamcli/wiki/Specs-budgets#71-proposed-chapter-h-interfaces-not-implemented). *Proof:* test/budget-refusals.test.ts; none yet for the other actions.
  **Today (the unreleased integration branch).** Partial at the unreleased integration branch: launch reserve/spend-floor refusals, with the prior-approval limitation on up. No pace/wall gate, automatic swap, batching or budget-driven hold; the pull reads no budget. Source: `src/budgets/gate.ts; src/commands/up.ts; src/commands/next.ts`.
 
 21. **All of it is the owner's to set, and the actions are off until the owner turns them on.** The owner MUST control these settings through the policy chain, allowing lower levels only to tighten and turn actions off; for a pace mark, nearer zero is tighter. Unknown is never plenty; no action loosens a limit; the owner hears the floor immediately; a credential is never read by the reporting path. The proposed action default advises until the owner enables acting.
 
- *Spec:* [budgets §7.1](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#71-proposed-chapter-h-interfaces-not-implemented). *Proof:* none yet.
+ *Spec:* [budgets §7.1](https://github.com/floor/teamcli/wiki/Specs-budgets#71-proposed-chapter-h-interfaces-not-implemented). *Proof:* none yet.
  **Today (the unreleased integration branch).** Not built at the unreleased integration branch: budget settings remain the file section, with none of the proposed policy names in the policy catalogue. Source: `src/policy/types.ts; src/file/sections/budgets.ts`.
 
 22. **Costs are real, and a subscription's cost is what it actually lands.** Costs MUST report actual spend per seat, model and team from provider billing/usage or measured tokens at real prices, and a subscription’s billed and effective amortized cost plus quota consumed. Estimates and outcomes use matching units so they can be compared (the owner’s real-cost requirement of 2026-10-14; 004; 010 commitment 18).
 
  Each turn's observed cost MUST be recorded and rolled up along **agent (the occupant's session) → seat → team → project → entity**, in input, output and cache tokens and money where known, by day, week and release. Sources MUST be the CLI's own usage output or the turn runner's usage record, with provenance retained and unverified CLI support said explicitly. An unexposed figure MUST remain unknown and MUST NOT count as zero. Records MUST live in the registry under the usual grants; money MUST identify the entity account's subscription or API-price basis. Views MUST expose each hierarchy level, task cost through its handover record, release cost, and top spenders with what they spent on. The planner uses this history under commitment 18 (an owner decision).
 
- *Spec:* [budgets §7.1](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#71-proposed-chapter-h-interfaces-not-implemented) and [§7.3](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#73-proposed-cost-accounting-and-views-not-implemented). *Proof:* none yet for real-cost accounting, hierarchical roll-ups or historical-cost estimates; per-CLI verification and the staged plan are in §7.3.
+ *Spec:* [budgets §7.1](https://github.com/floor/teamcli/wiki/Specs-budgets#71-proposed-chapter-h-interfaces-not-implemented) and [§7.3](https://github.com/floor/teamcli/wiki/Specs-budgets#73-proposed-cost-accounting-and-views-not-implemented). *Proof:* none yet for real-cost accounting, hierarchical roll-ups or historical-cost estimates; per-CLI verification and the staged plan are in §7.3.
  **Today (the unreleased integration branch).** Not built at the unreleased integration branch: tokens and percentages by an owner decision, plus a spend-account balance compared with its floor; no token price or amortized fee. Source: `src/information/usage.ts; src/budgets/gate.ts`.
 
 Editorial clarification (architect, 2026-10-18): commitments 17 and 21 both use nearer zero as tighter; the source’s “four kinds” is corrected to five, with all five crossings and the separate action record preserved. This corrects wording and decides nothing further.
@@ -151,7 +151,7 @@ The project analysis joins account headroom as an input to planning under an own
 
 23. **The project is examined before a team is proposed.** Planning MUST examine what the project is, its size, how it is tested and released, its open work and what can and cannot be done by several agents, together with the available agents and their remaining resources. It MUST propose how many agents, of what kinds, led or not, and give its reasons to the principal authorized to create the team. The proposal MUST NOT create a team or confer authority to read the project. An owner or previously authorized agent names the first reader within existing scope; how that first request is made remains §10 question 23.
 
- *Spec:* [setup and team models §§3–5](https://github.com/floor/teamcli/blob/main/docs/specs/setup-and-team-models.md#3-formats) carries detection, role-model fit and the explained proposal/preview contract; detailed project-analysis input serialization remains open there. Authority stays with the Kernel and team creation with the Runtime. *Proof:* none yet.
+ *Spec:* [setup and team models §§3–5](https://github.com/floor/teamcli/wiki/Specs-setup-and-team-models#3-formats) carries detection, role-model fit and the explained proposal/preview contract; detailed project-analysis input serialization remains open there. Authority stays with the Kernel and team creation with the Runtime. *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0: init writes a one-seat starter, without analysing the project; plan displays the claim queue, without a goal or team proposal. Source: `src/commands/init.ts; src/commands/plan.ts`.
 
 ### J. Casting
@@ -160,22 +160,22 @@ A team is like a ship: seats are its stations, and agents stand their watches. C
 
 24. **A cast is an explained output of a plan.** TeamCLI MUST propose and explain a cast for a team or plan, identifying the lab, model, version and effort for each seat. It MUST weigh model abilities and benchmarks from the Models data; cost, quota and pace left per account; lab diversity, including a reviewer from another lab than the writer; which labs the project's visibility permits; and the owner's rules. Once the session registry exists, it MUST also use Measurement's recorded rounds to pass, work returned and cost per task. Missing measurements remain unknown, never an invented result. This is the optimisation of an owner decision, reading [004 Measurement](https://github.com/floor/teamcli/wiki/004-Measurement) and chapter H's budget input.
 
- *Spec:* [casting](https://github.com/floor/teamcli/blob/main/docs/specs/casting.md) carries casting inputs and the cast record (§12). *Proof:* none yet.
+ *Spec:* [casting](https://github.com/floor/teamcli/wiki/Specs-casting) carries casting inputs and the cast record (§12). *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0: plan is a queue display and no cast command is registered. Source: `src/commands/plan.ts; contract/cli.json`.
 
 25. **The universe gives the names; casting explains their fit.** A casting MUST map each seat's function and proposed lab/model to one universe entry with a stated reason, coherently across the set: a consistent era and the relevant relations recorded. The universe's canon MUST identify canonical titles and when they apply, relevant relations and traits, and a source read and dated for every claim; an unsourced claim MUST be marked unverified rather than guessed. [009 Roles and skills](https://github.com/floor/teamcli/wiki/009-Roles-and-skills) owns the universe, names, titles and role names; this chapter uses its naming method, with the vocabulary of an owner decision. An owner decision supplies the coherence and source requirement.
 
- *Spec:* [casting](https://github.com/floor/teamcli/blob/main/docs/specs/casting.md) carries canon and seat-to-entry mapping formats (§12). *Proof:* none yet.
+ *Spec:* [casting](https://github.com/floor/teamcli/wiki/Specs-casting) carries canon and seat-to-entry mapping formats (§12). *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0: no casting or canon verification command is registered. Source: `contract/cli.json`.
 
 26. **Every casting is reviewed before it is applied.** Every casting MUST be reviewed against its sources by the configured minimum number of distinct labs other than its author's, default two. The same entity/project/team setting governs the naming method and each casting; the method MUST pass its review before use for a new casting or a rename under a new universe. Applying a reviewed casting to a team file MUST remain the file owner's step, with the owner's go wherever a policy requires it. This follows an owner decision and [005 Quality](https://github.com/floor/teamcli/wiki/005-Quality); this draft records no new review or acceptance.
 
- *Spec:* [casting](https://github.com/floor/teamcli/blob/main/docs/specs/casting.md) carries the casting review record (§12); the review minimum is a proposed policy, not a new built gate. *Proof:* none yet.
+ *Spec:* [casting](https://github.com/floor/teamcli/wiki/Specs-casting) carries the casting review record (§12); the review minimum is a proposed policy, not a new built gate. *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0: no cast command or casting review gate is registered. Source: `contract/cli.json`.
 
 27. **A re-cast is applied through the Runtime's swap queue.** TeamCLI MUST propose a new cast when quota runs out, a seat keeps failing or the plan changes. The planned `team cast [--team|--plan]` MUST show the cast and each reason, and `team cast --propose` MUST suggest improvements; applying a change MUST go through `team config`, the existing authority rules and the Runtime's swap queue. A healthy working seat MUST take no new task while the swap waits for the task boundary marked by TeamCLI; a broken seat MUST swap at once. A bounded wait is a setting, after which the next pause between turns permits the logged swap; an owner-forced immediate swap is logged. The Runtime MUST try resuming the conversation when the CLI stays the same, without promising that untested behaviour works; when the CLI changes, the handover file is required as the task's last step. Hand-opened panes are flagged, never closed automatically. These rules refine commitment 20's older idle wording under two owner decisions; [the Runtime](https://github.com/floor/teamcli/wiki/Runtime) owns execution and [010 Workflow](https://github.com/floor/teamcli/wiki/010-Workflow) owns the task boundary. Casting follows the owner's model rule (an owner decision), never widening grants, visibility or account scope.
 
- *Spec:* [casting](https://github.com/floor/teamcli/blob/main/docs/specs/casting.md) carries the planned cast command and application interface (§12); queue execution stays with the Runtime. *Proof:* none yet.
+ *Spec:* [casting](https://github.com/floor/teamcli/wiki/Specs-casting) carries the planned cast command and application interface (§12); queue execution stays with the Runtime. *Proof:* none yet.
  **Today (v0.5.0).** Not built at v0.5.0: `team cast` is absent from the command contract; casting, its queue integration and conversation-resume behaviour are proposals. Source: `contract/cli.json`.
 
 ### K. Settled budget choices and the universe library
@@ -184,32 +184,32 @@ The following rulings settle the six owner questions listed in §10. Their later
 
 28. **The account is the default unit of a budget mark.** Budget policy MUST use the account as its default unit; a mark on a lab MUST expand to every account its seats draw on. This settles commitment 17's default without removing lab-wide rules (an owner decision).
 
- *Spec:* [budgets §7.1](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#71-proposed-chapter-h-interfaces-not-implemented); the owner's decision supplies the settled policy choice. *Proof:* none at the tag for this promise.
+ *Spec:* [budgets §7.1](https://github.com/floor/teamcli/wiki/Specs-budgets#71-proposed-chapter-h-interfaces-not-implemented); the owner's decision supplies the settled policy choice. *Proof:* none at the tag for this promise.
  **Today (v0.5.0).** Not built at v0.5.0: file accounts exist, but no inherited account/lab mark policy or lab expansion is implemented. Source: `src/file/sections/budgets.ts; src/policy/types.ts`.
 
 29. **The last call is a notice, not a fourth mark.** The last call MUST notify the floor's approach and MUST NOT introduce a fourth budget mark; warn, tighten and floor remain the three policy marks (an owner decision).
 
- *Spec:* [budgets §7.1](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#71-proposed-chapter-h-interfaces-not-implemented); the owner's decision supplies the settled policy choice. *Proof:* none at the tag for this promise.
+ *Spec:* [budgets §7.1](https://github.com/floor/teamcli/wiki/Specs-budgets#71-proposed-chapter-h-interfaces-not-implemented); the owner's decision supplies the settled policy choice. *Proof:* none at the tag for this promise.
  **Today (v0.5.0).** Not built at v0.5.0: the three policy marks and last-call notice remain proposed. Source: `src/watch/checks/budget.ts; src/policy/types.ts`.
 
 30. **Recovery offers a return; acting waits for the task boundary.** `quota.recovered` MUST offer swap-back as a proposal; under an enabled `act` policy, the Runtime MUST make the return only at the seat's task boundary. The owner or a valid delegate supplies that authority; recovery alone does not. This qualifies commitment 20's older no-automatic-swap-back wording and retains commitment 27's queue and scope rules (an owner decision).
 
- *Spec:* [budgets §7.1](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#71-proposed-chapter-h-interfaces-not-implemented); the owner's decision supplies the settled policy choice. *Proof:* none at the tag for this promise.
+ *Spec:* [budgets §7.1](https://github.com/floor/teamcli/wiki/Specs-budgets#71-proposed-chapter-h-interfaces-not-implemented); the owner's decision supplies the settled policy choice. *Proof:* none at the tag for this promise.
  **Today (v0.5.0).** Not built at v0.5.0: no quota.recovered bus kind or budget-driven return swap exists. Source: `src/commands/next.ts; src/budgets/gate.ts`.
 
 31. **Release-critical is the owner’s item label, with delegated marking only.** Release-critical work MUST be identified by the owner's label on the item. A lead MAY mark an item during a run only under a delegation record; only the owner MAY unmark it. Neither the open round nor a lead's unrecorded choice confers the status (an owner decision).
 
- *Spec:* [budgets §7.1](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#71-proposed-chapter-h-interfaces-not-implemented); the owner's decision supplies the settled policy choice. *Proof:* none at the tag for this promise.
+ *Spec:* [budgets §7.1](https://github.com/floor/teamcli/wiki/Specs-budgets#71-proposed-chapter-h-interfaces-not-implemented); the owner's decision supplies the settled policy choice. *Proof:* none at the tag for this promise.
  **Today (v0.5.0).** Not built at v0.5.0: no release-critical item label gate or delegated marking/unmarking rule is implemented. Source: `src/tasks/adapter.ts; src/commands/next.ts`.
 
 32. **The owner enables acting above the team; a delegated lead may enable its own team.** Only the owner MAY set `act` at entity and project levels; a lead MAY set it for its own team only under the Kernel's Lifecycle delegation section delegation record and within the entity's envelope. This qualifies commitment 21's older lower-level-off-only wording without widening the resource envelope or making actions default-on (an owner decision).
 
- *Spec:* [budgets §7.1](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#71-proposed-chapter-h-interfaces-not-implemented); the owner's decision supplies the settled policy choice. *Proof:* none at the tag for this promise.
+ *Spec:* [budgets §7.1](https://github.com/floor/teamcli/wiki/Specs-budgets#71-proposed-chapter-h-interfaces-not-implemented); the owner's decision supplies the settled policy choice. *Proof:* none at the tag for this promise.
  **Today (v0.5.0).** Not built at v0.5.0: neither act policy inheritance nor the planned lifecycle delegation record is implemented. Source: `src/policy/types.ts; src/file/sections/budgets.ts`.
 
 33. **The universe library begins with a free public-domain API.** The universe library MUST begin with a free API serving public-domain universes and MUST NOT offer a paid tier now. A later paid tier for curated or verified universes and private hosting MUST wait for both legal advice and ten public-domain universes in real use; this sets no price or licence and preserves the rights limits of an owner decision (an owner decision).
 
- *Spec:* [casting](https://github.com/floor/teamcli/blob/main/docs/specs/casting.md); the owner's decision supplies the settled policy choice. *Proof:* none at the tag for this promise.
+ *Spec:* [casting](https://github.com/floor/teamcli/wiki/Specs-casting); the owner's decision supplies the settled policy choice. *Proof:* none at the tag for this promise.
  **Today (v0.5.0).** Not built at v0.5.0: no universe-library API or paid tier is implemented. Source: `contract/cli.json`.
 
 ## 3. Why
@@ -454,16 +454,16 @@ The original’s concrete alternatives are a push versus autonomous pull, a sepa
 
 ## 12. Links to the spec
 
-- [Tasks and broker §§3.1–3.5](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md): source, records, lease, wire and filtering.
-- [Tasks and broker §§4–7](https://github.com/floor/teamcli/blob/main/docs/specs/tasks-and-broker.md): commands, behavior, registry rows and unbuilt obligations.
-- [Budgets §§3–5](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md): configuration, readings, check contracts, quota view, gate and marks.
-- [Budgets §§6–7](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md): planned policy and event entries, defaults and unresolved interfaces.
-- [Budgets §7.3](https://github.com/floor/teamcli/blob/main/docs/specs/budgets.md#73-proposed-cost-accounting-and-views-not-implemented): cost hierarchy, logical records, per-CLI sources, usage/task/release/top-spender views and historical-cost estimates; all proposed.
-- Registries: [event kinds](https://github.com/floor/teamcli/blob/main/docs/specs/registries/event-kinds.md), [policy names](https://github.com/floor/teamcli/blob/main/docs/specs/registries/policy-names.md), [operations](https://github.com/floor/teamcli/blob/main/docs/specs/registries/operations.md), [exit codes](https://github.com/floor/teamcli/blob/main/docs/specs/registries/exit-codes.md).
+- [Tasks and broker §§3.1–3.5](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker): source, records, lease, wire and filtering.
+- [Tasks and broker §§4–7](https://github.com/floor/teamcli/wiki/Specs-tasks-and-broker): commands, behavior, registry rows and unbuilt obligations.
+- [Budgets §§3–5](https://github.com/floor/teamcli/wiki/Specs-budgets): configuration, readings, check contracts, quota view, gate and marks.
+- [Budgets §§6–7](https://github.com/floor/teamcli/wiki/Specs-budgets): planned policy and event entries, defaults and unresolved interfaces.
+- [Budgets §7.3](https://github.com/floor/teamcli/wiki/Specs-budgets#73-proposed-cost-accounting-and-views-not-implemented): cost hierarchy, logical records, per-CLI sources, usage/task/release/top-spender views and historical-cost estimates; all proposed.
+- Registries: [event kinds](https://github.com/floor/teamcli/wiki/Specs-registries-event-kinds), [policy names](https://github.com/floor/teamcli/wiki/Specs-registries-policy-names), [operations](https://github.com/floor/teamcli/wiki/Specs-registries-operations), [exit codes](https://github.com/floor/teamcli/wiki/Specs-registries-exit-codes).
 - For seat-state-and-watch: the existing budget check reports marks to the operator, reserve/floor to the owner, unknown active accounts to the operator, with per-window rearming; no budget action. Source `src/watch/checks/budget.ts`; proof `test/watch-budget.test.ts`.
 - For events: all quota names in the budget spec §6 are planned, absent from the integration revision’s closed list; quota.action is an action record with event status unresolved.
 - For policies: the budget spec §6 preserves every proposed budget policy plus pace-conduct; none is a current catalogue entry.
 
-- [Setup and team models](https://github.com/floor/teamcli/blob/main/docs/specs/setup-and-team-models.md): detection, nullable facts, read-only check search, role-based presets and fit, guide, first-run proposal and grant/create preview safeguards; the interfaces remain proposed at v0.5.0.
-- [Casting](https://github.com/floor/teamcli/blob/main/docs/specs/casting.md): cast inputs and record, canon, seat-to-entry reasons, review record and planned command/application interface (three owner decisions). The Runtime retains the session registry and swap queue; existing configuration and policy specs retain their own interfaces.
+- [Setup and team models](https://github.com/floor/teamcli/wiki/Specs-setup-and-team-models): detection, nullable facts, read-only check search, role-based presets and fit, guide, first-run proposal and grant/create preview safeguards; the interfaces remain proposed at v0.5.0.
+- [Casting](https://github.com/floor/teamcli/wiki/Specs-casting): cast inputs and record, canon, seat-to-entry reasons, review record and planned command/application interface (three owner decisions). The Runtime retains the session registry and swap queue; existing configuration and policy specs retain their own interfaces.
 - Budget policy choices in commitments 28–32 read budgets §7.1 with an owner decision 22–26; commitment 33 supplies an owner decision’s library constraints. These rulings are promises, not implementation claims.

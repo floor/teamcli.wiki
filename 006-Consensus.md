@@ -78,7 +78,7 @@ commitment 4.
  says so beside the decision. The two halves the Kernel enforces are the Kernel's: the author's
  seats never gate or merge their change, and the lab predicate at the gate (§5). The counting is
  this module's.
- *Spec:* [rfc-process-files.md](https://github.com/floor/teamcli/blob/main/docs/specs/rfc-process-files.md) §3 (the verdict file's
+ *Spec:* [Specs-rfc-process-files](https://github.com/floor/teamcli/wiki/Specs-rfc-process-files) §3 (the verdict file's
  blindness rule). *Proof:* none at the tag; the series' rounds keep it by practice.
  **Today (v0.5.0).** Nothing in the tool knows who read what, or before whom: no review record,
  no reviewer's verdict and no vote exist under `src/` (`review` is a grant capability word and
@@ -97,7 +97,7 @@ commitment 4.
  or a project's own means, the ground is named the same way (what was run, on which state, with
  what, by whom, what came out; which rule, as it stood when, and how applied), and a ground that
  cannot be named is no decision by that means.
- *Spec:* [rfc-process-files.md](https://github.com/floor/teamcli/blob/main/docs/specs/rfc-process-files.md) §3 (`frozen-at`).
+ *Spec:* [Specs-rfc-process-files](https://github.com/floor/teamcli/wiki/Specs-rfc-process-files) §3 (`frozen-at`).
  *Proof:* none at the tag; the series' briefs and verdicts carry it.
  **Today (v0.5.0).** The commands that check read what is there when they run and record nothing
  of it; there is no `review` record and no effect id (the accepted 2026-10-18 fold's decision record: 0.5.0 gates
@@ -151,7 +151,7 @@ commitment 4.
  record with the voice that held it. The decider is whoever holds the right to that decision
  (Kernel §3); where another module says who may not (the lab a work came from never closes a
  finding against it, 005 commitment 6), that holds here.
- *Spec:* [rfc-process-files.md](https://github.com/floor/teamcli/blob/main/docs/specs/rfc-process-files.md) §3 (the round's files).
+ *Spec:* [Specs-rfc-process-files](https://github.com/floor/teamcli/wiki/Specs-rfc-process-files) §3 (the round's files).
  *Proof:* none at the tag; the series' rounds keep it by practice.
  **Today (v0.5.0).** Nothing of it exists in the tool. The Charter stops a point after three
  returns and sends it to the board; the owner stops two seats after three exchanges and takes it
@@ -178,7 +178,7 @@ commitment 4.
  of five independent readings from one voice counted twice. For a gated act, the trace is the Kernel's `review` and
  `gate` records (§15); for everything else this module says the fields and the Runtime keeps the
  record (commitment 26).
- *Spec:* [rfc-process-files.md](https://github.com/floor/teamcli/blob/main/docs/specs/rfc-process-files.md) §3 (the decision records).
+ *Spec:* [Specs-rfc-process-files](https://github.com/floor/teamcli/wiki/Specs-rfc-process-files) §3 (the decision records).
  *Proof:* none at the tag.
  **Today (v0.5.0).** The tool keeps no decision's trace beyond its log: one cleaned line per
  change in the team log, when, which command, by whom, what (Runtime commitment 26). The approval
@@ -218,10 +218,10 @@ commitment 4.
  producing lab does not count; a voice is not lent to the producer; no means takes less than
  another text requires; the record says who really decided. The second is the Kernel's (§5);
  the four others are this module's words.
- *Spec:* [policy-names.md](https://github.com/floor/teamcli/blob/main/docs/specs/registries/policy-names.md#consensus-settings-planned)
+ *Spec:* [Specs-registries-policy-names](https://github.com/floor/teamcli/wiki/Specs-registries-policy-names#consensus-settings-planned)
  § Consensus settings (planned). *Proof:* none at the tag.
  **Today (v0.5.0).** None exists. `review-lab` is a planned policy row
- ([policy-names.md](https://github.com/floor/teamcli/blob/main/docs/specs/registries/policy-names.md)), proposed by 005 Quality
+ ([Specs-registries-policy-names](https://github.com/floor/teamcli/wiki/Specs-registries-policy-names)), proposed by 005 Quality
  (commitment 12; quality-gates.md §6) and cited by 010, its single home an open point of 005's
  spec (quality-gates.md §7 open point 5); not in the code at v0.5.0. The two advised names of
  commitment 10 are strings.
@@ -410,10 +410,10 @@ is this round's.
 
 ## 12. Links to the spec
 
-- [rfc-process-files.md](https://github.com/floor/teamcli/blob/main/docs/specs/rfc-process-files.md) §3: the brief, the verdict file,
+- [Specs-rfc-process-files](https://github.com/floor/teamcli/wiki/Specs-rfc-process-files) §3: the brief, the verdict file,
  `frozen-at`, the decision records — the series' own file formats.
-- Registries this text contributes to: [policy-names](https://github.com/floor/teamcli/blob/main/docs/specs/registries/policy-names.md)
+- Registries this text contributes to: [policy-names](https://github.com/floor/teamcli/wiki/Specs-registries-policy-names)
  (`board`, `review-terms`, both advised, no reader at the tag; the seven planned consensus
  settings — `decision-rule`, `voices-min`, `labs-min`, `answer-due`, `rounds-max`, `escalate-to`,
  `vote-lending` — in its
- [planned consensus block](https://github.com/floor/teamcli/blob/main/docs/specs/registries/policy-names.md#consensus-settings-planned)).
+ [planned consensus block](https://github.com/floor/teamcli/wiki/Specs-registries-policy-names#consensus-settings-planned)).
