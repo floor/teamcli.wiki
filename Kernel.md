@@ -1315,6 +1315,15 @@ Every working day produces rules that are neither a capability the Kernel names 
  *Spec:* [policies.md](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md) §3.3 (the kinds); none at the tag for the board's reach — the spec's rule 1 is still owner-only. *Proof:* test/policy.test.ts.
  **Today (v0.5.0).** Not built (`src/commands/policy.ts`, `src/policy/types.ts`): `team policy set` admits the owner only (§2.4), no board principal exists in the code, and the project-level advised names `board` and `review-terms` are strings the tool lists and nothing else reads (§2.11).
 
+### Adding a policy
+
+1. Define it in the text whose feature it governs, in the headed format, inside that text's rounds.
+2. Add its block or row to the policy catalogue in [`policies.md`](https://github.com/floor/teamcli/blob/main/docs/specs/policies.md#33-the-catalogue-built-the-names-the-release-owns), in the same commit.
+3. An enforced policy needs a gate that refuses and a log line; an advised one needs the surface where it
+   is shown. Say which.
+4. Values a team sets go in its team file or entity configuration, recorded as its defining text says; never in
+   the catalogue.
+
 ### 3. Why
 
 - The Charter already says that how a team works is a setting with a default, and that a few things hold whatever is set (Part 1, "Yours to set"); this section names that setting, the levels it is set at, how values combine, and the few things that hold (§2.8).
