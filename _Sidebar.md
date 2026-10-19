@@ -1,7 +1,7 @@
 ### TeamCLI
 - [Home](https://github.com/floor/teamcli/wiki/Home)
 - [RFCs](https://github.com/floor/teamcli/wiki/RFCs)
-- [Specifications](https://github.com/floor/teamcli/tree/main/docs/specs)
+- [Specs](https://github.com/floor/teamcli/wiki/Specs)
 
 ### Tier 0 — Charter
 - [Charter](https://github.com/floor/teamcli/wiki/Charter)

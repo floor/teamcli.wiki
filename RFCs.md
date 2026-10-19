@@ -26,6 +26,9 @@ only by a new amendment that names what it supersedes.
 | Governance | [Review terms](https://github.com/floor/teamcli/wiki/Review-terms) | Draft — may change (2026-10-19) | The review floor, the rounds, and how a round ends. |
 | Governance | [Norms and practices](https://github.com/floor/teamcli/wiki/Norms-and-practices) | Draft — may change (2026-10-19) | How decisions and living specifications are kept apart, and which outside norms the series follows. |
 
+The living specifications behind these pages are generated, one page per file and per registry, in the
+[Specs](https://github.com/floor/teamcli/wiki/Specs) index.
+
 ## History
 
 The earlier public series — RFC 000 to RFC 009, and the earlier Kernel and Architecture pages — remains
