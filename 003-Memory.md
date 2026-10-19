@@ -293,8 +293,7 @@ what 0.5.0 does.
  anything. Only the fixed default is observed — `<root>/.agents/docs/`,
  never another folder, where `<root>` is the project root — and `knowledge: false` **MUST** turn
  it off. ([the projects-and-knowledge spec](https://github.com/floor/teamcli/blob/main/docs/specs/projects-and-knowledge.md) §5 rule
- 13; the archived project-folder decision of 2026-10-05; the audit's one 0009 row with no
- destination, the coverage audit)
+ 13; the archived project-folder decision of 2026-10-05; the coverage audit's one 0009 row with no destination)
  *Spec:* the resolution's formats, its historical approval observation and its lines are the
  projects-and-knowledge spec's §3 and §5; the folder itself is the knowledge base commitment 1's
  Today names. *Proof:* none at the tag.

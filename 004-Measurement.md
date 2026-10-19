@@ -195,13 +195,12 @@ The inputs, from the decisions of 2026-10-18 and 2026-10-19. The records themsel
 
 The starting point's first bullet (a team shaped by guess) and the sizing story (a team shaped by
 habit) moved to 008's chapter I with the project analysis (an owner decision). The stories above are
-the audit's missing item 1, folded from RFC 004's "Where we start from" and §3
-(the public audit's RFC 004 rows).
+the public audit's missing item 1, folded from RFC 004's "Where we start from" and §3, as its RFC 004 rows record.
 
 ## 4. What it costs, and what it does not cover
 
 These are the costs of what is proposed, not of anything released. The Measurement side of RFC
-004's costs, folded from the audit's missing item 1; the two project-analysis costs (a first
+004's costs, folded from the public audit's missing item 1; the two project-analysis costs (a first
 analysis of a project can be wrong and will be believed; reading a project sends that project to a
 lab) moved to 008's chapter I.
 
@@ -236,7 +235,7 @@ to build, not claims on the released code.
 
 ## 5. What would change our mind
 
-The Measurement side of RFC 004's reversal criteria, folded from the audit's missing item 2; the
+The Measurement side of RFC 004's reversal criteria, folded from the public audit's missing item 2; the
 first criterion (teams proposed from an analysis no better than habit) moved to 008's chapter I.
 
 - **Findings nobody reads.** Then the measurement must become three lines at the moment a decision
@@ -349,7 +348,7 @@ moved to 008's chapter I. The three readings the outline weighed, kept as the re
 6. **RFC 004's open points 2, 3, 4 and 6** (what "well" is; how much must be recorded to keep
  commitment 7; a finding that starts a proposal; who receives a finding in a team of one or with
  nobody leading), unanswered by any decision so far. Point 1 (how the owner is asked the first
- time) moved to 008's chapter I with the project analysis, on the audit's row.
+ time) moved to 008's chapter I with the project analysis, on the public audit's row.
 
 7. **Round-1 proposals on the right to look.** Is the existing Kernel `read` sufficient, as round-1 reviews propose?
 8. **Round-1 proposals for the remaining questions.** Should the report divide metric definitions,
