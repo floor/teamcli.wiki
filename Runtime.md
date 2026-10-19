@@ -1408,19 +1408,19 @@ decisions named beside them.
  never a real entity; the TeamCLI team picks the name.
 25. Settled by an owner decision: `team gate push` acquires one of the four light slots
  during its dependency-aware test leg. Commitment 52 carries it.
-26. **The config carry as numbered promises.** ``'s table, row 21 (line 106),
- asks for the config direction (an owner decision, -17 and -18) as a numbered Runtime promise
+26. **The config carry as numbered promises.** A round-1 review's table, row 21,
+ asks for the config direction (three owner decisions) as a numbered Runtime promise
  with the [config spec](https://github.com/floor/teamcli/blob/main/docs/specs/config.md) link, target 0.5.3 and its Today unbuilt,
  the revoked -15 and -16 not revived. That would add commitments, so it is not an exact fold
  item; the carry below stands as written until the question is decided.
-27. **The MCP and voice carries as numbered promises.** ``'s table, row 22
+27. **The MCP and voice carries as numbered promises.** A round-1 review's table, row 22
  (line 107), asks for explicit promises for the generated command tools and the device-tested
  voice matrix, each command's authority rule, logging and confirmations kept, read-only in
  0.5.2 and state-changing in 0.5.3, and the non-MCP fallback left a study. That would add
  commitments, so it is not an exact fold item; the carry below stands as written until the
  question is decided.
 
-**To fold at the round: an owner decision, -17 and -18.** Changing a seat's model and effort; the
+**To fold at the round: three owner decisions.** Changing a seat's model and effort; the
 0.5.3 shape with three commands — `team config` for the levels above a seat, `team settings` for a
 seat's settings, `team seat` for the seat as an object; one key registry; restart and resume for a
 live seat and the next turn for a headless one; signed and logged. The spec draft is
